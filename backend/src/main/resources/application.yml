@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: doc-easy
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/doc_easy
+    username: postgres
+    password: za8462513@
+    driver-class-name: org.postgresql.Driver
+
+server:
+  port: 8080
