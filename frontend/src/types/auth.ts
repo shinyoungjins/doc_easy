@@ -19,9 +19,27 @@ export interface RefreshResponse {
 
 export interface MemberResponse {
     memberId: number
+    memberName: string
+    email?: string
 }
 
 export interface CsrfResponse {
     headerName: string
     token: string
+}
+
+// 회원가입 요청
+export interface SignupRequest {
+    email: string
+    password: string
+    memberName: string
+    phone: string
+}
+
+// 회원가입 응답
+export interface SignupResponse {
+    memberId: number
+    email: string
+    memberName: string
+    message: string
 }

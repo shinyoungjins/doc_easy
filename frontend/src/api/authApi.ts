@@ -9,13 +9,28 @@ import type {
     LoginResponse,
     RefreshResponse,
     MemberResponse,
+    SignupRequest,
+    SignupResponse,
 } from '../types/auth'
 
 export const authApi = {
 
-    // CSRF 토큰 발급 및 확인
+    // CSRF 토큰 확인
     async getCsrf(): Promise<void> {
         await ensureCsrfToken()
+    },
+
+    // 회원가입
+    async signup(
+        request: SignupRequest,
+    ): Promise<SignupResponse> {
+
+        const response = await api.post<SignupResponse>(
+            '/members/signup',
+            request,
+        )
+
+        return response.data
     },
 
     // 로그인

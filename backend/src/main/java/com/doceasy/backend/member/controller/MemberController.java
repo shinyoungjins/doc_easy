@@ -3,6 +3,7 @@ package com.doceasy.backend.member.controller;
 
 import com.doceasy.backend.common.security.RefreshTokenCookieProvider;
 import com.doceasy.backend.member.dto.*;
+import com.doceasy.backend.member.mapper.MemberMapper;
 import com.doceasy.backend.member.service.MemberService;
 
 import jakarta.validation.Valid;
@@ -26,6 +27,8 @@ public class MemberController {
     private final MemberService memberService;
 
     private final RefreshTokenCookieProvider cookieProvider;
+
+    private final MemberMapper memberMapper;
 
     // 회원가입
     @PostMapping("/signup")
@@ -69,7 +72,13 @@ public class MemberController {
             @AuthenticationPrincipal Long memberId
     ) {
 
-        return Map.of("memberId", memberId);
+        String memberName =
+                memberMapper.findActiveMemberNameByMemberId(memberId);
+
+        return Map.of(
+                "memberId", memberId,
+                "memberName", memberName
+        );
     }
 
     // Access Token 재발급
@@ -82,7 +91,6 @@ public class MemberController {
             ) String refreshToken
     ) {
 
-        // 비로그인 사용자는 정상적인 비로그인 응답
         if (refreshToken == null || refreshToken.isBlank()) {
 
             return ResponseEntity.noContent()
@@ -128,10 +136,8 @@ public class MemberController {
             ) String refreshToken
     ) {
 
-        // 쿠키가 존재하면 DB 토큰 폐기
         memberService.logout(refreshToken);
 
-        // Refresh Token 쿠키 삭제
         ResponseCookie cookie =
                 cookieProvider.deleteCookie();
 
@@ -162,7 +168,6 @@ public class MemberController {
                         Map.of(
                                 "headerName",
                                 csrfToken.getHeaderName(),
-
                                 "token",
                                 csrfToken.getToken()
                         )

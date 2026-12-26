@@ -7,14 +7,16 @@ import { useAuth } from '../../contexts/AuthContext'
 import { useAuthModal } from '../../contexts/AuthModalContext'
 
 export default function Header() {
+
     const { member, isAuthenticated, isLoading, logout } = useAuth()
     const { openLogin } = useAuthModal()
 
     return (
         <header className="sticky top-0 z-50 border-b border-slate-200 bg-white">
+
             <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-6">
 
-                {/* 브랜드 로고 */}
+                {/* 로고 */}
                 <Link to="/">
                     <Logo size={40} />
                 </Link>
@@ -40,20 +42,29 @@ export default function Header() {
 
                 {/* 인증 영역 */}
                 {isLoading ? (
+
                     <div className="h-10 w-24" />
+
                 ) : isAuthenticated ? (
+
                     <div className="flex items-center gap-4">
 
+                        {/* 로그인 사용자 정보 */}
                         <div className="flex items-center gap-2">
+
                             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-blue-600">
                                 <UserRound size={19} />
                             </div>
 
                             <span className="hidden text-sm font-semibold text-slate-700 sm:block">
-                                회원 {member?.memberId}
+                                {member?.memberName
+                                    ? `${member.memberName}님`
+                                    : '회원님'}
                             </span>
+
                         </div>
 
+                        {/* 로그아웃 */}
                         <button
                             type="button"
                             onClick={() => {
@@ -68,7 +79,9 @@ export default function Header() {
                         </button>
 
                     </div>
+
                 ) : (
+
                     <button
                         type="button"
                         onClick={openLogin}
@@ -76,9 +89,11 @@ export default function Header() {
                     >
                         로그인
                     </button>
+
                 )}
 
             </div>
+
         </header>
     )
 }
