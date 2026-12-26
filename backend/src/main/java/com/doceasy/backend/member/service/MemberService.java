@@ -17,6 +17,7 @@ public class MemberService {
     private final MemberMapper memberMapper;
     private final PasswordEncoder passwordEncoder;
     private final JwtProvider jwtProvider;
+    private final RefreshTokenService refreshTokenService;
 
     @Transactional
     public MemberSignupResponse signup(MemberSignupRequest request) {
@@ -53,14 +54,15 @@ public class MemberService {
     }
 
 
-    @Transactional(readOnly = true)
+
+    @Transactional
     public MemberLoginResponse login(MemberLoginRequest request) {
 
         // 회원 조회
         MemberLoginInfo member =
                 memberMapper.findLoginInfoByEmail(request.getEmail());
 
-        // 회원 정보가 없거나 비밀번호가 틀린 경우
+        // 이메일 및 비밀번호 검증
         if (member == null ||
                 !passwordEncoder.matches(
                         request.getPassword(),
@@ -73,21 +75,23 @@ public class MemberService {
             );
         }
 
-        // 정지 또는 비활성 회원 확인
+        // 회원 상태 검증
         if (!"ACTIVE".equals(member.getStatus())) {
+
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
                     "이용할 수 없는 계정입니다."
             );
         }
 
-        // JWT 발급
+        // Access Token 발급
         String accessToken = jwtProvider.generateAccessToken(
                 member.getMemberId(),
                 member.getEmail()
         );
 
-        String refreshToken = jwtProvider.generateRefreshToken(
+        // Refresh Token 발급 및 DB 저장
+        String refreshToken = refreshTokenService.issueToken(
                 member.getMemberId()
         );
 
@@ -99,6 +103,59 @@ public class MemberService {
                 accessToken,
                 refreshToken
         );
+    }
+
+    // 토큰 재발급 결과 (서버 내부에서만 사용)
+    public record RefreshResult(
+            String accessToken,
+            String refreshToken
+    ) {
+    }
+
+    // 토큰 재발급
+    @Transactional
+    public RefreshResult refresh(String refreshToken) {
+
+        if (refreshToken == null ||
+                !jwtProvider.validateRefreshToken(refreshToken)) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "유효하지 않은 Refresh Token입니다."
+            );
+        }
+
+        Long memberId =
+                jwtProvider.getMemberId(refreshToken);
+
+        String email =
+                memberMapper.findActiveEmailByMemberId(memberId);
+
+        if (email == null) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "이용할 수 없는 계정입니다."
+            );
+        }
+
+        String newRefreshToken =
+                refreshTokenService.rotateToken(refreshToken);
+
+        String newAccessToken =
+                jwtProvider.generateAccessToken(memberId, email);
+
+        return new RefreshResult(
+                newAccessToken,
+                newRefreshToken
+        );
+    }
+
+    // 로그아웃
+    @Transactional
+    public void logout(String refreshToken) {
+
+        refreshTokenService.revokeToken(refreshToken);
     }
 
 }

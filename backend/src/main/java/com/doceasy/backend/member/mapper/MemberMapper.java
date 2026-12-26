@@ -96,4 +96,15 @@ public interface MemberMapper {
             @org.apache.ibatis.annotations.Param("email") String email
     );
 
+    // 활성 회원 이메일 조회
+    @Select("""
+    SELECT email
+    FROM public.member
+    WHERE member_id = #{memberId}
+      AND status = 'ACTIVE'
+    """)
+    String findActiveEmailByMemberId(
+            @Param("memberId") Long memberId
+    );
+
 }

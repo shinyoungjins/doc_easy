@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
 import javax.crypto.SecretKey;
 import java.time.Instant;
 import java.util.Date;
+import java.util.UUID;
 
 @Slf4j
 @Component
@@ -46,11 +47,13 @@ public class JwtProvider {
     }
 
     // Refresh Token 발급
+    // Refresh Token 발급
     public String generateRefreshToken(Long memberId) {
 
         Instant now = Instant.now();
 
         return Jwts.builder()
+                .id(UUID.randomUUID().toString())
                 .subject(memberId.toString())
                 .claim("type", REFRESH)
                 .issuedAt(Date.from(now))
@@ -121,5 +124,13 @@ public class JwtProvider {
         return Long.valueOf(
                 parseClaims(token).getSubject()
         );
+    }
+
+    // JWT 만료 시간 조회
+    public Instant getExpiration(String token) {
+
+        return parseClaims(token)
+                .getExpiration()
+                .toInstant();
     }
 }

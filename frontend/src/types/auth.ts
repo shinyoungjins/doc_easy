@@ -5,8 +5,11 @@ export interface LoginRequest {
 }
 
 export interface LoginResponse {
+    memberId: number
+    email: string
+    memberName: string | null
+    tokenType: string
     accessToken: string
-    refreshToken: string
 }
 
 export interface MemberResponse {
