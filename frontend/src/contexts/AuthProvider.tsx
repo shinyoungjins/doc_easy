@@ -1,5 +1,10 @@
 
-import { useState, useCallback } from 'react'
+import {
+    useState,
+    useCallback,
+    useEffect,
+} from 'react'
+
 import type { ReactNode } from 'react'
 
 import { AuthContext } from './AuthContext'
@@ -23,56 +28,110 @@ export default function AuthProvider({
         useState<MemberResponse | null>(null)
 
     const [isLoading, setIsLoading] =
-        useState(false)
+        useState(true)
 
     const isAuthenticated = member !== null
+
+    // 새로고침 시 로그인 상태 복원
+    useEffect(() => {
+        let mounted = true
+
+        const initializeAuth = async () => {
+            try {
+                const response = await authApi.refresh()
+
+                // Refresh Token이 없는 비로그인 상태
+                if (!response) {
+                    token.clearAll()
+
+                    if (mounted) {
+                        setMember(null)
+                    }
+
+                    return
+                }
+
+                token.setAccessToken(response.accessToken)
+
+                const memberInfo = await authApi.getMe()
+
+                if (!mounted) return
+
+                setMember(memberInfo)
+
+            } catch (error) {
+                token.clearAll()
+
+                if (mounted) {
+                    setMember(null)
+                }
+
+                console.error(
+                    '로그인 상태 복원 실패:',
+                    error,
+                )
+
+            } finally {
+                if (mounted) {
+                    setIsLoading(false)
+                }
+            }
+        }
+
+        initializeAuth()
+
+        return () => {
+            mounted = false
+        }
+    }, [])
 
     // 로그인
     const login = useCallback(
         async (request: LoginRequest) => {
-
             setIsLoading(true)
 
             try {
-                // 로그인 API 호출
                 const response = await authApi.login(request)
 
-                if (!response.accessToken) {
-                    throw new Error('Access Token이 없습니다.')
-                }
-
-                // Access Token 저장
                 token.setAccessToken(response.accessToken)
 
-                // 로그인 사용자 정보 조회
                 const memberInfo = await authApi.getMe()
 
-                // 인증 상태 업데이트
                 setMember(memberInfo)
 
             } catch (error) {
-
-                token.clear()
+                token.clearAll()
                 setMember(null)
 
                 throw error
 
             } finally {
-
                 setIsLoading(false)
-
             }
         },
         [],
     )
 
     // 로그아웃
-    const logout = useCallback(() => {
+    const logout = useCallback(
+        async () => {
+            setIsLoading(true)
 
-        token.clear()
-        setMember(null)
+            try {
+                await authApi.logout()
 
-    }, [])
+                token.clearAll()
+                setMember(null)
+
+            } catch (error) {
+                throw error
+
+            } finally {
+                setIsLoading(false)
+            }
+        },
+        [],
+    )
 
     return (
         <AuthContext.Provider

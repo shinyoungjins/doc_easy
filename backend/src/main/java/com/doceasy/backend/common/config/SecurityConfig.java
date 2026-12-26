@@ -5,10 +5,11 @@ import com.doceasy.backend.common.security.JwtAuthenticationFilter;
 import jakarta.servlet.DispatcherType;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
-import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -28,14 +29,17 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(
-            HttpSecurity http) throws Exception {
+            HttpSecurity http
+    ) throws Exception {
+
+        CookieCsrfTokenRepository csrfRepository =
+                CookieCsrfTokenRepository.withHttpOnlyFalse();
+
+        csrfRepository.setCookiePath("/");
 
         http
-                // 쿠키 기반 인증 API에 CSRF 보호 적용
                 .csrf(csrf -> csrf
-                        .csrfTokenRepository(
-                                CookieCsrfTokenRepository.withHttpOnlyFalse()
-                        )
+                        .csrfTokenRepository(csrfRepository)
                         .csrfTokenRequestHandler(
                                 new CsrfTokenRequestAttributeHandler()
                         )
@@ -44,25 +48,21 @@ public class SecurityConfig {
                         )
                 )
 
-                // 기본 로그인 방식 비활성화
                 .formLogin(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable)
 
-                // 세션을 사용하지 않는 JWT 인증 방식
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(
                                 SessionCreationPolicy.STATELESS
                         )
                 )
 
-                // API 접근 권한 설정
                 .authorizeHttpRequests(auth -> auth
 
                         .dispatcherTypeMatchers(
                                 DispatcherType.ERROR
                         ).permitAll()
 
-                        // 비인증 POST API
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/members/signup",
@@ -71,17 +71,14 @@ public class SecurityConfig {
                                 "/api/members/logout"
                         ).permitAll()
 
-                        // CSRF 토큰 조회 허용
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/members/csrf"
                         ).permitAll()
 
-                        // 나머지 요청은 인증 필수
                         .anyRequest().authenticated()
                 )
 
-                // 인증 실패 시 401 반환
                 .exceptionHandling(exception -> exception
                         .authenticationEntryPoint(
                                 (request, response, authException) ->
@@ -91,7 +88,6 @@ public class SecurityConfig {
                         )
                 )
 
-                // JWT 인증 필터 등록
                 .addFilterBefore(
                         jwtAuthenticationFilter,
                         UsernamePasswordAuthenticationFilter.class
@@ -100,7 +96,7 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // JWT 필터의 서블릿 중복 등록 방지
+    // JWT 필터 서블릿 중복 등록 방지
     @Bean
     public FilterRegistrationBean<JwtAuthenticationFilter>
     jwtFilterRegistration() {
@@ -113,7 +109,7 @@ public class SecurityConfig {
         return registration;
     }
 
-    // 쿠키 기반 인증 API에 CSRF 보호 적용
+    // 쿠키 기반 인증 API에만 CSRF 보호 적용
     private RequestMatcher csrfProtectionMatcher() {
 
         return request -> {

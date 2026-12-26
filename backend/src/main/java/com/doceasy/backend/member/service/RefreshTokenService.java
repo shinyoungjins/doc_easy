@@ -27,14 +27,15 @@ public class RefreshTokenService {
 
     private final MemberRefreshTokenMapper refreshTokenMapper;
 
-    // Refresh Token 발급 및 저장
+    // Refresh Token 발급 및 DB 저장
     @Transactional
     public String issueToken(Long memberId) {
 
         String refreshToken =
                 jwtProvider.generateRefreshToken(memberId);
 
-        String tokenHash = hashToken(refreshToken);
+        String tokenHash =
+                hashToken(refreshToken);
 
         OffsetDateTime expiresAt =
                 jwtProvider.getExpiration(refreshToken)
@@ -128,6 +129,7 @@ public class RefreshTokenService {
         }
     }
 
+    // 유효하지 않은 토큰 예외
     private ResponseStatusException invalidToken() {
 
         return new ResponseStatusException(

@@ -1,9 +1,12 @@
+
 package com.doceasy.backend.member.service;
 
 import com.doceasy.backend.common.security.JwtProvider;
 import com.doceasy.backend.member.dto.*;
 import com.doceasy.backend.member.mapper.MemberMapper;
+
 import lombok.RequiredArgsConstructor;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -15,30 +18,32 @@ import org.springframework.web.server.ResponseStatusException;
 public class MemberService {
 
     private final MemberMapper memberMapper;
+
     private final PasswordEncoder passwordEncoder;
+
     private final JwtProvider jwtProvider;
+
     private final RefreshTokenService refreshTokenService;
 
+    // 회원가입
     @Transactional
     public MemberSignupResponse signup(MemberSignupRequest request) {
 
-        // 이메일 중복 확인
         if (memberMapper.countByEmail(request.getEmail()) > 0) {
-            throw new IllegalArgumentException("이미 가입된 이메일입니다.");
+            throw new IllegalArgumentException(
+                    "이미 가입된 이메일입니다."
+            );
         }
 
-        // 비밀번호 암호화
         String encodedPassword =
                 passwordEncoder.encode(request.getPassword());
 
-        // 회원 기본 정보 저장
         Long memberId = memberMapper.insertMember(
                 request.getEmail(),
                 request.getMemberName(),
                 request.getPhone()
         );
 
-        // 로그인 인증 정보 저장
         memberMapper.insertMemberAuth(
                 memberId,
                 request.getEmail(),
@@ -53,16 +58,15 @@ public class MemberService {
         );
     }
 
-
-
+    // 로그인
     @Transactional
     public MemberLoginResponse login(MemberLoginRequest request) {
 
-        // 회원 조회
         MemberLoginInfo member =
-                memberMapper.findLoginInfoByEmail(request.getEmail());
+                memberMapper.findLoginInfoByEmail(
+                        request.getEmail()
+                );
 
-        // 이메일 및 비밀번호 검증
         if (member == null ||
                 !passwordEncoder.matches(
                         request.getPassword(),
@@ -75,25 +79,24 @@ public class MemberService {
             );
         }
 
-        // 회원 상태 검증
         if (!"ACTIVE".equals(member.getStatus())) {
 
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
-                    "이용할 수 없는 계정입니다."
+                    "사용할 수 없는 계정입니다."
             );
         }
 
-        // Access Token 발급
-        String accessToken = jwtProvider.generateAccessToken(
-                member.getMemberId(),
-                member.getEmail()
-        );
+        String accessToken =
+                jwtProvider.generateAccessToken(
+                        member.getMemberId(),
+                        member.getEmail()
+                );
 
-        // Refresh Token 발급 및 DB 저장
-        String refreshToken = refreshTokenService.issueToken(
-                member.getMemberId()
-        );
+        String refreshToken =
+                refreshTokenService.issueToken(
+                        member.getMemberId()
+                );
 
         return new MemberLoginResponse(
                 member.getMemberId(),
@@ -105,14 +108,14 @@ public class MemberService {
         );
     }
 
-    // 토큰 재발급 결과 (서버 내부에서만 사용)
+    // Refresh Token 재발급 결과
     public record RefreshResult(
             String accessToken,
             String refreshToken
     ) {
     }
 
-    // 토큰 재발급
+    // Refresh Token 재발급
     @Transactional
     public RefreshResult refresh(String refreshToken) {
 
@@ -135,7 +138,7 @@ public class MemberService {
 
             throw new ResponseStatusException(
                     HttpStatus.UNAUTHORIZED,
-                    "이용할 수 없는 계정입니다."
+                    "사용할 수 없는 계정입니다."
             );
         }
 
@@ -143,7 +146,10 @@ public class MemberService {
                 refreshTokenService.rotateToken(refreshToken);
 
         String newAccessToken =
-                jwtProvider.generateAccessToken(memberId, email);
+                jwtProvider.generateAccessToken(
+                        memberId,
+                        email
+                );
 
         return new RefreshResult(
                 newAccessToken,
@@ -155,7 +161,10 @@ public class MemberService {
     @Transactional
     public void logout(String refreshToken) {
 
+        if (refreshToken == null || refreshToken.isBlank()) {
+            return;
+        }
+
         refreshTokenService.revokeToken(refreshToken);
     }
-
 }

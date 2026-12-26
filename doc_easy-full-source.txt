@@ -1,0 +1,6337 @@
+﻿========== DOC_EASY FULL SOURCE ==========
+추출 일시: 12/26/2026 20:12:22
+
+
+==================================================
+FILE: \backend\.mvn\wrapper\maven-wrapper.properties
+==================================================
+wrapperVersion=3.3.4
+distributionType=only-script
+distributionUrl=https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.10.2/apache-maven-3.10.2-bin.zip
+
+
+
+==================================================
+FILE: \backend\HELP.md
+==================================================
+# Getting Started
+
+### Reference Documentation
+For further reference, please consider the following sections:
+
+* [Official Apache Maven documentation](https://maven.apache.org/guides/index.html)
+* [Spring Boot Maven Plugin Reference Guide](https://docs.spring.io/spring-boot/4.2.1/maven-plugin)
+* [Create an OCI image](https://docs.spring.io/spring-boot/4.2.1/maven-plugin/build-image.html)
+* [Spring Web](https://docs.spring.io/spring-boot/4.2.1/reference/web/servlet.html)
+* [Validation](https://docs.spring.io/spring-boot/4.2.1/reference/io/validation.html)
+* [Spring Boot DevTools](https://docs.spring.io/spring-boot/4.2.1/reference/using/devtools.html)
+
+### Guides
+The following guides illustrate how to use some features concretely:
+
+* [Building a RESTful Web Service](https://spring.io/guides/gs/rest-service/)
+* [Serving Web Content with Spring MVC](https://spring.io/guides/gs/serving-web-content/)
+* [Building REST services with Spring](https://spring.io/guides/tutorials/rest/)
+* [Validation](https://spring.io/guides/gs/validating-form-input/)
+
+### Maven Parent overrides
+
+Due to Maven's design, elements are inherited from the parent POM to the project POM.
+While most of the inheritance is fine, it also inherits unwanted elements like `<license>` and `<developers>` from the parent.
+To prevent this, the project POM contains empty overrides for these elements.
+If you manually switch to a different parent and actually want the inheritance, you need to remove those overrides.
+
+
+
+
+==================================================
+FILE: \backend\pom.xml
+==================================================
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.2.1</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>com.doceasy</groupId>
+	<artifactId>backend</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name/>
+	<description/>
+	<url/>
+	<licenses>
+		<license/>
+	</licenses>
+	<developers>
+		<developer/>
+	</developers>
+	<scm>
+		<connection/>
+		<developerConnection/>
+		<tag/>
+		<url/>
+	</scm>
+	<properties>
+		<java.version>21</java.version>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-devtools</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-jdbc</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>org.mybatis.spring.boot</groupId>
+			<artifactId>mybatis-spring-boot-starter</artifactId>
+			<version>4.0.0</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-crypto</artifactId>
+		</dependency>
+
+		<!-- JWT API -->
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-api</artifactId>
+			<version>0.13.0</version>
+		</dependency>
+
+		<!-- JWT 援ы쁽泥?-->
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-impl</artifactId>
+			<version>0.13.0</version>
+			<scope>runtime</scope>
+		</dependency>
+
+		<!-- JWT JSON 泥섎━ -->
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-jackson</artifactId>
+			<version>0.13.0</version>
+			<scope>runtime</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>default-compile</id>
+						<phase>compile</phase>
+						<goals>
+							<goal>compile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+					<execution>
+						<id>default-testCompile</id>
+						<phase>test-compile</phase>
+						<goals>
+							<goal>testCompile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
+
+
+
+==================================================
+FILE: \backend\src\main\java\com\doceasy\backend\BackendApplication.java
+==================================================
+package com.doceasy.backend;
+
+import org.mybatis.spring.annotation.MapperScan;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+@MapperScan("com.doceasy.backend")
+public class BackendApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(BackendApplication.class, args);
+	}
+
+}
+
+
+
+==================================================
+FILE: \backend\src\main\java\com\doceasy\backend\common\config\JwtConfig.java
+==================================================
+package com.doceasy.backend.common.config;
+
+import io.jsonwebtoken.security.Keys;
+import javax.crypto.SecretKey;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import java.util.Base64;
+
+@Configuration
+public class JwtConfig {
+
+    @Value("${jwt.secret}")
+    private String secret;
+
+    @Bean
+    public SecretKey jwtSecretKey() {
+        byte[] keyBytes = Base64.getDecoder().decode(secret);
+        return Keys.hmacShaKeyFor(keyBytes);
+    }
+}
+
+
+
+==================================================
+FILE: \backend\src\main\java\com\doceasy\backend\common\config\PasswordConfig.java
+==================================================
+package com.doceasy.backend.common.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+@Configuration
+public class PasswordConfig {
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+}
+
+
+
+==================================================
+FILE: \backend\src\main\java\com\doceasy\backend\common\config\SecurityConfig.java
+==================================================
+
+package com.doceasy.backend.common.config;
+
+import com.doceasy.backend.common.security.JwtAuthenticationFilter;
+import jakarta.servlet.DispatcherType;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
+import org.springframework.security.web.util.matcher.RequestMatcher;
+
+@Configuration
+@EnableWebSecurity
+@RequiredArgsConstructor
+public class SecurityConfig {
+
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http) throws Exception {
+
+        http
+                // 荑좏궎 湲곕컲 ?몄쬆 API??CSRF 蹂댄샇 ?곸슜
+                .csrf(csrf -> csrf
+                        .csrfTokenRepository(
+                                CookieCsrfTokenRepository.withHttpOnlyFalse()
+                        )
+                        .csrfTokenRequestHandler(
+                                new CsrfTokenRequestAttributeHandler()
+                        )
+                        .requireCsrfProtectionMatcher(
+                                csrfProtectionMatcher()
+                        )
+                )
+
+                // 湲곕낯 濡쒓렇??諛⑹떇 鍮꾪솢?깊솕
+                .formLogin(AbstractHttpConfigurer::disable)
+                .httpBasic(AbstractHttpConfigurer::disable)
+
+                // ?몄뀡???ъ슜?섏? ?딅뒗 JWT ?몄쬆 諛⑹떇
+                .sessionManagement(session ->
+                        session.sessionCreationPolicy(
+                                SessionCreationPolicy.STATELESS
+                        )
+                )
+
+                // API ?묎렐 沅뚰븳 ?ㅼ젙
+                .authorizeHttpRequests(auth -> auth
+
+                        .dispatcherTypeMatchers(
+                                DispatcherType.ERROR
+                        ).permitAll()
+
+                        // 鍮꾩씤利?POST API
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/members/signup",
+                                "/api/members/login",
+                                "/api/members/refresh",
+                                "/api/members/logout"
+                        ).permitAll()
+
+                        // CSRF ?좏겙 議고쉶 ?덉슜
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/members/csrf"
+                        ).permitAll()
+
+                        // ?섎㉧吏 ?붿껌? ?몄쬆 ?꾩닔
+                        .anyRequest().authenticated()
+                )
+
+                // ?몄쬆 ?ㅽ뙣 ??401 諛섑솚
+                .exceptionHandling(exception -> exception
+                        .authenticationEntryPoint(
+                                (request, response, authException) ->
+                                        response.setStatus(
+                                                HttpServletResponse.SC_UNAUTHORIZED
+                                        )
+                        )
+                )
+
+                // JWT ?몄쬆 ?꾪꽣 ?깅줉
+                .addFilterBefore(
+                        jwtAuthenticationFilter,
+                        UsernamePasswordAuthenticationFilter.class
+                );
+
+        return http.build();
+    }
+
+    // JWT ?꾪꽣???쒕툝由?以묐났 ?깅줉 諛⑹?
+    @Bean
+    public FilterRegistrationBean<JwtAuthenticationFilter>
+    jwtFilterRegistration() {
+
+        FilterRegistrationBean<JwtAuthenticationFilter> registration =
+                new FilterRegistrationBean<>(jwtAuthenticationFilter);
+
+        registration.setEnabled(false);
+
+        return registration;
+    }
+
+    // 荑좏궎 湲곕컲 ?몄쬆 API??CSRF 蹂댄샇 ?곸슜
+    private RequestMatcher csrfProtectionMatcher() {
+
+        return request -> {
+
+            if (!"POST".equalsIgnoreCase(request.getMethod())) {
+                return false;
+            }
+
+            String path = request.getServletPath();
+
+            return "/api/members/login".equals(path)
+                    || "/api/members/refresh".equals(path)
+                    || "/api/members/logout".equals(path);
+        };
+    }
+}
+
+
+
+==================================================
+FILE: \backend\src\main\java\com\doceasy\backend\common\security\JwtAuthenticationFilter.java
+==================================================
+package com.doceasy.backend.common.security;
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import lombok.RequiredArgsConstructor;
+
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import java.io.IOException;
+import java.util.Collections;
+
+@Component
+@RequiredArgsConstructor
+public class JwtAuthenticationFilter extends OncePerRequestFilter {
+
+    private final JwtProvider jwtProvider;
+
+    @Override
+    protected void doFilterInternal(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            FilterChain filterChain
+    ) throws ServletException, IOException {
+
+        String authorization = request.getHeader("Authorization");
+
+        if (authorization != null && authorization.startsWith("Bearer ")) {
+
+            String token = authorization.substring(7);
+
+            if (jwtProvider.validateAccessToken(token)) {
+
+                Long memberId = jwtProvider.getMemberId(token);
+
+                UsernamePasswordAuthenticationToken authentication =
+                        new UsernamePasswordAuthenticationToken(
+                                memberId,
+                                null,
+                                Collections.emptyList()
+                        );
+
+                authentication.setDetails(
+                        new WebAuthenticationDetailsSource()
+                                .buildDetails(request)
+                );
+
+                SecurityContextHolder.getContext()
+                        .setAuthentication(authentication);
+            }
+        }
+
+        filterChain.doFilter(request, response);
+    }
+}
+
+
+
+==================================================
+FILE: \backend\src\main\java\com\doceasy\backend\common\security\JwtProvider.java
+==================================================
+
+package com.doceasy.backend.common.security;
+
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jwts;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+
+import javax.crypto.SecretKey;
+import java.time.Instant;
+import java.util.Date;
+import java.util.UUID;
+
+@Slf4j
+@Component
+@RequiredArgsConstructor
+public class JwtProvider {
+
+    private final SecretKey jwtSecretKey;
+
+    @Value("${jwt.access-token-expiration}")
+    private long accessTokenExpiration;
+
+    @Value("${jwt.refresh-token-expiration}")
+    private long refreshTokenExpiration;
+
+    private static final String ACCESS = "ACCESS";
+    private static final String REFRESH = "REFRESH";
+
+    // Access Token 諛쒓툒
+    public String generateAccessToken(Long memberId, String email) {
+
+        Instant now = Instant.now();
+
+        return Jwts.builder()
+                .subject(memberId.toString())
+                .claim("email", email)
+                .claim("type", ACCESS)
+                .issuedAt(Date.from(now))
+                .expiration(Date.from(
+                        now.plusMillis(accessTokenExpiration)
+                ))
+                .signWith(jwtSecretKey)
+                .compact();
+    }
+
+    // Refresh Token 諛쒓툒
+    // Refresh Token 諛쒓툒
+    public String generateRefreshToken(Long memberId) {
+
+        Instant now = Instant.now();
+
+        return Jwts.builder()
+                .id(UUID.randomUUID().toString())
+                .subject(memberId.toString())
+                .claim("type", REFRESH)
+                .issuedAt(Date.from(now))
+                .expiration(Date.from(
+                        now.plusMillis(refreshTokenExpiration)
+                ))
+                .signWith(jwtSecretKey)
+                .compact();
+    }
+
+    // JWT ?뺣낫 異붿텧 諛??쒕챸, 留뚮즺 ?쒓컙 寃利?
+    private Claims parseClaims(String token) {
+
+        return Jwts.parser()
+                .verifyWith(jwtSecretKey)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
+    }
+
+    // JWT 湲곕낯 ?좏슚??寃利?
+    public boolean validateToken(String token) {
+
+        try {
+            parseClaims(token);
+            return true;
+
+        } catch (Exception e) {
+            log.debug("JWT 寃利??ㅽ뙣: {}",
+                    e.getClass().getSimpleName());
+            return false;
+        }
+    }
+
+    // Access Token 寃利?
+    public boolean validateAccessToken(String token) {
+
+        return validateTokenType(token, ACCESS);
+    }
+
+    // Refresh Token 寃利?
+    public boolean validateRefreshToken(String token) {
+
+        return validateTokenType(token, REFRESH);
+    }
+
+    // ?좏겙 醫낅쪟 寃利?
+    private boolean validateTokenType(
+            String token, String expectedType) {
+
+        try {
+            Claims claims = parseClaims(token);
+
+            return expectedType.equals(
+                    claims.get("type", String.class)
+            );
+
+        } catch (Exception e) {
+            log.debug("JWT 寃利??ㅽ뙣: {}",
+                    e.getClass().getSimpleName());
+            return false;
+        }
+    }
+
+    // JWT?먯꽌 ?뚯썝踰덊샇 異붿텧
+    public Long getMemberId(String token) {
+
+        return Long.valueOf(
+                parseClaims(token).getSubject()
+        );
+    }
+
+    // JWT 留뚮즺 ?쒓컙 議고쉶
+    public Instant getExpiration(String token) {
+
+        return parseClaims(token)
+                .getExpiration()
+                .toInstant();
+    }
+}
+
+
+
+==================================================
+FILE: \backend\src\main\java\com\doceasy\backend\common\security\RefreshTokenCookieProvider.java
+==================================================
+package com.doceasy.backend.common.security;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.ResponseCookie;
+import org.springframework.stereotype.Component;
+
+import java.time.Duration;
+
+@Component
+public class RefreshTokenCookieProvider {
+
+    public static final String COOKIE_NAME = "refreshToken";
+
+    private static final String COOKIE_PATH = "/api/members";
+
+    @Value("${jwt.refresh-token-expiration}")
+    private long refreshTokenExpiration;
+
+    @Value("${jwt.cookie-secure:true}")
+    private boolean secure;
+
+    // Refresh Token 荑좏궎 ?앹꽦
+    public ResponseCookie createCookie(String refreshToken) {
+
+        return ResponseCookie
+                .from(COOKIE_NAME, refreshToken)
+                .httpOnly(true)
+                .secure(secure)
+                .sameSite("Strict")
+                .path(COOKIE_PATH)
+                .maxAge(Duration.ofMillis(refreshTokenExpiration))
+                .build();
+    }
+
+    // Refresh Token 荑좏궎 ??젣
+    public ResponseCookie deleteCookie() {
+
+        return ResponseCookie
+                .from(COOKIE_NAME, "")
+                .httpOnly(true)
+                .secure(secure)
+                .sameSite("Strict")
+                .path(COOKIE_PATH)
+                .maxAge(Duration.ZERO)
+                .build();
+    }
+}
+
+
+
+==================================================
+FILE: \backend\src\main\java\com\doceasy\backend\member\controller\MemberController.java
+==================================================
+
+package com.doceasy.backend.member.controller;
+
+import com.doceasy.backend.common.security.RefreshTokenCookieProvider;
+import com.doceasy.backend.member.dto.*;
+import com.doceasy.backend.member.service.MemberService;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseCookie;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.security.web.csrf.CsrfToken;
+
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/members")
+@RequiredArgsConstructor
+public class MemberController {
+
+    private final MemberService memberService;
+
+    private final RefreshTokenCookieProvider cookieProvider;
+
+    // ?뚯썝媛??
+    @PostMapping("/signup")
+    @ResponseStatus(HttpStatus.CREATED)
+    public MemberSignupResponse signup(
+            @Valid @RequestBody MemberSignupRequest request) {
+
+        return memberService.signup(request);
+    }
+
+    // 濡쒓렇??
+    @PostMapping("/login")
+    public ResponseEntity<MemberLoginResponse> login(
+            @Valid @RequestBody MemberLoginRequest request) {
+
+        MemberLoginResponse response =
+                memberService.login(request);
+
+        ResponseCookie refreshCookie =
+                cookieProvider.createCookie(
+                        response.getRefreshToken()
+                );
+
+        return ResponseEntity.ok()
+                .header(
+                        HttpHeaders.SET_COOKIE,
+                        refreshCookie.toString()
+                )
+                .header(
+                        HttpHeaders.CACHE_CONTROL,
+                        "no-store"
+                )
+                .body(response);
+    }
+
+    // 濡쒓렇???ъ슜??議고쉶
+    @GetMapping("/me")
+    public Map<String, Object> me(
+            @AuthenticationPrincipal Long memberId) {
+
+        return Map.of("memberId", memberId);
+    }
+
+
+    // ?좏겙 ?щ컻湲?
+    @PostMapping("/refresh")
+    public ResponseEntity<TokenRefreshResponse> refresh(
+
+            @CookieValue(
+                    name = RefreshTokenCookieProvider.COOKIE_NAME,
+                    required = false
+            ) String refreshToken) {
+
+        MemberService.RefreshResult result =
+                memberService.refresh(refreshToken);
+
+        ResponseCookie cookie =
+                cookieProvider.createCookie(
+                        result.refreshToken()
+                );
+
+        return ResponseEntity.ok()
+                .header(
+                        HttpHeaders.SET_COOKIE,
+                        cookie.toString()
+                )
+                .header(
+                        HttpHeaders.CACHE_CONTROL,
+                        "no-store"
+                )
+                .body(
+                        new TokenRefreshResponse(
+                                "Bearer",
+                                result.accessToken()
+                        )
+                );
+    }
+
+    // 濡쒓렇?꾩썐
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(
+
+            @CookieValue(
+                    name = RefreshTokenCookieProvider.COOKIE_NAME,
+                    required = false
+            ) String refreshToken) {
+
+        memberService.logout(refreshToken);
+
+        ResponseCookie cookie =
+                cookieProvider.deleteCookie();
+
+        return ResponseEntity.noContent()
+                .header(
+                        HttpHeaders.SET_COOKIE,
+                        cookie.toString()
+                )
+                .header(
+                        HttpHeaders.CACHE_CONTROL,
+                        "no-store"
+                )
+                .build();
+    }
+
+    // CSRF ?좏겙 諛쒓툒
+    @GetMapping("/csrf")
+    public ResponseEntity<Map<String, String>> csrf(
+            CsrfToken csrfToken) {
+
+        return ResponseEntity.ok()
+                .header(
+                        HttpHeaders.CACHE_CONTROL,
+                        "no-store"
+                )
+                .body(
+                        Map.of(
+                                "headerName", csrfToken.getHeaderName(),
+                                "token", csrfToken.getToken()
+                        )
+                );
+    }
+
+}
+
+
+
+==================================================
+FILE: \backend\src\main\java\com\doceasy\backend\member\domain\MemberRefreshToken.java
+==================================================
+package com.doceasy.backend.member.domain;
+
+import lombok.Getter;
+import lombok.Setter;
+import lombok.NoArgsConstructor;
+
+import java.time.OffsetDateTime;
+
+@Getter
+@Setter
+@NoArgsConstructor
+public class MemberRefreshToken {
+
+    private Long refreshTokenId;
+
+    private Long memberId;
+
+    private String tokenHash;
+
+    private OffsetDateTime expiresAt;
+
+    private OffsetDateTime revokedAt;
+
+    private OffsetDateTime createdAt;
+}
+
+
+
+==================================================
+FILE: \backend\src\main\java\com\doceasy\backend\member\dto\MemberLoginInfo.java
+==================================================
+package com.doceasy.backend.member.dto;
+
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+public class MemberLoginInfo {
+
+    private Long memberId;
+    private String email;
+    private String memberName;
+    private String status;
+    private String passwordHash;
+}
+
+
+
+==================================================
+FILE: \backend\src\main\java\com\doceasy\backend\member\dto\MemberLoginRequest.java
+==================================================
+package com.doceasy.backend.member.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+public class MemberLoginRequest {
+
+    @NotBlank(message = "?대찓?쇱쓣 ?낅젰??二쇱꽭??")
+    @Email(message = "?щ컮瑜??대찓???뺤떇???꾨떃?덈떎.")
+    private String email;
+
+    @NotBlank(message = "鍮꾨?踰덊샇瑜??낅젰??二쇱꽭??")
+    private String password;
+}
+
+
+
+==================================================
+FILE: \backend\src\main\java\com\doceasy\backend\member\dto\MemberLoginResponse.java
+==================================================
+
+package com.doceasy.backend.member.dto;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@Getter
+@AllArgsConstructor
+public class MemberLoginResponse {
+
+    private Long memberId;
+
+    private String email;
+
+    private String memberName;
+
+    private String tokenType;
+
+    private String accessToken;
+
+    @JsonIgnore
+    private String refreshToken;
+}
+
+
+
+==================================================
+FILE: \backend\src\main\java\com\doceasy\backend\member\dto\MemberSignupRequest.java
+==================================================
+
+package com.doceasy.backend.member.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public class MemberSignupRequest {
+
+    @NotBlank(message = "?대찓?쇱쓣 ?낅젰??二쇱꽭??")
+    @Email(message = "?щ컮瑜??대찓???뺤떇???꾨떃?덈떎.")
+    @Size(max = 255)
+    private String email;
+
+    @NotBlank(message = "鍮꾨?踰덊샇瑜??낅젰??二쇱꽭??")
+    @Size(min = 8, max = 50, message = "鍮꾨?踰덊샇??8~50?먮줈 ?낅젰??二쇱꽭??")
+    private String password;
+
+    @NotBlank(message = "?대쫫???낅젰??二쇱꽭??")
+    @Size(max = 100)
+    private String memberName;
+
+    @Size(max = 30)
+    private String phone;
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = [REDACTED];
+    }
+
+    public String getMemberName() {
+        return memberName;
+    }
+
+    public void setMemberName(String memberName) {
+        this.memberName = memberName;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+}
+
+
+
+==================================================
+FILE: \backend\src\main\java\com\doceasy\backend\member\dto\MemberSignupResponse.java
+==================================================
+package com.doceasy.backend.member.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@Getter
+@AllArgsConstructor
+public class MemberSignupResponse {
+
+    private Long memberId;
+    private String email;
+    private String memberName;
+    private String message;
+}
+
+
+
+==================================================
+FILE: \backend\src\main\java\com\doceasy\backend\member\dto\TokenRefreshResponse.java
+==================================================
+package com.doceasy.backend.member.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@Getter
+@AllArgsConstructor
+public class TokenRefreshResponse {
+
+    private String tokenType;
+
+    private String accessToken;
+}
+
+
+
+==================================================
+FILE: \backend\src\main\java\com\doceasy\backend\member\mapper\MemberMapper.java
+==================================================
+package com.doceasy.backend.member.mapper;
+
+import com.doceasy.backend.member.dto.MemberLoginInfo;
+import org.apache.ibatis.annotations.Insert;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
+
+public interface MemberMapper {
+
+    // ?대찓??以묐났 ?뺤씤
+    @Select("""
+        SELECT COUNT(*)
+        FROM member
+        WHERE email = #{email}
+        """)
+    int countByEmail(@Param("email") String email);
+
+    // ?뚯썝 湲곕낯 ?뺣낫 ?깅줉
+    @Select("""
+        INSERT INTO member (
+            email,
+            member_name,
+            phone
+        )
+        VALUES (
+            #{email},
+            #{memberName},
+            #{phone}
+        )
+        RETURNING member_id
+        """)
+    Long insertMember(
+            @Param("email") String email,
+            @Param("memberName") String memberName,
+            @Param("phone") String phone
+    );
+
+    // 濡쒓렇???몄쬆 ?뺣낫 ?깅줉
+    @Insert("""
+        INSERT INTO member_auth (
+            member_id,
+            provider,
+            provider_user_id,
+            password_hash
+        )
+        VALUES (
+            #{memberId},
+            'LOCAL',
+            #{email},
+            #{passwordHash}
+        )
+        """)
+    int insertMemberAuth(
+            @Param("memberId") Long memberId,
+            @Param("email") String email,
+            @Param("passwordHash") String passwordHash
+    );
+
+
+    @Select("""
+    SELECT
+        m.member_id,
+        m.email,
+        m.member_name,
+        m.status,
+        a.password_hash
+    FROM member m
+    JOIN member_auth a
+        ON m.member_id = a.member_id
+    WHERE m.email = #{email}
+      AND a.provider = 'LOCAL'
+    """)
+    @org.apache.ibatis.annotations.Results({
+            @org.apache.ibatis.annotations.Result(
+                    property = "memberId",
+                    column = "member_id"
+            ),
+            @org.apache.ibatis.annotations.Result(
+                    property = "email",
+                    column = "email"
+            ),
+            @org.apache.ibatis.annotations.Result(
+                    property = "memberName",
+                    column = "member_name"
+            ),
+            @org.apache.ibatis.annotations.Result(
+                    property = "status",
+                    column = "status"
+            ),
+            @org.apache.ibatis.annotations.Result(
+                    property = "passwordHash",
+                    column = "password_hash"
+            )
+    })
+    MemberLoginInfo findLoginInfoByEmail(
+            @org.apache.ibatis.annotations.Param("email") String email
+    );
+
+    // ?쒖꽦 ?뚯썝 ?대찓??議고쉶
+    @Select("""
+    SELECT email
+    FROM public.member
+    WHERE member_id = #{memberId}
+      AND status = 'ACTIVE'
+    """)
+    String findActiveEmailByMemberId(
+            @Param("memberId") Long memberId
+    );
+
+}
+
+
+
+==================================================
+FILE: \backend\src\main\java\com\doceasy\backend\member\mapper\MemberRefreshTokenMapper.java
+==================================================
+
+package com.doceasy.backend.member.mapper;
+
+import com.doceasy.backend.member.domain.MemberRefreshToken;
+import org.apache.ibatis.annotations.Insert;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Update;
+
+import java.time.OffsetDateTime;
+
+@Mapper
+public interface MemberRefreshTokenMapper {
+
+    // Refresh Token ???
+    @Insert("""
+        INSERT INTO member_refresh_token (
+            member_id,
+            token_hash,
+            expires_at
+        )
+        VALUES (
+            #{memberId},
+            #{tokenHash},
+            #{expiresAt}
+        )
+        """)
+    int insertRefreshToken(
+            @Param("memberId") Long memberId,
+            @Param("tokenHash") String tokenHash,
+            @Param("expiresAt") OffsetDateTime expiresAt
+    );
+
+    // ?좏슚??Refresh Token 議고쉶 諛????좉툑
+    @Select("""
+        SELECT
+            refresh_token_id AS "refreshTokenId",
+            member_id AS "memberId",
+            token_hash AS "tokenHash",
+            expires_at AS "expiresAt",
+            revoked_at AS "revokedAt",
+            created_at AS "createdAt"
+        FROM member_refresh_token
+        WHERE token_hash = #{tokenHash}
+          AND revoked_at IS NULL
+          AND expires_at > CURRENT_TIMESTAMP
+        FOR UPDATE
+        """)
+    MemberRefreshToken findActiveToken(
+            @Param("tokenHash") String tokenHash
+    );
+
+    // Refresh Token ?먭린
+    @Update("""
+        UPDATE member_refresh_token
+        SET revoked_at = CURRENT_TIMESTAMP
+        WHERE token_hash = #{tokenHash}
+          AND revoked_at IS NULL
+        """)
+    int revokeToken(
+            @Param("tokenHash") String tokenHash
+    );
+
+    // ?뚯썝???꾩껜 Refresh Token ?먭린
+    @Update("""
+        UPDATE member_refresh_token
+        SET revoked_at = CURRENT_TIMESTAMP
+        WHERE member_id = #{memberId}
+          AND revoked_at IS NULL
+        """)
+    int revokeAllByMemberId(
+            @Param("memberId") Long memberId
+    );
+}
+
+
+
+==================================================
+FILE: \backend\src\main\java\com\doceasy\backend\member\service\MemberService.java
+==================================================
+package com.doceasy.backend.member.service;
+
+import com.doceasy.backend.common.security.JwtProvider;
+import com.doceasy.backend.member.dto.*;
+import com.doceasy.backend.member.mapper.MemberMapper;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+@Service
+@RequiredArgsConstructor
+public class MemberService {
+
+    private final MemberMapper memberMapper;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtProvider jwtProvider;
+    private final RefreshTokenService refreshTokenService;
+
+    @Transactional
+    public MemberSignupResponse signup(MemberSignupRequest request) {
+
+        // ?대찓??以묐났 ?뺤씤
+        if (memberMapper.countByEmail(request.getEmail()) > 0) {
+            throw new IllegalArgumentException("?대? 媛?낅맂 ?대찓?쇱엯?덈떎.");
+        }
+
+        // 鍮꾨?踰덊샇 ?뷀샇??
+        String encodedPassword =
+                [REDACTED];
+
+        // ?뚯썝 湲곕낯 ?뺣낫 ???
+        Long memberId = memberMapper.insertMember(
+                request.getEmail(),
+                request.getMemberName(),
+                request.getPhone()
+        );
+
+        // 濡쒓렇???몄쬆 ?뺣낫 ???
+        memberMapper.insertMemberAuth(
+                memberId,
+                request.getEmail(),
+                encodedPassword
+        );
+
+        return new MemberSignupResponse(
+                memberId,
+                request.getEmail(),
+                request.getMemberName(),
+                "?뚯썝媛?낆씠 ?꾨즺?섏뿀?듬땲??"
+        );
+    }
+
+
+
+    @Transactional
+    public MemberLoginResponse login(MemberLoginRequest request) {
+
+        // ?뚯썝 議고쉶
+        MemberLoginInfo member =
+                memberMapper.findLoginInfoByEmail(request.getEmail());
+
+        // ?대찓??諛?鍮꾨?踰덊샇 寃利?
+        if (member == null ||
+                !passwordEncoder.matches(
+                        request.getPassword(),
+                        member.getPasswordHash()
+                )) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "?대찓???먮뒗 鍮꾨?踰덊샇媛 ?щ컮瑜댁? ?딆뒿?덈떎."
+            );
+        }
+
+        // ?뚯썝 ?곹깭 寃利?
+        if (!"ACTIVE".equals(member.getStatus())) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "?댁슜?????녿뒗 怨꾩젙?낅땲??"
+            );
+        }
+
+        // Access Token 諛쒓툒
+        String accessToken = jwtProvider.generateAccessToken(
+                member.getMemberId(),
+                member.getEmail()
+        );
+
+        // Refresh Token 諛쒓툒 諛?DB ???
+        String refreshToken = refreshTokenService.issueToken(
+                member.getMemberId()
+        );
+
+        return new MemberLoginResponse(
+                member.getMemberId(),
+                member.getEmail(),
+                member.getMemberName(),
+                "Bearer",
+                accessToken,
+                refreshToken
+        );
+    }
+
+    // ?좏겙 ?щ컻湲?寃곌낵 (?쒕쾭 ?대??먯꽌留??ъ슜)
+    public record RefreshResult(
+            String accessToken,
+            String refreshToken
+    ) {
+    }
+
+    // ?좏겙 ?щ컻湲?
+    @Transactional
+    public RefreshResult refresh(String refreshToken) {
+
+        if (refreshToken == null ||
+                !jwtProvider.validateRefreshToken(refreshToken)) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "?좏슚?섏? ?딆? Refresh Token?낅땲??"
+            );
+        }
+
+        Long memberId =
+                jwtProvider.getMemberId(refreshToken);
+
+        String email =
+                memberMapper.findActiveEmailByMemberId(memberId);
+
+        if (email == null) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "?댁슜?????녿뒗 怨꾩젙?낅땲??"
+            );
+        }
+
+        String newRefreshToken =
+                refreshTokenService.rotateToken(refreshToken);
+
+        String newAccessToken =
+                jwtProvider.generateAccessToken(memberId, email);
+
+        return new RefreshResult(
+                newAccessToken,
+                newRefreshToken
+        );
+    }
+
+    // 濡쒓렇?꾩썐
+    @Transactional
+    public void logout(String refreshToken) {
+
+        refreshTokenService.revokeToken(refreshToken);
+    }
+
+}
+
+
+
+==================================================
+FILE: \backend\src\main\java\com\doceasy\backend\member\service\RefreshTokenService.java
+==================================================
+
+package com.doceasy.backend.member.service;
+
+import com.doceasy.backend.common.security.JwtProvider;
+import com.doceasy.backend.member.domain.MemberRefreshToken;
+import com.doceasy.backend.member.mapper.MemberRefreshTokenMapper;
+
+import lombok.RequiredArgsConstructor;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
+import java.util.HexFormat;
+
+@Service
+@RequiredArgsConstructor
+public class RefreshTokenService {
+
+    private final JwtProvider jwtProvider;
+
+    private final MemberRefreshTokenMapper refreshTokenMapper;
+
+    // Refresh Token 諛쒓툒 諛????
+    @Transactional
+    public String issueToken(Long memberId) {
+
+        String refreshToken =
+                jwtProvider.generateRefreshToken(memberId);
+
+        String tokenHash = hashToken(refreshToken);
+
+        OffsetDateTime expiresAt =
+                jwtProvider.getExpiration(refreshToken)
+                        .atOffset(ZoneOffset.UTC);
+
+        refreshTokenMapper.insertRefreshToken(
+                memberId,
+                tokenHash,
+                expiresAt
+        );
+
+        return refreshToken;
+    }
+
+    // 湲곗〈 Refresh Token 寃利?諛?援먯껜
+    @Transactional
+    public String rotateToken(String refreshToken) {
+
+        if (refreshToken == null ||
+                !jwtProvider.validateRefreshToken(refreshToken)) {
+
+            throw invalidToken();
+        }
+
+        String tokenHash = hashToken(refreshToken);
+
+        MemberRefreshToken savedToken =
+                refreshTokenMapper.findActiveToken(tokenHash);
+
+        if (savedToken == null) {
+            throw invalidToken();
+        }
+
+        Long memberId =
+                jwtProvider.getMemberId(refreshToken);
+
+        if (!memberId.equals(savedToken.getMemberId())) {
+            throw invalidToken();
+        }
+
+        int updated =
+                refreshTokenMapper.revokeToken(tokenHash);
+
+        if (updated != 1) {
+            throw invalidToken();
+        }
+
+        return issueToken(memberId);
+    }
+
+    // ?뱀젙 Refresh Token ?먭린
+    @Transactional
+    public void revokeToken(String refreshToken) {
+
+        if (refreshToken == null || refreshToken.isBlank()) {
+            return;
+        }
+
+        refreshTokenMapper.revokeToken(
+                hashToken(refreshToken)
+        );
+    }
+
+    // ?뚯썝??紐⑤뱺 Refresh Token ?먭린
+    @Transactional
+    public void revokeAllTokens(Long memberId) {
+
+        refreshTokenMapper.revokeAllByMemberId(memberId);
+    }
+
+    // SHA-256 ?댁떆 蹂??
+    private String hashToken(String token) {
+
+        try {
+
+            MessageDigest digest =
+                    MessageDigest.getInstance("SHA-256");
+
+            byte[] hash = digest.digest(
+                    token.getBytes(StandardCharsets.UTF_8)
+            );
+
+            return HexFormat.of().formatHex(hash);
+
+        } catch (NoSuchAlgorithmException e) {
+
+            throw new IllegalStateException(
+                    "?좏겙 ?댁떆 ?앹꽦???ㅽ뙣?덉뒿?덈떎.",
+                    e
+            );
+        }
+    }
+
+    private ResponseStatusException invalidToken() {
+
+        return new ResponseStatusException(
+                HttpStatus.UNAUTHORIZED,
+                "?좏슚?섏? ?딆? Refresh Token?낅땲??"
+        );
+    }
+}
+
+
+
+==================================================
+FILE: \backend\src\main\resources\application.properties
+==================================================
+spring.application.name=backend
+
+
+
+==================================================
+FILE: \backend\src\main\resources\application.yml
+==================================================
+spring:
+  application:
+    name: doc-easy
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/doc_easy
+    username: postgres
+    password: [REDACTED]
+    driver-class-name: org.postgresql.Driver
+
+server:
+  port: 8080
+
+jwt:
+  cookie-secure: ${JWT_COOKIE_SECURE:true}
+  secret: [REDACTED]
+  access-token-expiration: 1800000
+  refresh-token-expiration: 1209600000
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    com.doceasy.backend.common.security: DEBUG
+
+
+==================================================
+FILE: \backend\src\test\java\com\doceasy\backend\BackendApplicationTests.java
+==================================================
+package com.doceasy.backend;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class BackendApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}
+
+
+
+==================================================
+FILE: \frontend\.oxlintrc.json
+==================================================
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
+
+
+
+==================================================
+FILE: \frontend\index.html
+==================================================
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+
+  <link rel="icon" type="image/svg+xml" href="/doco.svg" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="description" content="AI 臾몄꽌 ?묒꽦 ?뚮옯?? />
+
+  <title>doco - 臾몄꽌 ?묒꽦???덈줈???쒖옉</title>
+</head>
+
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
+
+
+==================================================
+FILE: \frontend\package.json
+==================================================
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "axios": "^1.23.0",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.98.0",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5"
+  }
+}
+
+
+
+==================================================
+FILE: \frontend\package-lock.json
+==================================================
+{
+  "name": "frontend",
+  "version": "0.0.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "frontend",
+      "version": "0.0.0",
+      "dependencies": {
+        "@tailwindcss/vite": "^4.3.5",
+        "axios": "^1.23.0",
+        "lucide-react": "^1.96.0",
+        "motion": "^15.0.3",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "react-router-dom": "^7.18.8",
+        "tailwindcss": "^4.3.5"
+      },
+      "devDependencies": {
+        "@types/node": "^26.6.12",
+        "@types/react": "^19.3.4",
+        "@types/react-dom": "^19.3.0",
+        "@vitejs/plugin-react": "^6.3.1",
+        "oxlint": "^1.98.0",
+        "typescript": "~7.1.2",
+        "vite": "^8.4.5"
+      }
+    },
+    "node_modules/@jridgewell/gen-mapping": {
+      "version": "0.3.13",
+      "resolved": "https://registry.npmjs.org/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz",
+      "integrity": "sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==",
+      "license": "MIT",
+      "dependencies": {
+        "@jridgewell/sourcemap-codec": "^1.5.0",
+        "@jridgewell/trace-mapping": "^0.3.24"
+      }
+    },
+    "node_modules/@jridgewell/remapping": {
+      "version": "2.3.5",
+      "resolved": "https://registry.npmjs.org/@jridgewell/remapping/-/remapping-2.3.5.tgz",
+      "integrity": "sha512-LI9u/+laYG4Ds1TDKSJW2YPrIlcVYOwi2fUC6xB43lueCjgxV4lffOCZCtYFiH6TNOX+tQKXx97T4IKHbhyHEQ==",
+      "license": "MIT",
+      "dependencies": {
+        "@jridgewell/gen-mapping": "^0.3.5",
+        "@jridgewell/trace-mapping": "^0.3.24"
+      }
+    },
+    "node_modules/@jridgewell/resolve-uri": {
+      "version": "3.1.3",
+      "resolved": "https://registry.npmjs.org/@jridgewell/resolve-uri/-/resolve-uri-3.1.3.tgz",
+      "integrity": "sha512-lhTtjtoEArWBjismtfS761S9Hlyn+nIZqOZVYoZ1Xn82PMNMVnk+jj/NhC4fAXGTs7ydONcJiR5vyQBTMDu27g==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=6.0.0"
+      }
+    },
+    "node_modules/@jridgewell/sourcemap-codec": {
+      "version": "1.6.0",
+      "resolved": "https://registry.npmjs.org/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.6.0.tgz",
+      "integrity": "sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==",
+      "license": "MIT"
+    },
+    "node_modules/@jridgewell/trace-mapping": {
+      "version": "0.3.31",
+      "resolved": "https://registry.npmjs.org/@jridgewell/trace-mapping/-/trace-mapping-0.3.31.tgz",
+      "integrity": "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==",
+      "license": "MIT",
+      "dependencies": {
+        "@jridgewell/resolve-uri": "^3.1.0",
+        "@jridgewell/sourcemap-codec": "^1.4.14"
+      }
+    },
+    "node_modules/@oxc-project/types": {
+      "version": "0.164.0",
+      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.164.0.tgz",
+      "integrity": "sha512-1JjEcP70HexWwqyVcprAljkmeuPuX455ayiUrqnbXEt3NeN/N0+qxCkln3Gywccyd625TfmrqY3nwoLyKO6r6g==",
+      "license": "MIT",
+      "funding": {
+        "url": "https://github.com/sponsors/oxc-project"
+      }
+    },
+    "node_modules/@oxlint/binding-android-arm-eabi": {
+      "version": "1.99.0",
+      "resolved": "https://registry.npmjs.org/@oxlint/binding-android-arm-eabi/-/binding-android-arm-eabi-1.99.0.tgz",
+      "integrity": "sha512-eUYXRcx2R1OH1psDqbeWpnxuMtLEbzUxG3eYCdvXy3hXwh/AyWGvtjrb2jYIgbYIt2L2MbLfx5kZgH4RBgVb1w==",
+      "cpu": [
+        "arm"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "android"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@oxlint/binding-android-arm64": {
+      "version": "1.99.0",
+      "resolved": "https://registry.npmjs.org/@oxlint/binding-android-arm64/-/binding-android-arm64-1.99.0.tgz",
+      "integrity": "sha512-77CDZT1v8jmXOf+SOhoMsOc4IJ/CXP1IrfcR3YcfDsc89tZSgsOAQM8QZ91gYvv2og8EWQiL94/wEd/qSFn/DQ==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "android"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@oxlint/binding-darwin-arm64": {
+      "version": "1.99.0",
+      "resolved": "https://registry.npmjs.org/@oxlint/binding-darwin-arm64/-/binding-darwin-arm64-1.99.0.tgz",
+      "integrity": "sha512-nuVgl3QwGbQjRD10A776x0HVtJC7YlMQZO63IoGeCmKsxshb+hszANQBiVUUfzlV0wWewSyZGpor206uJziVHA==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@oxlint/binding-darwin-x64": {
+      "version": "1.99.0",
+      "resolved": "https://registry.npmjs.org/@oxlint/binding-darwin-x64/-/binding-darwin-x64-1.99.0.tgz",
+      "integrity": "sha512-WK6qI/ZCuTEqIVkTgECbBDTxyCykz4WyglGa6AOMwiT17mIxDBTXIZ6B6XyXKj/704bpfPX5HNNIl9EnZqVdEQ==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@oxlint/binding-freebsd-x64": {
+      "version": "1.99.0",
+      "resolved": "https://registry.npmjs.org/@oxlint/binding-freebsd-x64/-/binding-freebsd-x64-1.99.0.tgz",
+      "integrity": "sha512-mx75aJt/+Evs9vTdZvor+HYp+QS3mtIayqIdk7VggnMmrA0phY4nVLWZTyLeBaI74Eilu3M7lhcpkcK9sWkfkQ==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "freebsd"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@oxlint/binding-linux-arm-gnueabihf": {
+      "version": "1.99.0",
+      "resolved": "https://registry.npmjs.org/@oxlint/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.99.0.tgz",
+      "integrity": "sha512-ew5iY1dYG90Q/EmfiKkFmgH5C/R7HmSz0EyvoqLjLx/o3wSib8ChSsA3Zhz49SibbNHi29YglD9fHQC0pIWNLg==",
+      "cpu": [
+        "arm"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@oxlint/binding-linux-arm-musleabihf": {
+      "version": "1.99.0",
+      "resolved": "https://registry.npmjs.org/@oxlint/binding-linux-arm-musleabihf/-/binding-linux-arm-musleabihf-1.99.0.tgz",
+      "integrity": "sha512-3iTNduu8sV5V128OcI0Gy8Sn/nwcgyd9H3QbBOqd9t6Wqk5BHzUxRVj/9V87bzoE9qkTtrmVe0JpPznj5sCOBQ==",
+      "cpu": [
+        "arm"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@oxlint/binding-linux-arm64-gnu": {
+      "version": "1.99.0",
+      "resolved": "https://registry.npmjs.org/@oxlint/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.99.0.tgz",
+      "integrity": "sha512-esHgJhagJBzHEqBS1H6Grg4TZrZ79TWxHG+Y66Sn45qsR4R0srjkzHwbdKwaQQ3qr/fn97/t3cKzVlb6hqdsrQ==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@oxlint/binding-linux-arm64-musl": {
+      "version": "1.99.0",
+      "resolved": "https://registry.npmjs.org/@oxlint/binding-linux-arm64-musl/-/binding-linux-arm64-musl-1.99.0.tgz",
+      "integrity": "sha512-7ZjEgwhdeHoPHWxbbvxxq8DA8FBnopTXaYuFBOjJ808jageID0aYy3mX+cIr1YumQ46hrq4rePsxF7IXb8V7VQ==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "libc": [
+        "musl"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@oxlint/binding-linux-ppc64-gnu": {
+      "version": "1.99.0",
+      "resolved": "https://registry.npmjs.org/@oxlint/binding-linux-ppc64-gnu/-/binding-linux-ppc64-gnu-1.99.0.tgz",
+      "integrity": "sha512-/zSSwhSZrCvIN3nD8Xd7bpfjVmbScZNyhzN1ncmBViZcdYmEYHbDZ8ZLfyOKvHxyb8ciH2kNbIf95JI7HmNv7Q==",
+      "cpu": [
+        "ppc64"
+      ],
+      "dev": true,
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@oxlint/binding-linux-riscv64-gnu": {
+      "version": "1.99.0",
+      "resolved": "https://registry.npmjs.org/@oxlint/binding-linux-riscv64-gnu/-/binding-linux-riscv64-gnu-1.99.0.tgz",
+      "integrity": "sha512-7GpJ+jrOTtSktyr5qoBquLfaWydBhVHi2RAK5t87BHWrRki1eQB2lirBcC2MdiWy2ydWm03vzhbV8v2Zhh14Fw==",
+      "cpu": [
+        "riscv64"
+      ],
+      "dev": true,
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@oxlint/binding-linux-riscv64-musl": {
+      "version": "1.99.0",
+      "resolved": "https://registry.npmjs.org/@oxlint/binding-linux-riscv64-musl/-/binding-linux-riscv64-musl-1.99.0.tgz",
+      "integrity": "sha512-sG2paVBWEeI4eU1Ev1GYxeSXpgzh4QmJe9pP/ISjwj7E8ZvTfoRC8G3McE6oaQjMFM8NXZw3cdub0ptsqWCu4w==",
+      "cpu": [
+        "riscv64"
+      ],
+      "dev": true,
+      "libc": [
+        "musl"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@oxlint/binding-linux-s390x-gnu": {
+      "version": "1.99.0",
+      "resolved": "https://registry.npmjs.org/@oxlint/binding-linux-s390x-gnu/-/binding-linux-s390x-gnu-1.99.0.tgz",
+      "integrity": "sha512-ibUY1uWl/xEUQug1GOJj74ML3cYtKqWPg3Jqf8ev/10eTXVZHdI9FuUhU06KUe64kv32+ZTx694N8sbcTQAOnQ==",
+      "cpu": [
+        "s390x"
+      ],
+      "dev": true,
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@oxlint/binding-linux-x64-gnu": {
+      "version": "1.99.0",
+      "resolved": "https://registry.npmjs.org/@oxlint/binding-linux-x64-gnu/-/binding-linux-x64-gnu-1.99.0.tgz",
+      "integrity": "sha512-tSnRsPhvbpqkMc8fi9O85iQ2xZCqbhEruVs9yuXAASCeZUrzBImuDvqAR8AEDImdynDZlEQu0u0AAgJk0ADnnQ==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@oxlint/binding-linux-x64-musl": {
+      "version": "1.99.0",
+      "resolved": "https://registry.npmjs.org/@oxlint/binding-linux-x64-musl/-/binding-linux-x64-musl-1.99.0.tgz",
+      "integrity": "sha512-ZRl+BFUVYt5g/8H/QxWiqyGTr0o8Kty8N/qQZWHDBi3FSAessR0ODjC5H1c0KG/0MyXAuW/n7ROfyf0Kgm6vtQ==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "libc": [
+        "musl"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@oxlint/binding-openharmony-arm64": {
+      "version": "1.99.0",
+      "resolved": "https://registry.npmjs.org/@oxlint/binding-openharmony-arm64/-/binding-openharmony-arm64-1.99.0.tgz",
+      "integrity": "sha512-GOfzotcGHUOHdd9FQTts6qsO7jl7iQFCbly7rvbG6b98g+dz9Kaaec225B3dBEpfd1OLsLgMxUYlhdCDr6hscQ==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "openharmony"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@oxlint/binding-win32-arm64-msvc": {
+      "version": "1.99.0",
+      "resolved": "https://registry.npmjs.org/@oxlint/binding-win32-arm64-msvc/-/binding-win32-arm64-msvc-1.99.0.tgz",
+      "integrity": "sha512-e0QK2h+xPRjbxvImMiSJ8cO7easvtr+34hSyzWh1llhvS9g5RtwoZ8zKC8tP3iqSwiataUqy0dVN6o/3ViA12g==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@oxlint/binding-win32-ia32-msvc": {
+      "version": "1.99.0",
+      "resolved": "https://registry.npmjs.org/@oxlint/binding-win32-ia32-msvc/-/binding-win32-ia32-msvc-1.99.0.tgz",
+      "integrity": "sha512-LyN3w9BtJrkggacsffwNXLJKvx+ydveygD0hF4A/XbTnyvHBTY6NU8499rjhI3hCJjgbgDpcCVNx0vFY8i6paw==",
+      "cpu": [
+        "ia32"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@oxlint/binding-win32-x64-msvc": {
+      "version": "1.99.0",
+      "resolved": "https://registry.npmjs.org/@oxlint/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.99.0.tgz",
+      "integrity": "sha512-HS6hOYbN2zJIM2mPND4V4Tnj+vx1FBLhdo/zZQh9+RHRvZ4WfMgVVfP4V4xF5Yj51aAs9HI3eFIjbf4ssaMfJQ==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@rolldown/binding-android-arm-eabi": {
+      "version": "1.6.0",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.6.0.tgz",
+      "integrity": "sha512-YMjMgmqf/nk+tzo2uKPmggduG4Ep9PU55Q9neFpo1b22ptLEl0+Ojww4pPh9uFaI7En7ylfX/RUh9WU6RBGq6w==",
+      "cpu": [
+        "arm"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "android"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@rolldown/binding-android-arm64": {
+      "version": "1.6.0",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.6.0.tgz",
+      "integrity": "sha512-Arp/Q73KCgnKzor/mYxJe7+Ev3d6aO+hdkK18DdILNRANJ+13MuE5GW6b1msPa56Glselr+WIIMIgvWswbGuMg==",
+      "cpu": [
+        "arm64"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "android"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@rolldown/binding-darwin-arm64": {
+      "version": "1.6.0",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.6.0.tgz",
+      "integrity": "sha512-kUcrlr6013TFzjkM4tcZfPFRERTn2RsGgrOjdxCCPrp1Qnx1DXN3fwAQDAtfO7i2KzpzcnVc90YSeI3/8KHGhQ==",
+      "cpu": [
+        "arm64"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@rolldown/binding-darwin-x64": {
+      "version": "1.6.0",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-x64/-/binding-darwin-x64-1.6.0.tgz",
+      "integrity": "sha512-3yNPT2FTwiEBdkevHdXKtP8a0Q6voIUrSQFPEoljKSPJYEUZybGKkWM1sOxbkpC7MxGKEfx7QjIZN0Fjd1KQWA==",
+      "cpu": [
+        "x64"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@rolldown/binding-freebsd-x64": {
+      "version": "1.6.0",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-freebsd-x64/-/binding-freebsd-x64-1.6.0.tgz",
+      "integrity": "sha512-76kz89+iJAc5BsCB9/l1+uD0/OcTAEs2sfYD5chqZzYI8Ndpt8omRYrh5PkXfx7ZGtdLj/0QAPOSvMEKiTnVYA==",
+      "cpu": [
+        "x64"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "freebsd"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@rolldown/binding-linux-arm-gnueabihf": {
+      "version": "1.6.0",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.6.0.tgz",
+      "integrity": "sha512-8cKhSRoBx+lZlsSC2wLmxFYRZTdhFL9i2nbmX7X87yV3q0684LJuV/BGLXfegeLq5UDY4I4aaEiMkx3hRaZhlw==",
+      "cpu": [
+        "arm"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@rolldown/binding-linux-arm64-gnu": {
+      "version": "1.6.0",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.6.0.tgz",
+      "integrity": "sha512-UqQU5+Sb1Pz69Owl0aOWPFy0d1n3HAKM5aVATw2nH3IpoZkfMi96p5vJRtjJxEPfPRaA3v5Kdku1ExbeM7lG0A==",
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@rolldown/binding-linux-arm64-musl": {
+      "version": "1.6.0",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-musl/-/binding-linux-arm64-musl-1.6.0.tgz",
+      "integrity": "sha512-i1FzHA/zY03Ri01exOVOjfDEGn2agbJFWcVjUdr13dGHfoLk6L4O/sN/3eyBBhtFJkPamKYols5Z2fIFk7GonA==",
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [
+        "musl"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@rolldown/binding-linux-ppc64-gnu": {
+      "version": "1.6.0",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-ppc64-gnu/-/binding-linux-ppc64-gnu-1.6.0.tgz",
+      "integrity": "sha512-2Yj9aJhXZUXjg832eLgdqx1MFqsLWLC0285bJOPDk8xywNaDMqUo+hDhglwDA0/sj25U0RzB7wGZBxbHGWKxug==",
+      "cpu": [
+        "ppc64"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@rolldown/binding-linux-s390x-gnu": {
+      "version": "1.6.0",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-s390x-gnu/-/binding-linux-s390x-gnu-1.6.0.tgz",
+      "integrity": "sha512-t3ULUwmiMOnCY/g7FlqGJMbjiNZ0L0JcwD9LKQfo+UOVgC2EYStbptS7E0CkyquNAv1RuVISfLgjkLyNo9KIlw==",
+      "cpu": [
+        "s390x"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@rolldown/binding-linux-x64-gnu": {
+      "version": "1.6.0",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-x64-gnu/-/binding-linux-x64-gnu-1.6.0.tgz",
+      "integrity": "sha512-Y9Re7e4aVfA/lfgVMbbMb9+D2d4kZzqnIz1EpfM38anIuz2fE1TkJt+143oXY7qvOk+lyVBxljBXWaWRdUZlCg==",
+      "cpu": [
+        "x64"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@rolldown/binding-linux-x64-musl": {
+      "version": "1.6.0",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-x64-musl/-/binding-linux-x64-musl-1.6.0.tgz",
+      "integrity": "sha512-OxehJv+vK1JmD950aDJ60SdunzRWgXs3CEu0L7TSObEN9KLfK6ivszN2t7U+Yyd5oFK7ltkkfd3IAdio5triJw==",
+      "cpu": [
+        "x64"
+      ],
+      "libc": [
+        "musl"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@rolldown/binding-openharmony-arm64": {
+      "version": "1.6.0",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-openharmony-arm64/-/binding-openharmony-arm64-1.6.0.tgz",
+      "integrity": "sha512-RaxEZO6i52uiwpySyPtHtt+5piyxCGuK+3wKiR79rYpEa8S0/4ckQ4589m8yhRZuRWuZo8JsmfhT/LDF8GbLCA==",
+      "cpu": [
+        "arm64"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "openharmony"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@rolldown/binding-wasm32-wasi": {
+      "version": "1.6.0",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-wasm32-wasi/-/binding-wasm32-wasi-1.6.0.tgz",
+      "integrity": "sha512-YNbCfRtylAMEQkflmrQoUXmkmJ1lURu/Fm7SWHw3Pb3ZRhnFiOc4Ma+57/qHGF2tiQfOW/3J7gUk6xHpzw1Maw==",
+      "cpu": [
+        "wasm32"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "dependencies": {
+        "@oxc-project/types": "0.164.0"
+      },
+      "engines": {
+        "node": "^20.19.0 || ^22.13.0 || >=23.5.0"
+      }
+    },
+    "node_modules/@rolldown/binding-win32-arm64-msvc": {
+      "version": "1.6.0",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-win32-arm64-msvc/-/binding-win32-arm64-msvc-1.6.0.tgz",
+      "integrity": "sha512-8sFFBSzh/1HOH31mK2lvjVKsWB/nWS8SpxV/WmaJEsvhr2xQ4umPknatY2vDVPlq/L8om65dGZyRDlnz5gwD1Q==",
+      "cpu": [
+        "arm64"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@rolldown/binding-win32-x64-msvc": {
+      "version": "1.6.0",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.6.0.tgz",
+      "integrity": "sha512-LQWydeQypYkdXkFeOVqhzvqajAsiVGaUdwOSa4lojwYv17SNCpelIPhLeTiZt3suqe8SEk1toilbAw77g3pRAw==",
+      "cpu": [
+        "x64"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    "node_modules/@rolldown/pluginutils": {
+      "version": "1.1.2",
+      "resolved": "https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.1.2.tgz",
+      "integrity": "sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==",
+      "license": "MIT"
+    },
+    "node_modules/@tailwindcss/node": {
+      "version": "4.3.5",
+      "resolved": "https://registry.npmjs.org/@tailwindcss/node/-/node-4.3.5.tgz",
+      "integrity": "sha512-yT53FzV4ke0cr/BguDxhWMpm5MJu1O2muzk+tKw6lKHjODAsYArBbWwFbJiaksfzFv1tpkO9QHGzmfs1hJT66g==",
+      "license": "MIT",
+      "dependencies": {
+        "@jridgewell/remapping": "^2.3.5",
+        "enhanced-resolve": "^5.24.5",
+        "jiti": "^2.7.0",
+        "lightningcss": "1.33.0",
+        "magic-string": "^1.1.0",
+        "source-map-js": "^1.2.1",
+        "tailwindcss": "4.3.5"
+      }
+    },
+    "node_modules/@tailwindcss/oxide": {
+      "version": "4.3.5",
+      "resolved": "https://registry.npmjs.org/@tailwindcss/oxide/-/oxide-4.3.5.tgz",
+      "integrity": "sha512-PynqGLZsZvwM9tqD/CUxkOIfyd6K5elZ2MooauzJryP/UqXYgi3yYbtt3N0Xe+MHV/eFKPFQCEfIKAqlAS1CBg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 20"
+      },
+      "optionalDependencies": {
+        "@tailwindcss/oxide-android-arm64": "4.3.5",
+        "@tailwindcss/oxide-darwin-arm64": "4.3.5",
+        "@tailwindcss/oxide-darwin-x64": "4.3.5",
+        "@tailwindcss/oxide-freebsd-x64": "4.3.5",
+        "@tailwindcss/oxide-linux-arm-gnueabihf": "4.3.5",
+        "@tailwindcss/oxide-linux-arm64-gnu": "4.3.5",
+        "@tailwindcss/oxide-linux-arm64-musl": "4.3.5",
+        "@tailwindcss/oxide-linux-x64-gnu": "4.3.5",
+        "@tailwindcss/oxide-linux-x64-musl": "4.3.5",
+        "@tailwindcss/oxide-wasm32-wasi": "4.3.5",
+        "@tailwindcss/oxide-win32-arm64-msvc": "4.3.5",
+        "@tailwindcss/oxide-win32-x64-msvc": "4.3.5"
+      }
+    },
+    "node_modules/@tailwindcss/oxide-android-arm64": {
+      "version": "4.3.5",
+      "resolved": "https://registry.npmjs.org/@tailwindcss/oxide-android-arm64/-/oxide-android-arm64-4.3.5.tgz",
+      "integrity": "sha512-Se0z5xMqcSQanJD1IYmO0cGpK3iv0fp3ZsIT7xRJZ1Da5PghvNoc46zz4jIQn+aan3dV9T8AermFNN9QPmsh0Q==",
+      "cpu": [
+        "arm64"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "android"
+      ],
+      "engines": {
+        "node": ">= 20"
+      }
+    },
+    "node_modules/@tailwindcss/oxide-darwin-arm64": {
+      "version": "4.3.5",
+      "resolved": "https://registry.npmjs.org/@tailwindcss/oxide-darwin-arm64/-/oxide-darwin-arm64-4.3.5.tgz",
+      "integrity": "sha512-UPrgTDuUbvmqGMZuCnmI3FKee/tYKzKdp00/kuB4oSGB213VYg8QTdF7lVhnPoBXq/mIfJ+ILoBFqNOboWcMwQ==",
+      "cpu": [
+        "arm64"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": ">= 20"
+      }
+    },
+    "node_modules/@tailwindcss/oxide-darwin-x64": {
+      "version": "4.3.5",
+      "resolved": "https://registry.npmjs.org/@tailwindcss/oxide-darwin-x64/-/oxide-darwin-x64-4.3.5.tgz",
+      "integrity": "sha512-E+p7HEtjI0b8D7kbbWxH067cGui6d4c79COGko9fAPVE3rwc1E7ld2HFCbaG86AOGWS5VKQYqZOaf38ya4uxTQ==",
+      "cpu": [
+        "x64"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": ">= 20"
+      }
+    },
+    "node_modules/@tailwindcss/oxide-freebsd-x64": {
+      "version": "4.3.5",
+      "resolved": "https://registry.npmjs.org/@tailwindcss/oxide-freebsd-x64/-/oxide-freebsd-x64-4.3.5.tgz",
+      "integrity": "sha512-yWEWcWyAG7rWOcTpJTjdhQ3pcaFY2h+0bqTRfgU3G2fz87ZU3AKdvdZKhslD+kyHnjBUWKvNdRYwIYC5dI1tIg==",
+      "cpu": [
+        "x64"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "freebsd"
+      ],
+      "engines": {
+        "node": ">= 20"
+      }
+    },
+    "node_modules/@tailwindcss/oxide-linux-arm-gnueabihf": {
+      "version": "4.3.5",
+      "resolved": "https://registry.npmjs.org/@tailwindcss/oxide-linux-arm-gnueabihf/-/oxide-linux-arm-gnueabihf-4.3.5.tgz",
+      "integrity": "sha512-WmeVjtJhZlr+smpqcdR2kQkkn6arHIJnUIBxTO2EJcTLGY1ecVXNo2hbSn8xc0IH2aEtys936iMWKGyj0GaKnA==",
+      "cpu": [
+        "arm"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">= 20"
+      }
+    },
+    "node_modules/@tailwindcss/oxide-linux-arm64-gnu": {
+      "version": "4.3.5",
+      "resolved": "https://registry.npmjs.org/@tailwindcss/oxide-linux-arm64-gnu/-/oxide-linux-arm64-gnu-4.3.5.tgz",
+      "integrity": "sha512-DTCSyucc6ShMp1QMqV5R94Z7xlgNgUzkGmFF1rL5HH2Qjy4eSmEqy+YLGkqqYvWa4sILtgrBt1JjRKbneQtiFQ==",
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">= 20"
+      }
+    },
+    "node_modules/@tailwindcss/oxide-linux-arm64-musl": {
+      "version": "4.3.5",
+      "resolved": "https://registry.npmjs.org/@tailwindcss/oxide-linux-arm64-musl/-/oxide-linux-arm64-musl-4.3.5.tgz",
+      "integrity": "sha512-H9lsvO4x9E4nE4Hi8h7NHHw0O/kcVSu+iOyFHNGdYzazGgDjFHZbE6S3hQ8kMcbNXSBlMdNi67LV5EVqtpaJtw==",
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [
+        "musl"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">= 20"
+      }
+    },
+    "node_modules/@tailwindcss/oxide-linux-x64-gnu": {
+      "version": "4.3.5",
+      "resolved": "https://registry.npmjs.org/@tailwindcss/oxide-linux-x64-gnu/-/oxide-linux-x64-gnu-4.3.5.tgz",
+      "integrity": "sha512-4uxQvtBvPuIdl13WfUBj9xMZHH14PtHZ8OZdtLmdyDtG66sCa1t599NZT+jagkUzRtWhuul1qRZQ1nAJscXN5g==",
+      "cpu": [
+        "x64"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">= 20"
+      }
+    },
+    "node_modules/@tailwindcss/oxide-linux-x64-musl": {
+      "version": "4.3.5",
+      "resolved": "https://registry.npmjs.org/@tailwindcss/oxide-linux-x64-musl/-/oxide-linux-x64-musl-4.3.5.tgz",
+      "integrity": "sha512-0JQAzs7jwbA7O6+z/adU+Jk3AXwsu3npAhtr5escXS7TqEqWcaDV7qHuI+0Vy/KQRuVGnLQREcSJWYauyV3oqg==",
+      "cpu": [
+        "x64"
+      ],
+      "libc": [
+        "musl"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">= 20"
+      }
+    },
+    "node_modules/@tailwindcss/oxide-wasm32-wasi": {
+      "version": "4.3.5",
+      "resolved": "https://registry.npmjs.org/@tailwindcss/oxide-wasm32-wasi/-/oxide-wasm32-wasi-4.3.5.tgz",
+      "integrity": "sha512-OJhFmlEfdzMr+avACdi40RPtnkW0B6hXyxL/8r+tnEHBWZji36CYRjEXrrvgBmaYsD3oEOBqwYFRKsYvzFe7Bw==",
+      "bundleDependencies": [
+        "@napi-rs/wasm-runtime",
+        "@emnapi/core",
+        "@emnapi/runtime",
+        "@tybys/wasm-util",
+        "@emnapi/wasi-threads",
+        "tslib"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "dependencies": {
+        "@emnapi/core": "^1.11.3",
+        "@emnapi/runtime": "^1.11.3",
+        "@emnapi/wasi-threads": "^1.2.3",
+        "@napi-rs/wasm-runtime": "^1.2.2",
+        "@tybys/wasm-util": "^0.10.3",
+        "tslib": "^2.8.1"
+      },
+      "engines": {
+        "node": "^20.19.0 || ^22.13.0 || >=23.5.0"
+      }
+    },
+    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/core": {
+      "version": "1.11.3",
+      "inBundle": true,
+      "license": "MIT",
+      "optional": true,
+      "dependencies": {
+        "@emnapi/wasi-threads": "1.2.3",
+        "tslib": "^2.4.0"
+      }
+    },
+    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/runtime": {
+      "version": "1.11.3",
+      "inBundle": true,
+      "license": "MIT",
+      "optional": true,
+      "dependencies": {
+        "tslib": "^2.4.0"
+      }
+    },
+    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/wasi-threads": {
+      "version": "1.2.3",
+      "inBundle": true,
+      "license": "MIT",
+      "optional": true,
+      "dependencies": {
+        "tslib": "^2.4.0"
+      }
+    },
+    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@napi-rs/wasm-runtime": {
+      "version": "1.2.2",
+      "inBundle": true,
+      "license": "MIT",
+      "optional": true,
+      "dependencies": {
+        "@tybys/wasm-util": "^0.10.3"
+      },
+      "engines": {
+        "node": "^20.19.0 || ^22.13.0 || >=23.5.0"
+      },
+      "funding": {
+        "type": "github",
+        "url": "https://github.com/sponsors/Brooooooklyn"
+      },
+      "peerDependencies": {
+        "@emnapi/core": "^1.7.1 || ^2.0.0-alpha.3",
+        "@emnapi/runtime": "^1.7.1 || ^2.0.0-alpha.3"
+      }
+    },
+    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@tybys/wasm-util": {
+      "version": "0.10.3",
+      "inBundle": true,
+      "license": "MIT",
+      "optional": true,
+      "dependencies": {
+        "tslib": "^2.4.0"
+      }
+    },
+    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/tslib": {
+      "version": "2.8.1",
+      "inBundle": true,
+      "license": "0BSD",
+      "optional": true
+    },
+    "node_modules/@tailwindcss/oxide-win32-arm64-msvc": {
+      "version": "4.3.5",
+      "resolved": "https://registry.npmjs.org/@tailwindcss/oxide-win32-arm64-msvc/-/oxide-win32-arm64-msvc-4.3.5.tgz",
+      "integrity": "sha512-9o8jgthi+QE5eandnboiJT64VQfnIArfZzSTdgbhEK5aafdiu2jTW9Honi/mwYHxBZuH1vAC57IFyrh+0iK5Gg==",
+      "cpu": [
+        "arm64"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": ">= 20"
+      }
+    },
+    "node_modules/@tailwindcss/oxide-win32-x64-msvc": {
+      "version": "4.3.5",
+      "resolved": "https://registry.npmjs.org/@tailwindcss/oxide-win32-x64-msvc/-/oxide-win32-x64-msvc-4.3.5.tgz",
+      "integrity": "sha512-XiKFfIy1RWe7qK4WqByxNW7Oz1/nkOy8o/BWhHminyV1PmpUd8Eedj5v2A8h2kpqeVlz6xRnwk9Fr/ZXNLcZfg==",
+      "cpu": [
+        "x64"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": ">= 20"
+      }
+    },
+    "node_modules/@tailwindcss/vite": {
+      "version": "4.3.5",
+      "resolved": "https://registry.npmjs.org/@tailwindcss/vite/-/vite-4.3.5.tgz",
+      "integrity": "sha512-BCNiY0a1ZjdOHVqw7kyb7U72BwfMF3dfUuN+tQsLWky/J5JOI/r7abibglXfygrZhVO/3u3V+E25kkKTeMkXaQ==",
+      "license": "MIT",
+      "dependencies": {
+        "@tailwindcss/node": "4.3.5",
+        "@tailwindcss/oxide": "4.3.5",
+        "tailwindcss": "4.3.5"
+      },
+      "peerDependencies": {
+        "vite": "^5.2.0 || ^6 || ^7 || ^8"
+      }
+    },
+    "node_modules/@types/node": {
+      "version": "26.6.12",
+      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.12.tgz",
+      "integrity": "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==",
+      "devOptional": true,
+      "license": "MIT",
+      "dependencies": {
+        "undici-types": "~8.9.0"
+      }
+    },
+    "node_modules/@types/react": {
+      "version": "19.3.4",
+      "resolved": "https://registry.npmjs.org/@types/react/-/react-19.3.4.tgz",
+      "integrity": "sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==",
+      "devOptional": true,
+      "license": "MIT",
+      "dependencies": {
+        "csstype": "^3.2.2"
+      }
+    },
+    "node_modules/@types/react-dom": {
+      "version": "19.3.0",
+      "resolved": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.3.0.tgz",
+      "integrity": "sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==",
+      "dev": true,
+      "license": "MIT",
+      "peerDependencies": {
+        "@types/react": "^19.3.0"
+      }
+    },
+    "node_modules/@typescript/typescript-aix-ppc64": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-aix-ppc64/-/typescript-aix-ppc64-7.1.2.tgz",
+      "integrity": "sha512-YsNgZa+GznqU44qLeZgixR7cwSCJO9WHuI0bf7CtPV8Z1knfzy5kIU/I+P5b4BLtNNLyz6OAbDHLzCFN+jJLpg==",
+      "cpu": [
+        "ppc64"
+      ],
+      "dev": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "aix"
+      ],
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "node_modules/@typescript/typescript-android-arm64": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-android-arm64/-/typescript-android-arm64-7.1.2.tgz",
+      "integrity": "sha512-n2PyVOnlJtU4vqVxi2U3DknIcKjuGwGgXBiOjo3UOmF2isK3a14iZGTeNBjUZSGcmaU2t8OBuEXOtq3oPv5Iqw==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "android"
+      ],
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "node_modules/@typescript/typescript-darwin-arm64": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-darwin-arm64/-/typescript-darwin-arm64-7.1.2.tgz",
+      "integrity": "sha512-ROVgh8dtipoZEPF/9iT0KXjmSYYqEvJkE0lZ04hCOXuJM7aaZk/cqorkjTTxTg5flNNmgTkinIMKLso7xsqQAA==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "node_modules/@typescript/typescript-darwin-x64": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-darwin-x64/-/typescript-darwin-x64-7.1.2.tgz",
+      "integrity": "sha512-M6lYqP/RRk/R7qhC1/1w529Ta9j+xPmPC07VVqJffPRDcSeV6gapFu3z6kpjv8pt5D3ukjjonG7OZ+6laa4A9Q==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "node_modules/@typescript/typescript-freebsd-arm64": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-freebsd-arm64/-/typescript-freebsd-arm64-7.1.2.tgz",
+      "integrity": "sha512-HwXqnoIqGZw5Tqkg6rErOfs2LSsvQDJ1+QwoPVVVlS5UI9mUIc0/h+yAO6guvSn4gg9RqfcvxP2kcIIV4CxGGw==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "freebsd"
+      ],
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "node_modules/@typescript/typescript-freebsd-x64": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-freebsd-x64/-/typescript-freebsd-x64-7.1.2.tgz",
+      "integrity": "sha512-rrb0b6dPAgqvLCu6/dz7+urwmnikpWlbo7f75GjZTL1yZzM0KTiDH3o+2uKorWW0U2+EoUHnzDxMKKWOFXB/0A==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "freebsd"
+      ],
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "node_modules/@typescript/typescript-linux-arm": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-arm/-/typescript-linux-arm-7.1.2.tgz",
+      "integrity": "sha512-FyanH4+/SarhqHEKDgTEObfKxoIWAlyMCwU37gAoZY9S3Fz6IOttqXQzL4QWac2hGZglbLw8RWyNiDcU9gGO0Q==",
+      "cpu": [
+        "arm"
+      ],
+      "dev": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "node_modules/@typescript/typescript-linux-arm64": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-arm64/-/typescript-linux-arm64-7.1.2.tgz",
+      "integrity": "sha512-zq0kYEeJC23DfgGqh8muxOJEAhNxbWpsHpjz1iSex7sO7mX5tGZsLPmIGQO7IkJPQYNLxSQRX4FHpvH094uT1w==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "node_modules/@typescript/typescript-linux-loong64": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-loong64/-/typescript-linux-loong64-7.1.2.tgz",
+      "integrity": "sha512-0KSGwfqibTsLMvWZ7Y7jqZNeGYLpi8ckcbW9Ucm9/nuyIrbo305TcQcpDw0Cr+Mq5+LNnCLyYBjAsqtOb9q13w==",
+      "cpu": [
+        "loong64"
+      ],
+      "dev": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "node_modules/@typescript/typescript-linux-mips64el": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-mips64el/-/typescript-linux-mips64el-7.1.2.tgz",
+      "integrity": "sha512-XOOBsphHfdsTli6N7YE7NjkEVimdEABnlM1uebgI7nkmPJfJNjWcx9+y90UnKL/vY6w84XriVtClZySTb4VUTQ==",
+      "cpu": [
+        "mips64el"
+      ],
+      "dev": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "node_modules/@typescript/typescript-linux-ppc64": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-ppc64/-/typescript-linux-ppc64-7.1.2.tgz",
+      "integrity": "sha512-39qp4v0NxL4XMmTpFks6IMSgsDmJnXKXCF7X/QQav3saRdETDIqd2CVN+z3zr/h9xywlwSt3/d+Wf7lmcn3Yow==",
+      "cpu": [
+        "ppc64"
+      ],
+      "dev": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "node_modules/@typescript/typescript-linux-riscv64": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-riscv64/-/typescript-linux-riscv64-7.1.2.tgz",
+      "integrity": "sha512-DLoZiLLG20x0PijSJ6dNzxrrzyTNRSzxg5tJQitP1kUp7noNuaZgVR2LGBnv0/wZQzvTNJZZ1JY5Accsu5GLXQ==",
+      "cpu": [
+        "riscv64"
+      ],
+      "dev": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "node_modules/@typescript/typescript-linux-s390x": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-s390x/-/typescript-linux-s390x-7.1.2.tgz",
+      "integrity": "sha512-QM2qw0r6ipAknjGP+MAudLz8A6AWOy+Omy0MI7sFGRfP4XqcHOStZLS4IQa24wyfB6IilEo0jBnEcBpmIcRwyQ==",
+      "cpu": [
+        "s390x"
+      ],
+      "dev": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "node_modules/@typescript/typescript-linux-x64": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-x64/-/typescript-linux-x64-7.1.2.tgz",
+      "integrity": "sha512-LSv/JtN5OWFCbptROBUlqgGaYF1f7oF8jDCvrZiGIUQJZZEfCWI6QPVzV3L/o8at0PavPSzrjVhfUPdpJvg0cg==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "node_modules/@typescript/typescript-netbsd-arm64": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-netbsd-arm64/-/typescript-netbsd-arm64-7.1.2.tgz",
+      "integrity": "sha512-SIdelBM3Ez7gnKRKX7E+G3amRZxOfFOXNBG1+ctQ2o1WwXu1xv9vFUJZMNtEphmAA+X/kn1qMICra3Ere6xnBw==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "netbsd"
+      ],
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "node_modules/@typescript/typescript-netbsd-x64": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-netbsd-x64/-/typescript-netbsd-x64-7.1.2.tgz",
+      "integrity": "sha512-2ARc0RcV2C4ZMk5IGY2F7CwxQG109haDqKhW/ipjcqwcpirBA6Hsco80Fd1BEmEsEZZxRCNRsOTYDmry4hmvjg==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "netbsd"
+      ],
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "node_modules/@typescript/typescript-openbsd-arm64": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-openbsd-arm64/-/typescript-openbsd-arm64-7.1.2.tgz",
+      "integrity": "sha512-7jGJg4ONS55EDZ1XM9NjAh8KMzs12d8Z5D9fNmXZCENUV9w9DsbTi6+tuJkZz+duv/2qwG4DN/uAjl/Hjld/mw==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "openbsd"
+      ],
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "node_modules/@typescript/typescript-openbsd-x64": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-openbsd-x64/-/typescript-openbsd-x64-7.1.2.tgz",
+      "integrity": "sha512-9eVxgWWbFYKitj1QdWooGuGtkRi9/G0voRkavzDSofnCeKk66fGTRnpl77JoeQvrQURQu2NdbE6W+1giO6Mpnw==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "openbsd"
+      ],
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "node_modules/@typescript/typescript-sunos-x64": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-sunos-x64/-/typescript-sunos-x64-7.1.2.tgz",
+      "integrity": "sha512-o38jupUDH8Q+JE1i8CKZU4Qo54LTmpwXec0zajQ9L/hxSR/C/9NRYWa1oTM5KOBIAiPKThx5zCWNs0UNEfIeLg==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "sunos"
+      ],
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "node_modules/@typescript/typescript-win32-arm64": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-win32-arm64/-/typescript-win32-arm64-7.1.2.tgz",
+      "integrity": "sha512-rX04yghyJ/j+MHeTZ4tF+UEGxJd5ou3vN8/MhEP1HyiGwxDx+di6AWv7jfQppBW5L31d9eIraIgkI64SDwYiFA==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "node_modules/@typescript/typescript-win32-x64": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-win32-x64/-/typescript-win32-x64-7.1.2.tgz",
+      "integrity": "sha512-SNVdGaIOq1Ju3DwgbFp6ZgO3mLjR2Glav8VZkTVcfl3yrVVnU5XXKHLHzSNuuQzh/eB72A/+ekqeJ3vr8ofvgQ==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "node_modules/@vitejs/plugin-react": {
+      "version": "6.4.0",
+      "resolved": "https://registry.npmjs.org/@vitejs/plugin-react/-/plugin-react-6.4.0.tgz",
+      "integrity": "sha512-U2On1kEbvl6L9okr8m5FMTwYmw/FWRStnoiDDJ0LrQFX7MlwliwaauD8xlBwCRGc+GcqqNdymcKd0fdDpAnbfw==",
+      "dev": true,
+      "license": "MIT",
+      "dependencies": {
+        "@rolldown/pluginutils": "^1.1.2"
+      },
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "peerDependencies": {
+        "@rolldown/plugin-babel": "^0.1.7 || ^0.2.0 || ^0.3.0",
+        "babel-plugin-react-compiler": "^1.0.0",
+        "oxc-transform-react": ">=0.152.0 <0.165.0",
+        "vite": "^8.0.0"
+      },
+      "peerDependenciesMeta": {
+        "@rolldown/plugin-babel": {
+          "optional": true
+        },
+        "babel-plugin-react-compiler": {
+          "optional": true
+        },
+        "oxc-transform-react": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/agent-base": {
+      "version": "6.0.2",
+      "resolved": "https://registry.npmjs.org/agent-base/-/agent-base-6.0.2.tgz",
+      "integrity": "sha512-RZNwNclF7+MS/8bDg70amg32dyeZGZxiDuQmZxKLAlQjr3jGyLx+4Kkk58UO7D2QdgFIQCovuSuZESne6RG6XQ==",
+      "license": "MIT",
+      "dependencies": {
+        "debug": "4"
+      },
+      "engines": {
+        "node": ">= 6.0.0"
+      }
+    },
+    "node_modules/asynckit": {
+      "version": "0.4.0",
+      "resolved": "https://registry.npmjs.org/asynckit/-/asynckit-0.4.0.tgz",
+      "integrity": "sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q==",
+      "license": "MIT"
+    },
+    "node_modules/axios": {
+      "version": "1.23.0",
+      "resolved": "https://registry.npmjs.org/axios/-/axios-1.23.0.tgz",
+      "integrity": "sha512-S/cGPf+AbgUwF3JU0/oGMEcYCKIcO7srHhHN+Y72g1cP/3pk/S0a7jF8plEXjc+d4QxmTshmK3m7tvSYnEYuCQ==",
+      "license": "MIT",
+      "dependencies": {
+        "follow-redirects": "^1.16.2",
+        "form-data": "^4.0.6",
+        "https-proxy-agent": "^5.0.1"
+      }
+    },
+    "node_modules/call-bind-apply-helpers": {
+      "version": "1.0.2",
+      "resolved": "https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz",
+      "integrity": "sha512-Sp1ablJ0ivDkSzjcaJdxEunN5/XvksFJ2sMBFfq6x0ryhQV/2b/KwFe21cMpmHtPOSij8K99/wSfoEuTObmuMQ==",
+      "license": "MIT",
+      "dependencies": {
+        "es-errors": "^1.3.0",
+        "function-bind": "^1.1.2"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/combined-stream": {
+      "version": "1.0.8",
+      "resolved": "https://registry.npmjs.org/combined-stream/-/combined-stream-1.0.8.tgz",
+      "integrity": "sha512-FQN4MRfuJeHf7cBbBMJFXhKSDq+2kAArBlmRBvcvFE5BB1HZKXtSFASDhdlz9zOYwxh8lDdnvmMOe/+5cdoEdg==",
+      "license": "MIT",
+      "dependencies": {
+        "delayed-stream": "~1.0.0"
+      },
+      "engines": {
+        "node": ">= 0.8"
+      }
+    },
+    "node_modules/cookie": {
+      "version": "1.1.1",
+      "resolved": "https://registry.npmjs.org/cookie/-/cookie-1.1.1.tgz",
+      "integrity": "sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=18"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/csstype": {
+      "version": "3.2.4",
+      "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+      "integrity": "sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==",
+      "devOptional": true,
+      "license": "MIT"
+    },
+    "node_modules/debug": {
+      "version": "4.4.3",
+      "resolved": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
+      "integrity": "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==",
+      "license": "MIT",
+      "dependencies": {
+        "ms": "^2.1.3"
+      },
+      "engines": {
+        "node": ">=6.0"
+      },
+      "peerDependenciesMeta": {
+        "supports-color": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/delayed-stream": {
+      "version": "1.0.0",
+      "resolved": "https://registry.npmjs.org/delayed-stream/-/delayed-stream-1.0.0.tgz",
+      "integrity": "sha512-ZySD7Nf91aLB0RxL4KGrKHBXl7Eds1DAmEdcoVawXnLD7SDhpNgtuII2aAkg7a7QS41jxPSZ17p4VdGnMHk3MQ==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=0.4.0"
+      }
+    },
+    "node_modules/detect-libc": {
+      "version": "2.1.2",
+      "resolved": "https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz",
+      "integrity": "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==",
+      "license": "Apache-2.0",
+      "engines": {
+        "node": ">=8"
+      }
+    },
+    "node_modules/dunder-proto": {
+      "version": "1.0.1",
+      "resolved": "https://registry.npmjs.org/dunder-proto/-/dunder-proto-1.0.1.tgz",
+      "integrity": "sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==",
+      "license": "MIT",
+      "dependencies": {
+        "call-bind-apply-helpers": "^1.0.1",
+        "es-errors": "^1.3.0",
+        "gopd": "^1.2.0"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/enhanced-resolve": {
+      "version": "5.27.3",
+      "resolved": "https://registry.npmjs.org/enhanced-resolve/-/enhanced-resolve-5.27.3.tgz",
+      "integrity": "sha512-2NjfiEb9rnQdwYRribMsOKy+XV7pCs4tMw3Irqmdfw6re4dHxGdTkrbdXH54kdkOy2SOPN191ORPDpWN4K9zQQ==",
+      "license": "MIT",
+      "dependencies": {
+        "graceful-fs": "^4.2.4",
+        "tapable": "^2.3.3"
+      },
+      "engines": {
+        "node": ">=10.13.0"
+      }
+    },
+    "node_modules/es-define-property": {
+      "version": "1.0.1",
+      "resolved": "https://registry.npmjs.org/es-define-property/-/es-define-property-1.0.1.tgz",
+      "integrity": "sha512-e3nRfgfUZ4rNGL232gUgX06QNyyez04KdjFrF+LTRoOXmrOgFKDg4BCdsjW8EnT69eqdYGmRpJwiPVYNrCaW3g==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/es-errors": {
+      "version": "1.3.0",
+      "resolved": "https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz",
+      "integrity": "sha512-Zf5H2Kxt2xjTvbJvP2ZWLEICxA6j+hAmMzIlypy4xcBg1vKVnx89Wy0GbS+kf5cwCVFFzdCFh2XSCFNULS6csw==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/es-object-atoms": {
+      "version": "1.1.2",
+      "resolved": "https://registry.npmjs.org/es-object-atoms/-/es-object-atoms-1.1.2.tgz",
+      "integrity": "sha512-HWcBoN6NileqtSydK2FqHbS/LoDd2pqrnQHLyJzBj4kOp/ky2MWMN694xOfkK8/SnUsW2DH7EfyVlydKCsm1Zw==",
+      "license": "MIT",
+      "dependencies": {
+        "es-errors": "^1.3.0"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/es-set-tostringtag": {
+      "version": "2.1.0",
+      "resolved": "https://registry.npmjs.org/es-set-tostringtag/-/es-set-tostringtag-2.1.0.tgz",
+      "integrity": "sha512-j6vWzfrGVfyXxge+O0x5sh6cvxAog0a/4Rdd2K36zCMV5eJ+/+tOAngRO8cODMNWbVRdVlmGZQL2YS3yR8bIUA==",
+      "license": "MIT",
+      "dependencies": {
+        "es-errors": "^1.3.0",
+        "get-intrinsic": "^1.2.6",
+        "has-tostringtag": "^1.0.2",
+        "hasown": "^2.0.2"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/fdir": {
+      "version": "6.5.0",
+      "resolved": "https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz",
+      "integrity": "sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=12.0.0"
+      },
+      "peerDependencies": {
+        "picomatch": "^3 || ^4"
+      },
+      "peerDependenciesMeta": {
+        "picomatch": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/follow-redirects": {
+      "version": "1.16.3",
+      "resolved": "https://registry.npmjs.org/follow-redirects/-/follow-redirects-1.16.3.tgz",
+      "integrity": "sha512-toOSoqN6d51Wjf1aOFJYcoVv1aND9rj/CwjLU0Vz40oDuSpWDayCeKe4JpL5NL0WdFvoOOCI3BRo69HahjbR1A==",
+      "funding": [
+        {
+          "type": "individual",
+          "url": "https://github.com/sponsors/RubenVerborgh"
+        }
+      ],
+      "license": "MIT",
+      "engines": {
+        "node": ">=4.0"
+      },
+      "peerDependenciesMeta": {
+        "debug": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/form-data": {
+      "version": "4.0.7",
+      "resolved": "https://registry.npmjs.org/form-data/-/form-data-4.0.7.tgz",
+      "integrity": "sha512-ih1mhUKO67ZUiadFzRnVmvt++G5h/Cvz2+NBUrxB9ll8z89J3sTnvxRWFXPNttCUE0+XYUnWm8zrBx2xJ89J5g==",
+      "license": "MIT",
+      "dependencies": {
+        "asynckit": "^0.4.0",
+        "combined-stream": "^1.0.8",
+        "es-set-tostringtag": "^2.1.0",
+        "hasown": "^2.0.4",
+        "mime-types": "^2.1.35"
+      },
+      "engines": {
+        "node": ">= 6"
+      }
+    },
+    "node_modules/framer-motion": {
+      "version": "15.0.3",
+      "resolved": "https://registry.npmjs.org/framer-motion/-/framer-motion-15.0.3.tgz",
+      "integrity": "sha512-JTZdDOaGU8bSoBSuZfgd6ChDjS69q3ikNblzl0BCzYAT54thl14AO3/l8vzJDZljazP1/Kf7AviquG89TkpJVA==",
+      "license": "MIT",
+      "dependencies": {
+        "motion-dom": "15.0.3",
+        "motion-utils": "15.0.0"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0",
+        "react-dom": "^18.0.0 || ^19.0.0",
+        "remix": "^3.1.0"
+      },
+      "peerDependenciesMeta": {
+        "react": {
+          "optional": true
+        },
+        "react-dom": {
+          "optional": true
+        },
+        "remix": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/fsevents": {
+      "version": "2.3.3",
+      "resolved": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz",
+      "integrity": "sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==",
+      "hasInstallScript": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": "^8.16.0 || ^10.6.0 || >=11.0.0"
+      }
+    },
+    "node_modules/function-bind": {
+      "version": "1.1.2",
+      "resolved": "https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz",
+      "integrity": "sha512-7XHNxH7qX9xG5mIwxkhumTox/MIRNcOgDrxWsMt2pAr23WHp6MrRlN7FBSFpCpr+oVO0F744iUgR82nJMfG2SA==",
+      "license": "MIT",
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/get-intrinsic": {
+      "version": "1.3.0",
+      "resolved": "https://registry.npmjs.org/get-intrinsic/-/get-intrinsic-1.3.0.tgz",
+      "integrity": "sha512-9fSjSaos/fRIVIp+xSJlE6lfwhES7LNtKaCBIamHsjr2na1BiABJPo0mOjjz8GJDURarmCPGqaiVg5mfjb98CQ==",
+      "license": "MIT",
+      "dependencies": {
+        "call-bind-apply-helpers": "^1.0.2",
+        "es-define-property": "^1.0.1",
+        "es-errors": "^1.3.0",
+        "es-object-atoms": "^1.1.1",
+        "function-bind": "^1.1.2",
+        "get-proto": "^1.0.1",
+        "gopd": "^1.2.0",
+        "has-symbols": "^1.1.0",
+        "hasown": "^2.0.2",
+        "math-intrinsics": "^1.1.0"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/get-proto": {
+      "version": "1.0.1",
+      "resolved": "https://registry.npmjs.org/get-proto/-/get-proto-1.0.1.tgz",
+      "integrity": "sha512-sTSfBjoXBp89JvIKIefqw7U2CCebsc74kiY6awiGogKtoSGbgjYE/G/+l9sF3MWFPNc9IcoOC4ODfKHfxFmp0g==",
+      "license": "MIT",
+      "dependencies": {
+        "dunder-proto": "^1.0.1",
+        "es-object-atoms": "^1.0.0"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/gopd": {
+      "version": "1.2.0",
+      "resolved": "https://registry.npmjs.org/gopd/-/gopd-1.2.0.tgz",
+      "integrity": "sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/graceful-fs": {
+      "version": "4.2.12",
+      "resolved": "https://registry.npmjs.org/graceful-fs/-/graceful-fs-4.2.12.tgz",
+      "integrity": "sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==",
+      "license": "BlueOak-1.0.0"
+    },
+    "node_modules/has-symbols": {
+      "version": "1.1.0",
+      "resolved": "https://registry.npmjs.org/has-symbols/-/has-symbols-1.1.0.tgz",
+      "integrity": "sha512-1cDNdwJ2Jaohmb3sg4OmKaMBwuC48sYni5HUw2DvsC8LjGTLK9h+eb1X6RyuOHe4hT0ULCW68iomhjUoKUqlPQ==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/has-tostringtag": {
+      "version": "1.0.2",
+      "resolved": "https://registry.npmjs.org/has-tostringtag/-/has-tostringtag-1.0.2.tgz",
+      "integrity": "sha512-NqADB8VjPFLM2V0VvHUewwwsw0ZWBaIdgo+ieHtK3hasLz4qeCRjYcqfB6AQrBggRKppKF8L52/VqdVsO47Dlw==",
+      "license": "MIT",
+      "dependencies": {
+        "has-symbols": "^1.0.3"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/hasown": {
+      "version": "2.0.4",
+      "resolved": "https://registry.npmjs.org/hasown/-/hasown-2.0.4.tgz",
+      "integrity": "sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==",
+      "license": "MIT",
+      "dependencies": {
+        "function-bind": "^1.1.2"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/https-proxy-agent": {
+      "version": "5.0.1",
+      "resolved": "https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-5.0.1.tgz",
+      "integrity": "sha512-dFcAjpTQFgoLMzC2VwU+C/CbS7uRL0lWmxDITmqm7C+7F0Odmj6s9l6alZc6AELXhrnggM2CeWSXHGOdX2YtwA==",
+      "license": "MIT",
+      "dependencies": {
+        "agent-base": "6",
+        "debug": "4"
+      },
+      "engines": {
+        "node": ">= 6"
+      }
+    },
+    "node_modules/jiti": {
+      "version": "2.7.0",
+      "resolved": "https://registry.npmjs.org/jiti/-/jiti-2.7.0.tgz",
+      "integrity": "sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==",
+      "license": "MIT",
+      "bin": {
+        "jiti": "lib/jiti-cli.mjs"
+      }
+    },
+    "node_modules/lightningcss": {
+      "version": "1.33.0",
+      "resolved": "https://registry.npmjs.org/lightningcss/-/lightningcss-1.33.0.tgz",
+      "integrity": "sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==",
+      "license": "MPL-2.0",
+      "dependencies": {
+        "detect-libc": "^2.0.3"
+      },
+      "engines": {
+        "node": ">= 12.0.0"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/parcel"
+      },
+      "optionalDependencies": {
+        "lightningcss-android-arm64": "1.33.0",
+        "lightningcss-darwin-arm64": "1.33.0",
+        "lightningcss-darwin-x64": "1.33.0",
+        "lightningcss-freebsd-x64": "1.33.0",
+        "lightningcss-linux-arm-gnueabihf": "1.33.0",
+        "lightningcss-linux-arm64-gnu": "1.33.0",
+        "lightningcss-linux-arm64-musl": "1.33.0",
+        "lightningcss-linux-x64-gnu": "1.33.0",
+        "lightningcss-linux-x64-musl": "1.33.0",
+        "lightningcss-win32-arm64-msvc": "1.33.0",
+        "lightningcss-win32-x64-msvc": "1.33.0"
+      }
+    },
+    "node_modules/lightningcss-android-arm64": {
+      "version": "1.33.0",
+      "resolved": "https://registry.npmjs.org/lightningcss-android-arm64/-/lightningcss-android-arm64-1.33.0.tgz",
+      "integrity": "sha512-gEpRTalKdosp4Bb8qWtc2iOgE5SeIHlpS1up9bFq2wAyYhl1UdTObYiHe98zEM9SQvSoqQZ1IQD0JNpg3Ml5pg==",
+      "cpu": [
+        "arm64"
+      ],
+      "license": "MPL-2.0",
+      "optional": true,
+      "os": [
+        "android"
+      ],
+      "engines": {
+        "node": ">= 12.0.0"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/parcel"
+      }
+    },
+    "node_modules/lightningcss-darwin-arm64": {
+      "version": "1.33.0",
+      "resolved": "https://registry.npmjs.org/lightningcss-darwin-arm64/-/lightningcss-darwin-arm64-1.33.0.tgz",
+      "integrity": "sha512-Sciaz8eenNTKn9b3t7+xr0ipTp9YxKQY4npwQ3mrRuL0BAVHBLyZxofhaKBAVtzmtRZ/zTyo0/to4B1uWG/Djg==",
+      "cpu": [
+        "arm64"
+      ],
+      "license": "MPL-2.0",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": ">= 12.0.0"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/parcel"
+      }
+    },
+    "node_modules/lightningcss-darwin-x64": {
+      "version": "1.33.0",
+      "resolved": "https://registry.npmjs.org/lightningcss-darwin-x64/-/lightningcss-darwin-x64-1.33.0.tgz",
+      "integrity": "sha512-Z5UPAxzrjlWNNyGy6i65cJzzvgJ5D3T6wMvs+gWpY9d7qRhANrxqAp6LhxIgZhWEw18RfJTGcRxjuLIBr+m8XQ==",
+      "cpu": [
+        "x64"
+      ],
+      "license": "MPL-2.0",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": ">= 12.0.0"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/parcel"
+      }
+    },
+    "node_modules/lightningcss-freebsd-x64": {
+      "version": "1.33.0",
+      "resolved": "https://registry.npmjs.org/lightningcss-freebsd-x64/-/lightningcss-freebsd-x64-1.33.0.tgz",
+      "integrity": "sha512-QQM/Ti/hQajJwCY+RiWuCZ9sdtI/XQk7nDK5vC8kkdwixezOlDgvDx7+RT+QjK6FcFT4MpsuoBnHIo/O3StRRg==",
+      "cpu": [
+        "x64"
+      ],
+      "license": "MPL-2.0",
+      "optional": true,
+      "os": [
+        "freebsd"
+      ],
+      "engines": {
+        "node": ">= 12.0.0"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/parcel"
+      }
+    },
+    "node_modules/lightningcss-linux-arm-gnueabihf": {
+      "version": "1.33.0",
+      "resolved": "https://registry.npmjs.org/lightningcss-linux-arm-gnueabihf/-/lightningcss-linux-arm-gnueabihf-1.33.0.tgz",
+      "integrity": "sha512-N7FVBe6iS24MlM6R/4RBTxGhQheZGs7tiQ9U32UtF75NzP5Q7xWPRqLBCKxlRQRk3rY1jCIPLzx7WzOhuUIRLQ==",
+      "cpu": [
+        "arm"
+      ],
+      "license": "MPL-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">= 12.0.0"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/parcel"
+      }
+    },
+    "node_modules/lightningcss-linux-arm64-gnu": {
+      "version": "1.33.0",
+      "resolved": "https://registry.npmjs.org/lightningcss-linux-arm64-gnu/-/lightningcss-linux-arm64-gnu-1.33.0.tgz",
+      "integrity": "sha512-j2v/itmy4HlNxlc6voKXYgBqNi0Ng2LShg4z7GufpEgs05P+2suBVyi9I6YHq5uoVFx9ETin3eCEhLVyXGQnKg==",
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "license": "MPL-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">= 12.0.0"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/parcel"
+      }
+    },
+    "node_modules/lightningcss-linux-arm64-musl": {
+      "version": "1.33.0",
+      "resolved": "https://registry.npmjs.org/lightningcss-linux-arm64-musl/-/lightningcss-linux-arm64-musl-1.33.0.tgz",
+      "integrity": "sha512-yiO5ROMuYQgXbC60yjZU5CYSFZGKXL0HFATXt9mHJn1+zW55oCtMI9NfcVhYLMFDL7gV7oBPon/EmMMGg2OvtQ==",
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [
+        "musl"
+      ],
+      "license": "MPL-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">= 12.0.0"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/parcel"
+      }
+    },
+    "node_modules/lightningcss-linux-x64-gnu": {
+      "version": "1.33.0",
+      "resolved": "https://registry.npmjs.org/lightningcss-linux-x64-gnu/-/lightningcss-linux-x64-gnu-1.33.0.tgz",
+      "integrity": "sha512-ar+Ju7LmcN0Jo4FpL4hpFybwNG9/3A/Br5KW2n2jyODg3MEZXaDYADdemoNS+BDNfMgKvylJLj4S5tyRActuAg==",
+      "cpu": [
+        "x64"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "license": "MPL-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">= 12.0.0"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/parcel"
+      }
+    },
+    "node_modules/lightningcss-linux-x64-musl": {
+      "version": "1.33.0",
+      "resolved": "https://registry.npmjs.org/lightningcss-linux-x64-musl/-/lightningcss-linux-x64-musl-1.33.0.tgz",
+      "integrity": "sha512-RYiYbkokw0trfKqqzfF55lginwEPrD3OJDfTuJzFs1MK6iFnDenaz1fqLLtX4ITG3OktJQXOeTaw1awrBAlZPw==",
+      "cpu": [
+        "x64"
+      ],
+      "libc": [
+        "musl"
+      ],
+      "license": "MPL-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">= 12.0.0"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/parcel"
+      }
+    },
+    "node_modules/lightningcss-win32-arm64-msvc": {
+      "version": "1.33.0",
+      "resolved": "https://registry.npmjs.org/lightningcss-win32-arm64-msvc/-/lightningcss-win32-arm64-msvc-1.33.0.tgz",
+      "integrity": "sha512-1K+MPfLSFVpphzpdbfkhlWk6wBrTObBzS2T6db10PNOZgR9GoVsAWzwNyuhUYYbTp23j+4RrncfujZ4uAzXvwA==",
+      "cpu": [
+        "arm64"
+      ],
+      "license": "MPL-2.0",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": ">= 12.0.0"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/parcel"
+      }
+    },
+    "node_modules/lightningcss-win32-x64-msvc": {
+      "version": "1.33.0",
+      "resolved": "https://registry.npmjs.org/lightningcss-win32-x64-msvc/-/lightningcss-win32-x64-msvc-1.33.0.tgz",
+      "integrity": "sha512-OlEICDx/Xl0FqSp4bry8zFnCvGpig3Gl4gCquvYwHuqJKEC1+n9NgDniFvqHGmMv1ZkqDJrDqKKSykTDX+ehuA==",
+      "cpu": [
+        "x64"
+      ],
+      "license": "MPL-2.0",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": ">= 12.0.0"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/parcel"
+      }
+    },
+    "node_modules/lucide-react": {
+      "version": "1.96.0",
+      "resolved": "https://registry.npmjs.org/lucide-react/-/lucide-react-1.96.0.tgz",
+      "integrity": "sha512-ctA7nWIg+xWPGZZDZbvoQuwelmaE0jFLu4NDujKRCLvIH49gV7K/IC0ed+B45YeKo3Gxkd7cEnbups/9k07hhw==",
+      "license": "ISC",
+      "peerDependencies": {
+        "@types/react": "*",
+        "react": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/magic-string": {
+      "version": "1.5.3",
+      "resolved": "https://registry.npmjs.org/magic-string/-/magic-string-1.5.3.tgz",
+      "integrity": "sha512-0sEF9Kk18C0lziFk/Dkn8b3q4pCSNp19gNJeWY1FfjMFAjIgq/PgGCq9qzwoTRSVNRkR+lNG0lM7wnsncgmB1w==",
+      "license": "MIT",
+      "dependencies": {
+        "@jridgewell/sourcemap-codec": "^1.6.0"
+      }
+    },
+    "node_modules/math-intrinsics": {
+      "version": "1.1.0",
+      "resolved": "https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz",
+      "integrity": "sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/mime-db": {
+      "version": "1.52.0",
+      "resolved": "https://registry.npmjs.org/mime-db/-/mime-db-1.52.0.tgz",
+      "integrity": "sha512-sPU4uV7dYlvtWJxwwxHD0PuihVNiE7TyAbQ5SWxDCB9mUYvOgroQOwYQQOKPJ8CIbE+1ETVlOoK1UC2nU3gYvg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.6"
+      }
+    },
+    "node_modules/mime-types": {
+      "version": "2.1.35",
+      "resolved": "https://registry.npmjs.org/mime-types/-/mime-types-2.1.35.tgz",
+      "integrity": "sha512-ZDY+bPm5zTTF+YpCrAU9nK0UgICYPT0QtT1NZWFv4s++TNkcgVaT0g6+4R2uI4MjQjzysHB1zxuWL50hzaeXiw==",
+      "license": "MIT",
+      "dependencies": {
+        "mime-db": "1.52.0"
+      },
+      "engines": {
+        "node": ">= 0.6"
+      }
+    },
+    "node_modules/motion": {
+      "version": "15.0.3",
+      "resolved": "https://registry.npmjs.org/motion/-/motion-15.0.3.tgz",
+      "integrity": "sha512-TNEN/ALprlMM/uhPSZyTnf3volbuE383YZ2U54Vs46KMahPt6nUu6uE5/d/S3IkGgkFiF4Eo/x4bbgjP/8JBgQ==",
+      "license": "MIT",
+      "dependencies": {
+        "framer-motion": "15.0.3"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0",
+        "react-dom": "^18.0.0 || ^19.0.0",
+        "remix": "^3.1.0"
+      },
+      "peerDependenciesMeta": {
+        "react": {
+          "optional": true
+        },
+        "react-dom": {
+          "optional": true
+        },
+        "remix": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/motion-dom": {
+      "version": "15.0.3",
+      "resolved": "https://registry.npmjs.org/motion-dom/-/motion-dom-15.0.3.tgz",
+      "integrity": "sha512-eqM+FHP/Xs49ZkeDbb6FTUeq/XETWiUgKESk5eMRhPYU2F0rg9plGEjMDw9q6+5GNSHjtl8VeOVJdCfHF5qsRQ==",
+      "license": "MIT",
+      "dependencies": {
+        "motion-utils": "15.0.0"
+      }
+    },
+    "node_modules/motion-utils": {
+      "version": "15.0.0",
+      "resolved": "https://registry.npmjs.org/motion-utils/-/motion-utils-15.0.0.tgz",
+      "integrity": "sha512-n1UOgSR8ec3XouH9/QG9JCPYgnzzETEAYtbb1CzMHgm2n2hz+udAY30PzyecDOsSBd8Mh7ZdOq3VwyqQieAnFg==",
+      "license": "MIT"
+    },
+    "node_modules/ms": {
+      "version": "2.1.3",
+      "resolved": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+      "integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+      "license": "MIT"
+    },
+    "node_modules/nanoid": {
+      "version": "3.3.20",
+      "resolved": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz",
+      "integrity": "sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==",
+      "funding": [
+        {
+          "type": "github",
+          "url": "https://github.com/sponsors/ai"
+        }
+      ],
+      "license": "MIT",
+      "bin": {
+        "nanoid": "bin/nanoid.cjs"
+      },
+      "engines": {
+        "node": "^10 || ^12 || ^13.7 || ^14 || >=15.0.1"
+      }
+    },
+    "node_modules/napi-windows-process-start-time": {
+      "version": "0.1.0",
+      "resolved": "https://registry.npmjs.org/napi-windows-process-start-time/-/napi-windows-process-start-time-0.1.0.tgz",
+      "integrity": "sha512-zHxhzKsIFu3elch3eFw69WEUGc79DFhbc3nD/WEOzWL/pFFLZRW13EHnuO0c+0YjncE5uCaS9ICHxOBXkb6vPw==",
+      "cpu": [
+        "x64",
+        "arm64"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": ">=20"
+      }
+    },
+    "node_modules/oxlint": {
+      "version": "1.99.0",
+      "resolved": "https://registry.npmjs.org/oxlint/-/oxlint-1.99.0.tgz",
+      "integrity": "sha512-0zssG4TwCY0FtIsaSfanm4t/vPwb1jMhF0b58OMvQk/gwdC+Zexe3s074qfQrIGVN1sIORH0qNONfebafe9MqA==",
+      "dev": true,
+      "license": "MIT",
+      "bin": {
+        "oxlint": "bin/oxlint"
+      },
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/oxc-project"
+      },
+      "optionalDependencies": {
+        "@oxlint/binding-android-arm-eabi": "1.99.0",
+        "@oxlint/binding-android-arm64": "1.99.0",
+        "@oxlint/binding-darwin-arm64": "1.99.0",
+        "@oxlint/binding-darwin-x64": "1.99.0",
+        "@oxlint/binding-freebsd-x64": "1.99.0",
+        "@oxlint/binding-linux-arm-gnueabihf": "1.99.0",
+        "@oxlint/binding-linux-arm-musleabihf": "1.99.0",
+        "@oxlint/binding-linux-arm64-gnu": "1.99.0",
+        "@oxlint/binding-linux-arm64-musl": "1.99.0",
+        "@oxlint/binding-linux-ppc64-gnu": "1.99.0",
+        "@oxlint/binding-linux-riscv64-gnu": "1.99.0",
+        "@oxlint/binding-linux-riscv64-musl": "1.99.0",
+        "@oxlint/binding-linux-s390x-gnu": "1.99.0",
+        "@oxlint/binding-linux-x64-gnu": "1.99.0",
+        "@oxlint/binding-linux-x64-musl": "1.99.0",
+        "@oxlint/binding-openharmony-arm64": "1.99.0",
+        "@oxlint/binding-win32-arm64-msvc": "1.99.0",
+        "@oxlint/binding-win32-ia32-msvc": "1.99.0",
+        "@oxlint/binding-win32-x64-msvc": "1.99.0"
+      },
+      "peerDependencies": {
+        "oxlint-tsgolint": ">=7.0.2008",
+        "vite-plus": "*"
+      },
+      "peerDependenciesMeta": {
+        "oxlint-tsgolint": {
+          "optional": true
+        },
+        "vite-plus": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/picocolors": {
+      "version": "1.1.1",
+      "resolved": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz",
+      "integrity": "sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==",
+      "license": "ISC"
+    },
+    "node_modules/picomatch": {
+      "version": "4.0.7",
+      "resolved": "https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz",
+      "integrity": "sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=12"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/jonschlinkert"
+      }
+    },
+    "node_modules/postcss": {
+      "version": "8.5.35",
+      "resolved": "https://registry.npmjs.org/postcss/-/postcss-8.5.35.tgz",
+      "integrity": "sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==",
+      "funding": [
+        {
+          "type": "opencollective",
+          "url": "https://opencollective.com/postcss/"
+        },
+        {
+          "type": "tidelift",
+          "url": "https://tidelift.com/funding/github/npm/postcss"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/sponsors/ai"
+        }
+      ],
+      "license": "MIT",
+      "dependencies": {
+        "nanoid": "^3.3.20",
+        "picocolors": "^1.1.1",
+        "source-map-js": "^1.3.0"
+      },
+      "engines": {
+        "node": "^10 || ^12 || >=14"
+      }
+    },
+    "node_modules/react": {
+      "version": "19.3.1",
+      "resolved": "https://registry.npmjs.org/react/-/react-19.3.1.tgz",
+      "integrity": "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=0.10.0"
+      }
+    },
+    "node_modules/react-dom": {
+      "version": "19.3.1",
+      "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz",
+      "integrity": "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==",
+      "license": "MIT",
+      "dependencies": {
+        "scheduler": "^0.28.0"
+      },
+      "peerDependencies": {
+        "react": "^19.3.1"
+      }
+    },
+    "node_modules/react-router": {
+      "version": "7.18.8",
+      "resolved": "https://registry.npmjs.org/react-router/-/react-router-7.18.8.tgz",
+      "integrity": "sha512-LnPnMZTy6gMR7HWjFAC30coppvwdLOfLgjG0qCkagWg5lc6mwlZngf1UxIW4iONj/DM91q+uttSr4w298Jytsw==",
+      "license": "MIT",
+      "dependencies": {
+        "cookie": "^1.0.1",
+        "set-cookie-parser": "^2.6.0"
+      },
+      "engines": {
+        "node": ">=20.0.0"
+      },
+      "peerDependencies": {
+        "@types/react": ">=18",
+        "react": ">=18",
+        "react-dom": ">=18"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        },
+        "react-dom": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/react-router-dom": {
+      "version": "7.18.8",
+      "resolved": "https://registry.npmjs.org/react-router-dom/-/react-router-dom-7.18.8.tgz",
+      "integrity": "sha512-tBoMzcF25ShzymD2MtGwU7DZ08PXebgwGbHXS2VZS13Y0Ghm0K0cKxire4/WFaPxcZlpNFJNpa4byabt6l1sAQ==",
+      "license": "MIT",
+      "dependencies": {
+        "react-router": "7.18.8"
+      },
+      "engines": {
+        "node": ">=20.0.0"
+      },
+      "peerDependencies": {
+        "react": ">=18",
+        "react-dom": ">=18"
+      }
+    },
+    "node_modules/rolldown": {
+      "version": "1.6.0",
+      "resolved": "https://registry.npmjs.org/rolldown/-/rolldown-1.6.0.tgz",
+      "integrity": "sha512-H0C5vEUKNnSf+RE2ZAx4VHMOX8taWVXwTaQTXVvluKxJyew/IBeyK+WzAIobk4CkV7RGkxb43SVnggpsk4O3MQ==",
+      "license": "MIT",
+      "dependencies": {
+        "@oxc-project/types": "=0.164.0",
+        "@rolldown/pluginutils": "^1.0.0"
+      },
+      "bin": {
+        "rolldown": "bin/cli.mjs"
+      },
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "optionalDependencies": {
+        "@rolldown/binding-android-arm-eabi": "1.6.0",
+        "@rolldown/binding-android-arm64": "1.6.0",
+        "@rolldown/binding-darwin-arm64": "1.6.0",
+        "@rolldown/binding-darwin-x64": "1.6.0",
+        "@rolldown/binding-freebsd-x64": "1.6.0",
+        "@rolldown/binding-linux-arm-gnueabihf": "1.6.0",
+        "@rolldown/binding-linux-arm64-gnu": "1.6.0",
+        "@rolldown/binding-linux-arm64-musl": "1.6.0",
+        "@rolldown/binding-linux-ppc64-gnu": "1.6.0",
+        "@rolldown/binding-linux-s390x-gnu": "1.6.0",
+        "@rolldown/binding-linux-x64-gnu": "1.6.0",
+        "@rolldown/binding-linux-x64-musl": "1.6.0",
+        "@rolldown/binding-openharmony-arm64": "1.6.0",
+        "@rolldown/binding-wasm32-wasi": "1.6.0",
+        "@rolldown/binding-win32-arm64-msvc": "1.6.0",
+        "@rolldown/binding-win32-x64-msvc": "1.6.0"
+      }
+    },
+    "node_modules/scheduler": {
+      "version": "0.28.0",
+      "resolved": "https://registry.npmjs.org/scheduler/-/scheduler-0.28.0.tgz",
+      "integrity": "sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==",
+      "license": "MIT"
+    },
+    "node_modules/set-cookie-parser": {
+      "version": "2.7.3",
+      "resolved": "https://registry.npmjs.org/set-cookie-parser/-/set-cookie-parser-2.7.3.tgz",
+      "integrity": "sha512-irZHtTqurLna57KQG/s+fzOwv/J6XSH4cs8M/vsrY3uCaQ3S6+QJguAH0WdN47SXlk82voMZ4naWMQf8fdEoIg==",
+      "license": "MIT"
+    },
+    "node_modules/source-map-js": {
+      "version": "1.3.0",
+      "resolved": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.3.0.tgz",
+      "integrity": "sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==",
+      "license": "BSD-3-Clause",
+      "engines": {
+        "node": ">=6.0.0"
+      }
+    },
+    "node_modules/tailwindcss": {
+      "version": "4.3.5",
+      "resolved": "https://registry.npmjs.org/tailwindcss/-/tailwindcss-4.3.5.tgz",
+      "integrity": "sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ==",
+      "license": "MIT"
+    },
+    "node_modules/tapable": {
+      "version": "2.3.6",
+      "resolved": "https://registry.npmjs.org/tapable/-/tapable-2.3.6.tgz",
+      "integrity": "sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=6"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/webpack"
+      }
+    },
+    "node_modules/tinyglobby": {
+      "version": "0.2.17",
+      "resolved": "https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.17.tgz",
+      "integrity": "sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==",
+      "license": "MIT",
+      "dependencies": {
+        "fdir": "^6.5.0",
+        "picomatch": "^4.0.4"
+      },
+      "engines": {
+        "node": ">=12.0.0"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/SuperchupuDev"
+      }
+    },
+    "node_modules/typescript": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/typescript/-/typescript-7.1.2.tgz",
+      "integrity": "sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==",
+      "dev": true,
+      "license": "Apache-2.0",
+      "bin": {
+        "tsc": "bin/tsc"
+      },
+      "engines": {
+        "node": ">=16.20.0"
+      },
+      "optionalDependencies": {
+        "@typescript/typescript-aix-ppc64": "7.1.2",
+        "@typescript/typescript-android-arm64": "7.1.2",
+        "@typescript/typescript-darwin-arm64": "7.1.2",
+        "@typescript/typescript-darwin-x64": "7.1.2",
+        "@typescript/typescript-freebsd-arm64": "7.1.2",
+        "@typescript/typescript-freebsd-x64": "7.1.2",
+        "@typescript/typescript-linux-arm": "7.1.2",
+        "@typescript/typescript-linux-arm64": "7.1.2",
+        "@typescript/typescript-linux-loong64": "7.1.2",
+        "@typescript/typescript-linux-mips64el": "7.1.2",
+        "@typescript/typescript-linux-ppc64": "7.1.2",
+        "@typescript/typescript-linux-riscv64": "7.1.2",
+        "@typescript/typescript-linux-s390x": "7.1.2",
+        "@typescript/typescript-linux-x64": "7.1.2",
+        "@typescript/typescript-netbsd-arm64": "7.1.2",
+        "@typescript/typescript-netbsd-x64": "7.1.2",
+        "@typescript/typescript-openbsd-arm64": "7.1.2",
+        "@typescript/typescript-openbsd-x64": "7.1.2",
+        "@typescript/typescript-sunos-x64": "7.1.2",
+        "@typescript/typescript-win32-arm64": "7.1.2",
+        "@typescript/typescript-win32-x64": "7.1.2"
+      }
+    },
+    "node_modules/undici-types": {
+      "version": "8.9.0",
+      "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-8.9.0.tgz",
+      "integrity": "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==",
+      "devOptional": true,
+      "license": "MIT"
+    },
+    "node_modules/vite": {
+      "version": "8.4.6",
+      "resolved": "https://registry.npmjs.org/vite/-/vite-8.4.6.tgz",
+      "integrity": "sha512-b1z0zEJbkB03Zew5iB1JBhEDjfukt/W8pSMyfe+nkXt6H5Etws8QMNrupnu2+sbvy8zwHmW7He47DrYXSgpdAw==",
+      "license": "MIT",
+      "dependencies": {
+        "lightningcss": "^1.33.0",
+        "picomatch": "^4.0.7",
+        "postcss": "^8.5.35",
+        "rolldown": "~1.6.0",
+        "tinyglobby": "^0.2.17"
+      },
+      "bin": {
+        "vite": "bin/vite.js"
+      },
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "funding": {
+        "url": "https://github.com/vitejs/vite?sponsor=1"
+      },
+      "optionalDependencies": {
+        "fsevents": "~2.3.3",
+        "napi-windows-process-start-time": "^0.1.0"
+      },
+      "peerDependencies": {
+        "@types/node": "^20.19.0 || >=22.12.0",
+        "@vitejs/devtools": "^0.7.1 || ^0.8.0 || ^0.9.0",
+        "esbuild": "^0.27.0 || ^0.28.0",
+        "jiti": ">=1.21.0",
+        "less": "^4.0.0",
+        "sass": "^1.70.0",
+        "sass-embedded": "^1.70.0",
+        "stylus": ">=0.54.8",
+        "sugarss": "^5.0.0",
+        "terser": "^5.16.0",
+        "tsx": "^4.8.1",
+        "yaml": "^2.4.2"
+      },
+      "peerDependenciesMeta": {
+        "@types/node": {
+          "optional": true
+        },
+        "@vitejs/devtools": {
+          "optional": true
+        },
+        "esbuild": {
+          "optional": true
+        },
+        "jiti": {
+          "optional": true
+        },
+        "less": {
+          "optional": true
+        },
+        "sass": {
+          "optional": true
+        },
+        "sass-embedded": {
+          "optional": true
+        },
+        "stylus": {
+          "optional": true
+        },
+        "sugarss": {
+          "optional": true
+        },
+        "terser": {
+          "optional": true
+        },
+        "tsx": {
+          "optional": true
+        },
+        "yaml": {
+          "optional": true
+        }
+      }
+    }
+  }
+}
+
+
+
+==================================================
+FILE: \frontend\README.md
+==================================================
+# React + TypeScript + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the Oxlint configuration
+
+If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+
+```json
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
+```
+
+See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+
+
+==================================================
+FILE: \frontend\src\api\authApi.ts
+==================================================
+
+import api, {
+    ensureCsrfToken,
+    refreshCsrfToken,
+} from './axios'
+
+import type {
+    LoginRequest,
+    LoginResponse,
+    RefreshResponse,
+    MemberResponse,
+} from '../types/auth'
+
+// 以묐났 ?щ컻湲?諛⑹?
+let refreshPromise: Promise<RefreshResponse> | null = null
+
+export const authApi = {
+
+    // CSRF ?좏겙 諛쒓툒
+    async getCsrf(): Promise<void> {
+        await ensureCsrfToken()
+    },
+
+    // 濡쒓렇??
+    async login(
+        request: LoginRequest,
+    ): Promise<LoginResponse> {
+
+        await ensureCsrfToken()
+
+        const response = await api.post<LoginResponse>(
+            '/members/login',
+            request,
+        )
+
+        // 濡쒓렇???깃났 ??CSRF ?좏겙 ?덈줈 諛쒓툒
+        await refreshCsrfToken()
+
+        return response.data
+    },
+
+    // Access Token ?щ컻湲?
+    async refresh(): Promise<RefreshResponse> {
+
+        if (!refreshPromise) {
+            refreshPromise = (async () => {
+
+                await ensureCsrfToken()
+
+                const response = await api.post<RefreshResponse>(
+                    '/members/refresh',
+                )
+
+                return response.data
+
+            })().finally(() => {
+                refreshPromise = null
+            })
+        }
+
+        return refreshPromise
+    },
+
+    // ?ъ슜???뺣낫 議고쉶
+    async getMe(): Promise<MemberResponse> {
+
+        const response = await api.get<MemberResponse>(
+            '/members/me',
+        )
+
+        return response.data
+    },
+
+    // 濡쒓렇?꾩썐
+    async logout(): Promise<void> {
+
+        await ensureCsrfToken()
+
+        await api.post('/members/logout')
+    },
+}
+
+
+
+==================================================
+FILE: \frontend\src\api\axios.ts
+==================================================
+
+import axios from 'axios'
+import type { InternalAxiosRequestConfig } from 'axios'
+
+import { token } from '../utils/token'
+import type { RefreshResponse, CsrfResponse } from '../types/auth'
+
+const api = axios.create({
+    baseURL: '/api',
+    timeout: 10000,
+    withCredentials: true,
+
+    xsrfCookieName: 'XSRF-TOKEN',
+    xsrfHeaderName: 'X-XSRF-TOKEN',
+    withXSRFToken: true,
+
+    headers: {
+        'Content-Type': 'application/json',
+    },
+})
+
+type RetryConfig = InternalAxiosRequestConfig & {
+    _retry?: boolean
+}
+
+let refreshPromise: Promise<string> | null = null
+let csrfPromise: Promise<void> | null = null
+
+// ?붿껌 ?명꽣?됲꽣
+api.interceptors.request.use(
+    (config) => {
+        const accessToken = token.getAccessToken()
+
+        if (accessToken) {
+            config.headers.Authorization = `Bearer ${accessToken}`
+        }
+
+        return config
+    },
+    (error) => Promise.reject(error),
+)
+
+// CSRF ?좏겙 ?뺣낫
+async function ensureCsrfToken(): Promise<void> {
+    if (token.getCsrfToken()) {
+        return
+    }
+
+    if (!csrfPromise) {
+        csrfPromise = (async () => {
+            const response = await api.get<CsrfResponse>(
+                '/members/csrf',
+            )
+
+            token.setCsrfToken(response.data.token)
+        })().finally(() => {
+            csrfPromise = null
+        })
+    }
+
+    return csrfPromise
+}
+
+// CSRF ?좏겙 媛뺤젣 ?щ컻湲?
+async function refreshCsrfToken(): Promise<void> {
+    if (csrfPromise) {
+        await csrfPromise
+    }
+
+    token.clearCsrfToken()
+
+    csrfPromise = (async () => {
+        const response = await api.get<CsrfResponse>(
+            '/members/csrf',
+        )
+
+        token.setCsrfToken(response.data.token)
+    })().finally(() => {
+        csrfPromise = null
+    })
+
+    return csrfPromise
+}
+
+// Access Token ?щ컻湲?
+async function refreshAccessToken(): Promise<string> {
+    await ensureCsrfToken()
+
+    const response = await api.post<RefreshResponse>(
+        '/members/refresh',
+    )
+
+    const newAccessToken = response.data.accessToken
+
+    if (!newAccessToken) {
+        throw new Error('Access Token ?щ컻湲됱뿉 ?ㅽ뙣?덉뒿?덈떎.')
+    }
+
+    token.setAccessToken(newAccessToken)
+
+    return newAccessToken
+}
+
+// ?묐떟 ?명꽣?됲꽣
+api.interceptors.response.use(
+    (response) => response,
+
+    async (error) => {
+        const originalRequest =
+            error.config as RetryConfig | undefined
+
+        if (!originalRequest || error.response?.status !== 401) {
+            return Promise.reject(error)
+        }
+
+        const url = originalRequest.url ?? ''
+
+        // ?몄쬆 愿??API???먮룞 ?щ컻湲???곸뿉???쒖쇅
+        const excludedUrls = [
+            '/members/login',
+            '/members/refresh',
+            '/members/logout',
+            '/members/csrf',
+        ]
+
+        if (
+            excludedUrls.some((path) => url.includes(path)) ||
+            originalRequest._retry
+        ) {
+            return Promise.reject(error)
+        }
+
+        originalRequest._retry = true
+
+        try {
+            // ?щ윭 ?붿껌???щ컻湲??붿껌 ?듯빀
+            if (!refreshPromise) {
+                refreshPromise = refreshAccessToken()
+            }
+
+            const newAccessToken = await refreshPromise
+
+            originalRequest.headers.Authorization =
+                `Bearer ${newAccessToken}`
+
+            return api(originalRequest)
+
+        } catch (refreshError) {
+            token.clearAll()
+
+            return Promise.reject(refreshError)
+
+        } finally {
+            refreshPromise = null
+        }
+    },
+)
+
+export {
+    ensureCsrfToken,
+    refreshCsrfToken,
+}
+
+export default api
+
+
+
+==================================================
+FILE: \frontend\src\App.css
+==================================================
+.counter {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+
+  &:hover {
+    border-color: var(--accent-border);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.hero {
+  position: relative;
+
+  .base,
+  .framework,
+  .vite {
+    inset-inline: 0;
+    margin: 0 auto;
+  }
+
+  .base {
+    width: 170px;
+    position: relative;
+    z-index: 0;
+  }
+
+  .framework,
+  .vite {
+    position: absolute;
+  }
+
+  .framework {
+    z-index: 1;
+    top: 34px;
+    height: 28px;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
+      scale(1.4);
+  }
+
+  .vite {
+    z-index: 0;
+    top: 107px;
+    height: 26px;
+    width: auto;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
+      scale(0.8);
+  }
+}
+
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+
+  @media (max-width: 1024px) {
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+}
+
+#next-steps {
+  display: flex;
+  border-top: 1px solid var(--border);
+  text-align: left;
+
+  & > div {
+    flex: 1 1 0;
+    padding: 32px;
+    @media (max-width: 1024px) {
+      padding: 24px 20px;
+    }
+  }
+
+  .icon {
+    margin-bottom: 16px;
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+#docs {
+  border-right: 1px solid var(--border);
+
+  @media (max-width: 1024px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 0;
+
+  .logo {
+    height: 18px;
+  }
+
+  a {
+    color: var(--text-h);
+    font-size: 16px;
+    border-radius: 6px;
+    background: var(--social-bg);
+    display: flex;
+    padding: 6px 12px;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: box-shadow 0.3s;
+
+    &:hover {
+      box-shadow: var(--shadow);
+    }
+    .button-icon {
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    li {
+      flex: 1 1 calc(50% - 8px);
+    }
+
+    a {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+#spacer {
+  height: 88px;
+  border-top: 1px solid var(--border);
+  @media (max-width: 1024px) {
+    height: 48px;
+  }
+}
+
+.ticks {
+  position: relative;
+  width: 100%;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -4.5px;
+    border: 5px solid transparent;
+  }
+
+  &::before {
+    left: 0;
+    border-left-color: var(--border);
+  }
+  &::after {
+    right: 0;
+    border-right-color: var(--border);
+  }
+}
+
+
+
+==================================================
+FILE: \frontend\src\App.tsx
+==================================================
+
+import AppRouter from './routes/AppRouter'
+
+import AuthProvider from './contexts/AuthProvider'
+import AuthModalProvider from './contexts/AuthModalProvider'
+
+import AuthModal from './pages/auth/AuthModal'
+
+export default function App() {
+    return (
+        <AuthProvider>
+            <AuthModalProvider>
+
+                <AppRouter />
+
+                <AuthModal />
+
+            </AuthModalProvider>
+        </AuthProvider>
+    )
+}
+
+
+
+==================================================
+FILE: \frontend\src\components\common\Footer.tsx
+==================================================
+
+import { Link } from 'react-router-dom'
+import Logo from './Logo'
+
+export default function Footer() {
+    return (
+        <footer className="border-t border-slate-200 bg-slate-50">
+            <div className="mx-auto max-w-7xl px-6 py-10">
+
+                <Link to="/">
+                    <Logo size={32} />
+                </Link>
+
+                <p className="mt-4 text-sm text-slate-500">
+                    ?꾧뎄???쎄퀬 媛꾪렪?섍쾶 ?댁슜?섎뒗 AI 臾몄꽌 ?묒꽦 ?뚮옯??
+                </p>
+
+                <div className="mt-8 border-t border-slate-200 pt-6 text-sm text-slate-400">
+                    짤 {new Date().getFullYear()} doco. All rights reserved.
+                </div>
+
+            </div>
+        </footer>
+    )
+}
+
+
+
+==================================================
+FILE: \frontend\src\components\common\Header.tsx
+==================================================
+
+import { Link } from 'react-router-dom'
+import { UserRound, LogOut } from 'lucide-react'
+
+import Logo from './Logo'
+import { useAuth } from '../../contexts/AuthContext'
+import { useAuthModal } from '../../contexts/AuthModalContext'
+
+export default function Header() {
+    const { member, isAuthenticated, isLoading, logout } = useAuth()
+    const { openLogin } = useAuthModal()
+
+    return (
+        <header className="sticky top-0 z-50 border-b border-slate-200 bg-white">
+            <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-6">
+
+                {/* 釉뚮옖??濡쒓퀬 */}
+                <Link to="/">
+                    <Logo size={40} />
+                </Link>
+
+                {/* 硫붾돱 */}
+                <nav className="hidden items-center gap-10 text-sm font-medium text-slate-600 md:flex">
+
+                    <a
+                        href="/#features"
+                        className="transition hover:text-blue-600"
+                    >
+                        ?쒕퉬???뚭컻
+                    </a>
+
+                    <a
+                        href="/#templates"
+                        className="transition hover:text-blue-600"
+                    >
+                        臾몄꽌 ?묒떇
+                    </a>
+
+                </nav>
+
+                {/* ?몄쬆 ?곸뿭 */}
+                {isLoading ? (
+                    <div className="h-10 w-24" />
+                ) : isAuthenticated ? (
+                    <div className="flex items-center gap-4">
+
+                        <div className="flex items-center gap-2">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-blue-600">
+                                <UserRound size={19} />
+                            </div>
+
+                            <span className="hidden text-sm font-semibold text-slate-700 sm:block">
+                                ?뚯썝 {member?.memberId}
+                            </span>
+                        </div>
+
+                        <button
+                            type="button"
+                            onClick={() => {
+                                logout().catch((error) => {
+                                    console.error('濡쒓렇?꾩썐 ?ㅽ뙣:', error)
+                                })
+                            }}
+                            className="flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 transition duration-150 hover:bg-slate-100"
+                        >
+                            <LogOut size={16} />
+                            濡쒓렇?꾩썐
+                        </button>
+
+                    </div>
+                ) : (
+                    <button
+                        type="button"
+                        onClick={openLogin}
+                        className="rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white transition duration-150 hover:bg-blue-700 active:scale-[0.98]"
+                    >
+                        濡쒓렇??
+                    </button>
+                )}
+
+            </div>
+        </header>
+    )
+}
+
+
+
+==================================================
+FILE: \frontend\src\components\common\Logo.tsx
+==================================================
+
+interface LogoProps {
+    size?: number
+    showText?: boolean
+    variant?: 'light' | 'dark'
+    className?: string
+}
+
+export default function Logo({
+                                 size = 40,
+                                 showText = true,
+                                 variant = 'light',
+                                 className = '',
+                             }: LogoProps) {
+    const isDark = variant === 'dark'
+
+    return (
+        <span
+            className={`inline-flex shrink-0 items-center gap-2.5 ${className}`}
+            aria-label="doco"
+        >
+      <svg
+          width={size}
+          height={size}
+          viewBox="0 0 48 48"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+      >
+        <rect
+            x="2"
+            y="2"
+            width="44"
+            height="44"
+            rx="12"
+            fill={isDark ? '#FFFFFF' : '#0F172A'}
+        />
+
+        <path
+            d="M14 13H22A11 11 0 0 1 22 35H14Z"
+            stroke={isDark ? '#0F172A' : '#FFFFFF'}
+            strokeWidth="4"
+            strokeLinejoin="round"
+        />
+
+        <path
+            d="M28 24H39"
+            stroke={isDark ? '#2563EB' : '#60A5FA'}
+            strokeWidth="4"
+            strokeLinecap="round"
+        />
+      </svg>
+
+            {showText && (
+                <span
+                    style={{
+                        fontSize: size * 0.8,
+                        fontWeight: 800,
+                        letterSpacing: '-0.055em',
+                        lineHeight: 1,
+                        color: isDark ? '#FFFFFF' : '#0F172A',
+                    }}
+                >
+          doco
+        </span>
+            )}
+    </span>
+    )
+}
+
+
+
+==================================================
+FILE: \frontend\src\components\common\Modal.tsx
+==================================================
+
+import { useEffect, useId } from 'react'
+import type { ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { X } from 'lucide-react'
+
+interface ModalProps {
+    isOpen: boolean
+    onClose: () => void
+    children: ReactNode
+    title?: string
+    maxWidth?: string
+}
+
+export default function Modal({
+                                  isOpen,
+                                  onClose,
+                                  children,
+                                  title,
+                                  maxWidth = 'max-w-md',
+                              }: ModalProps) {
+    const titleId = useId()
+    const reduceMotion = useReducedMotion()
+
+    useEffect(() => {
+        if (!isOpen) return
+
+        const previousOverflow = document.body.style.overflow
+        const previousFocus = document.activeElement as HTMLElement | null
+
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                onClose()
+            }
+        }
+
+        document.body.style.overflow = 'hidden'
+        document.addEventListener('keydown', handleKeyDown)
+
+        return () => {
+            document.body.style.overflow = previousOverflow
+            document.removeEventListener('keydown', handleKeyDown)
+            previousFocus?.focus()
+        }
+    }, [isOpen, onClose])
+
+    return createPortal(
+        <AnimatePresence>
+            {isOpen && (
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: reduceMotion ? 0 : 0.12 }}
+                    className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-[2px]"
+                    onClick={onClose}
+                >
+                    <motion.div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby={title ? titleId : undefined}
+                        aria-label={title ? undefined : '????곸옄'}
+                        initial={{
+                            opacity: 0,
+                            scale: reduceMotion ? 1 : 0.98,
+                        }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{
+                            opacity: 0,
+                            scale: reduceMotion ? 1 : 0.98,
+                        }}
+                        transition={{
+                            duration: reduceMotion ? 0 : 0.15,
+                            ease: 'easeOut',
+                        }}
+                        onClick={(event) => event.stopPropagation()}
+                        className={`relative w-full ${maxWidth} max-h-[90dvh] overflow-y-auto rounded-2xl bg-white p-8 shadow-2xl`}
+                    >
+                        <button
+                            type="button"
+                            onClick={onClose}
+                            aria-label="紐⑤떖 ?リ린"
+                            autoFocus
+                            className="absolute right-4 top-4 rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+                        >
+                            <X size={20} />
+                        </button>
+
+                        {title && (
+                            <h2
+                                id={titleId}
+                                className="mb-6 pr-8 text-xl font-bold text-slate-900"
+                            >
+                                {title}
+                            </h2>
+                        )}
+
+                        {children}
+                    </motion.div>
+                </motion.div>
+            )}
+        </AnimatePresence>,
+        document.body,
+    )
+}
+
+
+
+==================================================
+FILE: \frontend\src\contexts\AuthContext.ts
+==================================================
+
+import { createContext, useContext } from 'react'
+
+import type {
+    LoginRequest,
+    MemberResponse,
+} from '../types/auth'
+
+interface AuthContextType {
+    member: MemberResponse | null
+    isAuthenticated: boolean
+    isLoading: boolean
+    login: (request: LoginRequest) => Promise<void>
+    logout: () => Promise<void>
+}
+
+export const AuthContext =
+    createContext<AuthContextType | null>(null)
+
+export function useAuth() {
+    const context = useContext(AuthContext)
+
+    if (!context) {
+        throw new Error(
+            'AuthProvider ?대??먯꽌 ?ъ슜?댁빞 ?⑸땲??',
+        )
+    }
+
+    return context
+}
+
+
+
+==================================================
+FILE: \frontend\src\contexts\AuthModalContext.ts
+==================================================
+
+import { createContext, useContext } from 'react'
+
+export type AuthModalType =
+    | 'login'
+    | 'signup'
+    | 'forgotPassword'
+    | null
+
+interface AuthModalContextType {
+    modalType: AuthModalType
+    openLogin: () => void
+    openSignup: () => void
+    openForgotPassword: [REDACTED] => void
+    closeModal: () => void
+}
+
+export const AuthModalContext =
+    createContext<AuthModalContextType | null>(null)
+
+export function useAuthModal() {
+    const context = useContext(AuthModalContext)
+
+    if (!context) {
+        throw new Error(
+            'AuthModalProvider ?대??먯꽌 ?ъ슜?댁빞 ?⑸땲??',
+        )
+    }
+
+    return context
+}
+
+
+
+==================================================
+FILE: \frontend\src\contexts\AuthModalProvider.tsx
+==================================================
+
+import { useState, useCallback } from 'react'
+import type { ReactNode } from 'react'
+import { AuthModalContext } from './AuthModalContext'
+import type { AuthModalType } from './AuthModalContext'
+
+interface AuthModalProviderProps {
+    children: ReactNode
+}
+
+export default function AuthModalProvider({
+                                              children,
+                                          }: AuthModalProviderProps) {
+    const [modalType, setModalType] =
+        useState<AuthModalType>(null)
+
+    const openLogin = useCallback(() => {
+        setModalType('login')
+    }, [])
+
+    const openSignup = useCallback(() => {
+        setModalType('signup')
+    }, [])
+
+    const openForgotPassword = [REDACTED] => {
+        setModalType('forgotPassword')
+    }, [])
+
+    const closeModal = useCallback(() => {
+        setModalType(null)
+    }, [])
+
+    return (
+        <AuthModalContext.Provider
+            value={{
+                modalType,
+                openLogin,
+                openSignup,
+                openForgotPassword,
+                closeModal,
+            }}
+        >
+            {children}
+        </AuthModalContext.Provider>
+    )
+}
+
+
+
+==================================================
+FILE: \frontend\src\contexts\AuthProvider.tsx
+==================================================
+
+import {
+    useState,
+    useCallback,
+    useEffect,
+} from 'react'
+
+import type { ReactNode } from 'react'
+
+import { AuthContext } from './AuthContext'
+import { authApi } from '../api/authApi'
+import { token } from '../utils/token'
+
+import type {
+    LoginRequest,
+    MemberResponse,
+} from '../types/auth'
+
+interface AuthProviderProps {
+    children: ReactNode
+}
+
+export default function AuthProvider({
+                                         children,
+                                     }: AuthProviderProps) {
+
+    const [member, setMember] =
+        useState<MemberResponse | null>(null)
+
+    const [isLoading, setIsLoading] =
+        useState(true)
+
+    const isAuthenticated = member !== null
+
+    // ?덈줈怨좎묠 ??濡쒓렇???곹깭 蹂듭썝
+    useEffect(() => {
+
+        let mounted = true
+
+        const initializeAuth = async () => {
+
+            try {
+                // CSRF ?뺣낫 ?뺣낫 諛?Refresh Token ?щ컻湲?
+                const response = await authApi.refresh()
+
+                token.setAccessToken(response.accessToken)
+
+                // ?ъ슜???뺣낫 議고쉶
+                const memberInfo = await authApi.getMe()
+
+                if (mounted) {
+                    setMember(memberInfo)
+                }
+
+            } catch {
+
+                token.clearAll()
+
+                if (mounted) {
+                    setMember(null)
+                }
+
+            } finally {
+
+                if (mounted) {
+                    setIsLoading(false)
+                }
+            }
+        }
+
+        initializeAuth()
+
+        return () => {
+            mounted = false
+        }
+
+    }, [])
+
+    // 濡쒓렇??
+    const login = useCallback(
+        async (request: LoginRequest) => {
+
+            setIsLoading(true)
+
+            try {
+
+                const response = await authApi.login(request)
+
+                token.setAccessToken(response.accessToken)
+
+                const memberInfo = await authApi.getMe()
+
+                setMember(memberInfo)
+
+            } catch (error) {
+
+                token.clearAll()
+                setMember(null)
+
+                throw error
+
+            } finally {
+
+                setIsLoading(false)
+
+            }
+        },
+        [],
+    )
+
+    // ?쒕쾭 濡쒓렇?꾩썐
+    const logout = useCallback(
+        async () => {
+
+            setIsLoading(true)
+
+            try {
+
+                await authApi.logout()
+
+                token.clearAll()
+                setMember(null)
+
+            } finally {
+
+                setIsLoading(false)
+
+            }
+        },
+        [],
+    )
+
+    return (
+        <AuthContext.Provider
+            value={{
+                member,
+                isAuthenticated,
+                isLoading,
+                login,
+                logout,
+            }}
+        >
+            {children}
+        </AuthContext.Provider>
+    )
+}
+
+
+
+==================================================
+FILE: \frontend\src\index.css
+==================================================
+
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css");
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard", sans-serif;
+}
+
+:root {
+  font-family: "Pretendard", sans-serif;
+  color: #1e293b;
+  background-color: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.025em;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button {
+  cursor: pointer;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+
+
+==================================================
+FILE: \frontend\src\layouts\MainLayout.tsx
+==================================================
+
+import { Outlet } from 'react-router-dom'
+import Header from '../components/common/Header'
+import Footer from '../components/common/Footer'
+
+export default function MainLayout() {
+    return (
+        <div className="flex min-h-screen flex-col">
+            <Header />
+
+            <main className="flex-1">
+                <Outlet />
+            </main>
+
+            <Footer />
+        </div>
+    )
+}
+
+
+
+==================================================
+FILE: \frontend\src\main.tsx
+==================================================
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.tsx'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+
+
+
+==================================================
+FILE: \frontend\src\pages\auth\AuthModal.tsx
+==================================================
+
+import Modal from '../../components/common/Modal'
+import { useAuthModal } from '../../contexts/AuthModalContext'
+import LoginPage from './LoginPage'
+
+export default function AuthModal() {
+    const { modalType, closeModal, openLogin } = useAuthModal()
+
+    return (
+        <Modal
+            isOpen={modalType !== null}
+            onClose={closeModal}
+            maxWidth="max-w-md"
+        >
+            {modalType === 'login' && <LoginPage />}
+
+            {modalType === 'signup' && (
+                <div className="py-8 text-center">
+                    <h2 className="text-2xl font-bold">?뚯썝媛??/h2>
+                    <p className="mt-3 text-slate-500">
+                        ?뚯썝媛???붾㈃ 以鍮?以묒엯?덈떎.
+                    </p>
+                    <button
+                        onClick={openLogin}
+                        className="mt-6 text-sm font-semibold text-blue-600"
+                    >
+                        濡쒓렇?몄쑝濡??뚯븘媛湲?
+                    </button>
+                </div>
+            )}
+
+            {modalType === 'forgotPassword' && (
+                <div className="py-8 text-center">
+                    <h2 className="text-2xl font-bold">鍮꾨?踰덊샇 李얘린</h2>
+                    <p className="mt-3 text-slate-500">
+                        鍮꾨?踰덊샇 李얘린 ?붾㈃ 以鍮?以묒엯?덈떎.
+                    </p>
+                    <button
+                        onClick={openLogin}
+                        className="mt-6 text-sm font-semibold text-blue-600"
+                    >
+                        濡쒓렇?몄쑝濡??뚯븘媛湲?
+                    </button>
+                </div>
+            )}
+        </Modal>
+    )
+}
+
+
+
+==================================================
+FILE: \frontend\src\pages\auth\LoginPage.tsx
+==================================================
+
+import { useState } from 'react'
+import type { FormEvent } from 'react'
+import axios from 'axios'
+import {
+    Eye,
+    EyeOff,
+    Mail,
+    Lock,
+    LoaderCircle,
+} from 'lucide-react'
+
+import Logo from '../../components/common/Logo'
+import { useAuth } from '../../contexts/AuthContext'
+import { useAuthModal } from '../../contexts/AuthModalContext'
+
+export default function LoginPage() {
+    const { login, isLoading } = useAuth()
+
+    const {
+        closeModal,
+        openSignup,
+        openForgotPassword,
+    } = useAuthModal()
+
+    const [email, setEmail] = useState('')
+    const [password, setPassword] = useState('')
+    const [showPassword, setShowPassword] = useState(false)
+    const [message, setMessage] = useState('')
+    const [error, setError] = useState('')
+
+    // 濡쒓렇??泥섎━
+    const handleLogin = async (
+        event: FormEvent<HTMLFormElement>,
+    ) => {
+        event.preventDefault()
+
+        if (isLoading) return
+
+        setError('')
+        setMessage('')
+
+        try {
+            await login({
+                email: email.trim(),
+                password,
+            })
+
+            closeModal()
+
+        } catch (err) {
+
+            if (axios.isAxiosError(err)) {
+                const status = err.response?.status
+
+                if (status === 401 || status === 403) {
+                    setError(
+                        '?대찓???먮뒗 鍮꾨?踰덊샇瑜??뺤씤??二쇱꽭??',
+                    )
+                } else if (status === 400) {
+                    setError(
+                        '濡쒓렇???뺣낫瑜??ㅼ떆 ?뺤씤??二쇱꽭??',
+                    )
+                } else if (status === 429) {
+                    setError(
+                        '?좎떆 ???ㅼ떆 ?쒕룄??二쇱꽭??',
+                    )
+                } else if (!err.response) {
+                    setError(
+                        '?쒕쾭???곌껐?????놁뒿?덈떎.',
+                    )
+                } else {
+                    setError(
+                        '濡쒓렇??泥섎━ 以??ㅻ쪟媛 諛쒖깮?덉뒿?덈떎.',
+                    )
+                }
+            } else {
+                setError(
+                    '濡쒓렇???뺣낫瑜?泥섎━?섏? 紐삵뻽?듬땲??',
+                )
+            }
+        }
+    }
+
+    const handleSocialLogin = (provider: string) => {
+        setError('')
+        setMessage(`${provider} 濡쒓렇??以鍮?以묒엯?덈떎.`)
+    }
+
+    return (
+        <div className="w-full">
+
+            {/* 濡쒓퀬 諛??쒕ぉ */}
+            <div className="mb-8 text-center">
+                <div className="mb-5 flex justify-center">
+                    <Logo size={44} />
+                </div>
+
+                <h1 className="text-2xl font-bold text-slate-900">
+                    ?ㅼ떆 留뚮굹??諛섍컩?듬땲??
+                </h1>
+
+                <p className="mt-2 text-sm text-slate-500">
+                    doco? ?④퍡 臾몄꽌 ?묒꽦???쒖옉?섏꽭??
+                </p>
+            </div>
+
+            {/* 濡쒓렇????*/}
+            <form
+                onSubmit={handleLogin}
+                className="space-y-4"
+                aria-busy={isLoading}
+            >
+                {/* ?대찓??*/}
+                <div>
+                    <label
+                        htmlFor="login-email"
+                        className="mb-2 block text-sm font-medium text-slate-700"
+                    >
+                        ?대찓??
+                    </label>
+
+                    <div className="relative">
+                        <Mail
+                            size={18}
+                            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+                        />
+
+                        <input
+                            id="login-email"
+                            type="email"
+                            autoComplete="email"
+                            value={email}
+                            onChange={(event) => {
+                                setEmail(event.target.value)
+                                setError('')
+                            }}
+                            placeholder="?대찓?쇱쓣 ?낅젰?섏꽭??
+                            disabled={isLoading}
+                            required
+                            className="h-12 w-full rounded-xl border border-slate-200 pl-11 pr-4 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-50"
+                        />
+                    </div>
+                </div>
+
+                {/* 鍮꾨?踰덊샇 */}
+                <div>
+                    <label
+                        htmlFor="login-password"
+                        className="mb-2 block text-sm font-medium text-slate-700"
+                    >
+                        鍮꾨?踰덊샇
+                    </label>
+
+                    <div className="relative">
+                        <Lock
+                            size={18}
+                            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+                        />
+
+                        <input
+                            id="login-password"
+                            type={showPassword ? 'text' : 'password'}
+                            autoComplete="current-password"
+                            value={password}
+                            onChange={(event) => {
+                                setPassword(event.target.value)
+                                setError('')
+                            }}
+                            placeholder="鍮꾨?踰덊샇瑜??낅젰?섏꽭??
+                            disabled={isLoading}
+                            required
+                            className="h-12 w-full rounded-xl border border-slate-200 pl-11 pr-11 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-50"
+                        />
+
+                        <button
+                            type="button"
+                            aria-label={
+                                showPassword
+                                    ? '鍮꾨?踰덊샇 ?④린湲?
+                                    : '鍮꾨?踰덊샇 ?쒖떆'
+                            }
+                            onClick={() =>
+                                setShowPassword(!showPassword)
+                            }
+                            className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                        >
+                            {showPassword
+                                ? <EyeOff size={18} />
+                                : <Eye size={18} />
+                            }
+                        </button>
+                    </div>
+                </div>
+
+                {/* 鍮꾨?踰덊샇 李얘린 */}
+                <div className="flex justify-end text-sm">
+                    <button
+                        type="button"
+                        onClick={openForgotPassword}
+                        disabled={isLoading}
+                        className="text-slate-500 hover:text-blue-600"
+                    >
+                        鍮꾨?踰덊샇 李얘린
+                    </button>
+                </div>
+
+                {/* ?ㅻ쪟 硫붿떆吏 */}
+                {error && (
+                    <div
+                        role="alert"
+                        className="rounded-lg border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-600"
+                    >
+                        {error}
+                    </div>
+                )}
+
+                {/* 濡쒓렇??踰꾪듉 */}
+                <button
+                    type="submit"
+                    disabled={isLoading}
+                    className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 font-semibold text-white transition duration-150 hover:bg-blue-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                    {isLoading ? (
+                        <>
+                            <LoaderCircle
+                                size={18}
+                                className="animate-spin"
+                            />
+                            濡쒓렇??以?..
+                        </>
+                    ) : (
+                        '濡쒓렇??
+                    )}
+                </button>
+            </form>
+
+            {/* 媛꾪렪 濡쒓렇??援щ텇??*/}
+            <div className="my-6 flex items-center gap-4">
+                <div className="h-px flex-1 bg-slate-200" />
+
+                <span className="text-xs text-slate-400">
+                    媛꾪렪 濡쒓렇??
+                </span>
+
+                <div className="h-px flex-1 bg-slate-200" />
+            </div>
+
+            {/* ?뚯뀥 濡쒓렇??*/}
+            <div className="space-y-2.5">
+
+                <button
+                    type="button"
+                    disabled={isLoading}
+                    onClick={() => handleSocialLogin('移댁뭅??)}
+                    className="h-11 w-full rounded-xl bg-[#FEE500] text-sm font-semibold text-[#191919] transition hover:brightness-95"
+                >
+                    移댁뭅?ㅻ줈 ?쒖옉?섍린
+                </button>
+
+                <button
+                    type="button"
+                    disabled={isLoading}
+                    onClick={() => handleSocialLogin('?ㅼ씠踰?)}
+                    className="h-11 w-full rounded-xl bg-[#03C75A] text-sm font-semibold text-white transition hover:brightness-95"
+                >
+                    ?ㅼ씠踰꾨줈 ?쒖옉?섍린
+                </button>
+
+                <button
+                    type="button"
+                    disabled={isLoading}
+                    onClick={() => handleSocialLogin('援ш?')}
+                    className="h-11 w-full rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                >
+                    Google濡??쒖옉?섍린
+                </button>
+
+            </div>
+
+            {message && (
+                <p
+                    role="status"
+                    className="mt-4 text-center text-sm text-slate-500"
+                >
+                    {message}
+                </p>
+            )}
+
+            {/* ?뚯썝媛??*/}
+            <div className="mt-7 text-center text-sm text-slate-500">
+                ?꾩쭅 ?뚯썝???꾨땲?좉???
+
+                <button
+                    type="button"
+                    disabled={isLoading}
+                    onClick={openSignup}
+                    className="ml-2 font-semibold text-blue-600 hover:underline"
+                >
+                    ?뚯썝媛??
+                </button>
+            </div>
+
+        </div>
+    )
+}
+
+
+
+==================================================
+FILE: \frontend\src\pages\home\HomePage.tsx
+==================================================
+
+import { useAuthModal } from '../../contexts/AuthModalContext'
+import {
+    ArrowRight,
+    BriefcaseBusiness,
+    FileSignature,
+    House,
+    GraduationCap,
+    Building2,
+    Sparkles,
+} from 'lucide-react'
+
+const categories = [
+    {
+        title: '?낅Т 臾몄꽌',
+        description: '蹂닿퀬?? 湲곗븞?? ?뚯쓽濡????낅Т???꾩슂??臾몄꽌',
+        icon: BriefcaseBusiness,
+    },
+    {
+        title: '怨꾩빟 臾몄꽌',
+        description: '怨꾩빟?? ?⑹쓽?????ㅼ뼇??怨꾩빟 愿??臾몄꽌',
+        icon: FileSignature,
+    },
+    {
+        title: '?앺솢 臾몄꽌',
+        description: '?좎껌?? ?뺤씤?????쇱긽?앺솢???꾩슂??臾몄꽌',
+        icon: House,
+    },
+    {
+        title: '援먯쑁 臾몄꽌',
+        description: '?숈뒿 諛?援먯쑁???꾩슂???ㅼ뼇???묒떇',
+        icon: GraduationCap,
+    },
+    {
+        title: '議곗쭅 臾몄꽌',
+        description: '?뚯궗 諛?議곗쭅?먯꽌 ?ъ슜?섎뒗 ?꾩슜 ?묒떇',
+        icon: Building2,
+    },
+    {
+        title: 'AI 臾몄꽌 ?묒꽦',
+        description: 'AI? ??뷀븯硫?留뚮뱶??留욎땄??臾몄꽌',
+        icon: Sparkles,
+    },
+]
+
+export default function HomePage() {
+    const { openLogin } = useAuthModal()
+
+    return (
+        <>
+            {/* 硫붿씤 ?뚭컻 ?곸뿭 */}
+            <section
+                id="features"
+                className="scroll-mt-24 bg-gradient-to-b from-blue-50 to-white px-6 py-24 text-center md:py-32"
+            >
+                <div className="mx-auto max-w-5xl">
+
+                    <span className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-700">
+                        <Sparkles size={16} />
+                        AI 湲곕컲 ?ㅻ쭏??臾몄꽌 ?묒꽦 ?뚮옯??
+                    </span>
+
+                    <h1 className="mt-8 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 md:text-6xl">
+                        ?대젮??臾몄꽌 ?묒꽦,
+                        <br />
+                        <span className="text-blue-600">
+                            ?댁젣 ?쎄퀬 媛꾪렪?섍쾶.
+                        </span>
+                    </h1>
+
+                    <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-500 md:text-lg">
+                        蹂듭옟??臾몄꽌 ?묒꽦遺???쇱긽?앺솢???꾩슂???묒떇源뚯?.
+                        <br />
+                        doco? ?④퍡 ?쒖옉?섏꽭??
+                    </p>
+
+                    <div className="mt-10 flex flex-wrap justify-center gap-4">
+
+                        <button
+                            type="button"
+                            onClick={openLogin}
+                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-8 py-4 font-semibold text-white transition duration-150 hover:bg-blue-700 active:scale-[0.98]"
+                        >
+                            臾대즺濡??쒖옉?섍린
+                            <ArrowRight size={18} />
+                        </button>
+
+                        <a
+                            href="#templates"
+                            className="rounded-xl border border-slate-300 bg-white px-8 py-4 font-semibold text-slate-700 transition duration-150 hover:bg-slate-50"
+                        >
+                            臾몄꽌 ?묒떇 ?섎윭蹂닿린
+                        </a>
+
+                    </div>
+                </div>
+            </section>
+
+            {/* 臾몄꽌 移댄뀒怨좊━ ?곸뿭 */}
+            <section
+                id="templates"
+                className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20"
+            >
+                <div className="mb-12 text-center">
+
+                    <h2 className="text-3xl font-bold text-slate-900">
+                        ?대뼡 臾몄꽌媛 ?꾩슂?섏떊媛??
+                    </h2>
+
+                    <p className="mt-4 text-slate-500">
+                        ?곹솴??留욌뒗 臾몄꽌 ?묒떇???좏깮??蹂댁꽭??
+                    </p>
+
+                </div>
+
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+                    {categories.map((category) => {
+                        const Icon = category.icon
+
+                        return (
+                            <button
+                                key={category.title}
+                                type="button"
+                                onClick={openLogin}
+                                className="group w-full rounded-2xl border border-slate-200 bg-white p-8 text-left transition duration-150 hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg active:scale-[0.99]"
+                            >
+                                <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                                    <Icon size={28} />
+                                </div>
+
+                                <h3 className="mt-6 text-xl font-bold text-slate-900">
+                                    {category.title}
+                                </h3>
+
+                                <p className="mt-3 text-sm leading-6 text-slate-500">
+                                    {category.description}
+                                </p>
+
+                                <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-blue-600">
+                                    ?쒖옉?섍린
+
+                                    <ArrowRight
+                                        size={16}
+                                        className="transition-transform duration-150 group-hover:translate-x-1"
+                                    />
+                                </div>
+                            </button>
+                        )
+                    })}
+
+                </div>
+            </section>
+        </>
+    )
+}
+
+
+
+==================================================
+FILE: \frontend\src\routes\AppRouter.tsx
+==================================================
+
+import {
+    BrowserRouter,
+    Routes,
+    Route,
+    Navigate,
+} from 'react-router-dom'
+
+import MainLayout from '../layouts/MainLayout'
+import HomePage from '../pages/home/HomePage'
+
+export default function AppRouter() {
+    return (
+        <BrowserRouter>
+            <Routes>
+
+                <Route element={<MainLayout />}>
+                    <Route path="/" element={<HomePage />} />
+                </Route>
+
+                <Route
+                    path="/login"
+                    element={<Navigate to="/" replace />}
+                />
+
+                <Route
+                    path="*"
+                    element={<Navigate to="/" replace />}
+                />
+
+            </Routes>
+        </BrowserRouter>
+    )
+}
+
+
+
+==================================================
+FILE: \frontend\src\types\auth.ts
+==================================================
+
+export interface LoginRequest {
+    email: string
+    password: [REDACTED]
+}
+
+export interface LoginResponse {
+    memberId: number
+    email: string
+    memberName: string | null
+    tokenType: string
+    accessToken: string
+}
+
+export interface RefreshResponse {
+    tokenType: string
+    accessToken: string
+}
+
+export interface MemberResponse {
+    memberId: number
+}
+
+export interface CsrfResponse {
+    headerName: string
+    token: string
+}
+
+
+
+==================================================
+FILE: \frontend\src\utils\token.ts
+==================================================
+
+let accessToken: string | null = null
+let csrfToken: string | null = null
+
+export const token = {
+    getAccessToken(): string | null {
+        return accessToken
+    },
+
+    setAccessToken(value: string): void {
+        accessToken = value
+    },
+
+    getCsrfToken(): string | null {
+        return csrfToken
+    },
+
+    setCsrfToken(value: string): void {
+        csrfToken = value
+    },
+
+    clearCsrfToken(): void {
+        csrfToken = null
+    },
+
+    clear(): void {
+        accessToken = null
+    },
+
+    clearAll(): void {
+        accessToken = null
+        csrfToken = null
+    },
+
+    hasToken(): boolean {
+        return Boolean(accessToken)
+    },
+}
+
+
+
+==================================================
+FILE: \frontend\tsconfig.app.json
+==================================================
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "esnext",
+    "types": ["vite/client"],
+    "allowArbitraryExtensions": true,
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src"]
+}
+
+
+
+==================================================
+FILE: \frontend\tsconfig.json
+==================================================
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}
+
+
+
+==================================================
+FILE: \frontend\tsconfig.node.json
+==================================================
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "module": "nodenext",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["vite.config.ts"]
+}
+
+
+
+==================================================
+FILE: \frontend\vite.config.ts
+==================================================
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss(),
+  ],
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8080',
+        changeOrigin: true,
+      },
+    },
+  },
+})
+
+
+==================================================
+FILE: \README.md
+==================================================
+# DOC EASY
+
+**AI 湲곕컲 臾몄꽌 ?먮룞 ?묒꽦 諛?議곗쭅蹂??쒗뵆由?愿由??뚮옯??*
+
+DOC EASY???ъ슜?먭? ?먰븯??臾몄꽌??紐⑹쟻怨??댁슜???낅젰?섎㈃ AI媛 ?꾩슂???뺣낫瑜??뺤씤?섍퀬 臾몄꽌瑜??먮룞?쇰줈 ?묒꽦??二쇰뒗 ??湲곕컲 ?뚮옯?쇱엯?덈떎.
+
+媛쒖씤 ?ъ슜?먮뒗 媛꾪렪?섍쾶 臾몄꽌瑜??묒꽦?????덉쑝硫? 湲곗뾽 諛??⑥껜???먯껜 臾몄꽌 ?묒떇???깅줉?섍퀬 ?뚯냽 援ъ꽦?먭낵 怨듭쑀?????덉뒿?덈떎.
+
+## 二쇱슂 湲곕뒫
+
+### 1. AI 臾몄꽌 ?먮룞 ?묒꽦
+- ?먯뿰??湲곕컲 臾몄꽌 ?묒꽦 ?붿껌
+- AI??異붽? 吏덈Ц???듯븳 ?뺣낫 ?섏쭛
+- 臾몄꽌 珥덉븞 ?먮룞 ?앹꽦
+- AI 湲곕컲 臾몄꽌 ?섏젙 諛?援먯젙
+
+### 2. 臾몄꽌 ?붿옄??諛?異쒕젰
+- ?ㅼ뼇??臾몄꽌 ?붿옄???쒓났
+- 臾몄꽌 ?ㅼ떆媛?誘몃━蹂닿린
+- PDF 諛?DOCX ?ㅼ슫濡쒕뱶
+- ?ъ슜??吏곸젒 ?몄쭛
+
+### 3. 媛쒖씤 ?쒗뵆由?愿由?
+- 媛쒖씤 臾몄꽌 ?묒떇 ?낅줈??
+- AI 湲곕컲 ?묒떇 援ъ“ 遺꾩꽍
+- 媛쒖씤 ?꾩슜 ?쒗뵆由?愿由?
+
+### 4. 議곗쭅 愿由?(OWNER)
+- 議곗쭅 愿由ъ옄 媛???좎껌 諛??뱀씤
+- 議곗쭅 援ъ꽦??珥덈? 諛?媛???뱀씤
+- 議곗쭅 ?꾩슜 臾몄꽌 ?묒떇 ?깅줉
+- 議곗쭅蹂??쒗뵆由?諛?沅뚰븳 愿由?
+
+### 5. ?뚮옯??愿由ъ옄
+- OWNER 媛???뱀씤 諛?愿由?
+- ?꾩껜 議곗쭅 諛??뚯썝 愿由?
+- 怨듯넻 ?쒗뵆由?愿由?
+- AI ?ъ슜??諛??댁쁺 愿由?
+
+## 湲곗닠 ?ㅽ깮
+
+| 援щ텇 | 湲곗닠 |
+|---|---|
+| Backend | Java 21 |
+| Framework | Spring Boot |
+| Frontend | React |
+| Language | TypeScript |
+| Database | PostgreSQL |
+| SQL Mapper | MyBatis |
+| AI | OpenAI API |
+| Version Control | Git / GitHub |
+
+## ?꾨줈?앺듃 援ъ“
+
+```text
+doc_easy/
+?쒋?? backend/
+?쒋?? frontend/
+?쒋?? docs/
+??  ?쒋?? DOC_EASY_?듯빀_?쒕퉬??湲고쉷??v2.0.docx
+??  ?붴?? DOC_EASY_?붾㈃?ㅺ퀎??v1.0.pptx
+?쒋?? .gitignore
+?붴?? README.md
+```
+
+## 媛쒕컻 吏꾪뻾 ?곹솴
+
+- [x] ?쒕퉬??湲고쉷???묒꽦
+- [x] ?붾㈃?ㅺ퀎???묒꽦
+- [x] GitHub ??μ냼 ?앹꽦
+- [ ] Backend ?꾨줈?앺듃 援ъ꽦
+- [ ] Frontend ?꾨줈?앺듃 援ъ꽦
+- [ ] ?곗씠?곕쿋?댁뒪 ?ㅺ퀎 諛??곌껐
+- [ ] OpenAI API ?곕룞
+- [ ] AI 臾몄꽌 ?먮룞 ?묒꽦 湲곕뒫
+- [ ] 議곗쭅 諛?OWNER 愿由?湲곕뒫
+- [ ] 臾몄꽌 異쒕젰 諛??ㅼ슫濡쒕뱶 湲곕뒫
+
+## 媛쒕컻 諛⑺뼢
+
+珥덇린?먮뒗 ?듭떖 臾몄꽌 ?묒꽦 湲곕뒫??臾대즺濡??쒓났?섍퀬, ?댄썑 ?ъ슜???댁슜 ?곗씠?곗? ?댁쁺 鍮꾩슜??諛뷀깢?쇰줈 湲곕뒫 諛??쒕퉬???뺤콉???뺤옣?⑸땲??
+
+**DOC EASY - 蹂듭옟??臾몄꽌 ?묒꽦, AI濡?媛꾪렪?섍쾶.**
+
+
+==================================================
+FILE: \src\Main.java
+==================================================
+//TIP 肄붾뱶瑜?<b>?ㅽ뻾</b>?섎젮硫?<shortcut actionId="Run"/>??瑜? ?꾨Ⅴ嫄곕굹
+// ?먮뵒???щ갚???덈뒗 <icon src="AllIcons.Actions.Execute"/> ?꾩씠肄섏쓣 ?대┃?섏꽭??
+public class Main {
+    public static void main(String[] args) {
+        //TIP 罹먮읉??媛뺤“ ?쒖떆???띿뒪?몄뿉 ?볤퀬 <shortcut actionId="ShowIntentionActions"/>??瑜? ?꾨Ⅴ硫?        // IntelliJ IDEA??媛) ?섏젙???쒖븞?섎뒗 寃껋쓣 ?뺤씤?????덉뒿?덈떎.
+        System.out.printf("Hello and welcome!");
+
+        for (int i = 1; i <= 5; i++) {
+            //TIP <shortcut actionId="Debug"/>??瑜? ?뚮윭 肄붾뱶 ?붾쾭洹몃? ?쒖옉?섏꽭?? 1媛쒖쓽 <icon src="AllIcons.Debugger.Db_set_breakpoint"/> 以묐떒?먯쓣 ?ㅼ젙???쒕졇?듬땲??            // ?몄젣??<shortcut actionId="ToggleLineBreakpoint"/>??瑜? ?뚮윭 以묐떒?먯쓣 ??異붽??????덉뒿?덈떎.
+            System.out.println("i = " + i);
+        }
+    }
+}

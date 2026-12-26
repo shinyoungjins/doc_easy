@@ -1,0 +1,1472 @@
+﻿========== POM.XML ==========
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.2.1</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>com.doceasy</groupId>
+	<artifactId>backend</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name/>
+	<description/>
+	<url/>
+	<licenses>
+		<license/>
+	</licenses>
+	<developers>
+		<developer/>
+	</developers>
+	<scm>
+		<connection/>
+		<developerConnection/>
+		<tag/>
+		<url/>
+	</scm>
+	<properties>
+		<java.version>21</java.version>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-devtools</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-jdbc</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>org.mybatis.spring.boot</groupId>
+			<artifactId>mybatis-spring-boot-starter</artifactId>
+			<version>4.0.0</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-crypto</artifactId>
+		</dependency>
+
+		<!-- JWT API -->
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-api</artifactId>
+			<version>0.13.0</version>
+		</dependency>
+
+		<!-- JWT 援ы쁽泥?-->
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-impl</artifactId>
+			<version>0.13.0</version>
+			<scope>runtime</scope>
+		</dependency>
+
+		<!-- JWT JSON 泥섎━ -->
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-jackson</artifactId>
+			<version>0.13.0</version>
+			<scope>runtime</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>default-compile</id>
+						<phase>compile</phase>
+						<goals>
+							<goal>compile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+					<execution>
+						<id>default-testCompile</id>
+						<phase>test-compile</phase>
+						<goals>
+							<goal>testCompile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
+
+
+========== C:\dev\doc_easy\backend\src\main\java\com\doceasy\backend\BackendApplication.java ==========
+package com.doceasy.backend;
+
+import org.mybatis.spring.annotation.MapperScan;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+@MapperScan("com.doceasy.backend")
+public class BackendApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(BackendApplication.class, args);
+	}
+
+}
+
+
+========== C:\dev\doc_easy\backend\src\main\java\com\doceasy\backend\common\config\JwtConfig.java ==========
+package com.doceasy.backend.common.config;
+
+import io.jsonwebtoken.security.Keys;
+import javax.crypto.SecretKey;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import java.util.Base64;
+
+@Configuration
+public class JwtConfig {
+
+    @Value("${jwt.secret}")
+    private String secret;
+
+    @Bean
+    public SecretKey jwtSecretKey() {
+        byte[] keyBytes = Base64.getDecoder().decode(secret);
+        return Keys.hmacShaKeyFor(keyBytes);
+    }
+}
+
+
+========== C:\dev\doc_easy\backend\src\main\java\com\doceasy\backend\common\config\PasswordConfig.java ==========
+package com.doceasy.backend.common.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+@Configuration
+public class PasswordConfig {
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+}
+
+
+========== C:\dev\doc_easy\backend\src\main\java\com\doceasy\backend\common\config\SecurityConfig.java ==========
+
+package com.doceasy.backend.common.config;
+
+import com.doceasy.backend.common.security.JwtAuthenticationFilter;
+import jakarta.servlet.DispatcherType;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
+import org.springframework.security.web.util.matcher.RequestMatcher;
+
+@Configuration
+@EnableWebSecurity
+@RequiredArgsConstructor
+public class SecurityConfig {
+
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http) throws Exception {
+
+        http
+                // 荑좏궎 湲곕컲 ?몄쬆 API??CSRF 蹂댄샇 ?곸슜
+                .csrf(csrf -> csrf
+                        .csrfTokenRepository(
+                                CookieCsrfTokenRepository.withHttpOnlyFalse()
+                        )
+                        .csrfTokenRequestHandler(
+                                new CsrfTokenRequestAttributeHandler()
+                        )
+                        .requireCsrfProtectionMatcher(
+                                csrfProtectionMatcher()
+                        )
+                )
+
+                // 湲곕낯 濡쒓렇??諛⑹떇 鍮꾪솢?깊솕
+                .formLogin(AbstractHttpConfigurer::disable)
+                .httpBasic(AbstractHttpConfigurer::disable)
+
+                // ?몄뀡???ъ슜?섏? ?딅뒗 JWT ?몄쬆 諛⑹떇
+                .sessionManagement(session ->
+                        session.sessionCreationPolicy(
+                                SessionCreationPolicy.STATELESS
+                        )
+                )
+
+                // API ?묎렐 沅뚰븳 ?ㅼ젙
+                .authorizeHttpRequests(auth -> auth
+
+                        .dispatcherTypeMatchers(
+                                DispatcherType.ERROR
+                        ).permitAll()
+
+                        // 鍮꾩씤利?POST API
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/members/signup",
+                                "/api/members/login",
+                                "/api/members/refresh",
+                                "/api/members/logout"
+                        ).permitAll()
+
+                        // CSRF ?좏겙 議고쉶 ?덉슜
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/members/csrf"
+                        ).permitAll()
+
+                        // ?섎㉧吏 ?붿껌? ?몄쬆 ?꾩닔
+                        .anyRequest().authenticated()
+                )
+
+                // ?몄쬆 ?ㅽ뙣 ??401 諛섑솚
+                .exceptionHandling(exception -> exception
+                        .authenticationEntryPoint(
+                                (request, response, authException) ->
+                                        response.setStatus(
+                                                HttpServletResponse.SC_UNAUTHORIZED
+                                        )
+                        )
+                )
+
+                // JWT ?몄쬆 ?꾪꽣 ?깅줉
+                .addFilterBefore(
+                        jwtAuthenticationFilter,
+                        UsernamePasswordAuthenticationFilter.class
+                );
+
+        return http.build();
+    }
+
+    // JWT ?꾪꽣???쒕툝由?以묐났 ?깅줉 諛⑹?
+    @Bean
+    public FilterRegistrationBean<JwtAuthenticationFilter>
+    jwtFilterRegistration() {
+
+        FilterRegistrationBean<JwtAuthenticationFilter> registration =
+                new FilterRegistrationBean<>(jwtAuthenticationFilter);
+
+        registration.setEnabled(false);
+
+        return registration;
+    }
+
+    // 荑좏궎 湲곕컲 ?몄쬆 API??CSRF 蹂댄샇 ?곸슜
+    private RequestMatcher csrfProtectionMatcher() {
+
+        return request -> {
+
+            if (!"POST".equalsIgnoreCase(request.getMethod())) {
+                return false;
+            }
+
+            String path = request.getServletPath();
+
+            return "/api/members/login".equals(path)
+                    || "/api/members/refresh".equals(path)
+                    || "/api/members/logout".equals(path);
+        };
+    }
+}
+
+
+========== C:\dev\doc_easy\backend\src\main\java\com\doceasy\backend\common\security\JwtAuthenticationFilter.java ==========
+package com.doceasy.backend.common.security;
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import lombok.RequiredArgsConstructor;
+
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import java.io.IOException;
+import java.util.Collections;
+
+@Component
+@RequiredArgsConstructor
+public class JwtAuthenticationFilter extends OncePerRequestFilter {
+
+    private final JwtProvider jwtProvider;
+
+    @Override
+    protected void doFilterInternal(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            FilterChain filterChain
+    ) throws ServletException, IOException {
+
+        String authorization = request.getHeader("Authorization");
+
+        if (authorization != null && authorization.startsWith("Bearer ")) {
+
+            String token = authorization.substring(7);
+
+            if (jwtProvider.validateAccessToken(token)) {
+
+                Long memberId = jwtProvider.getMemberId(token);
+
+                UsernamePasswordAuthenticationToken authentication =
+                        new UsernamePasswordAuthenticationToken(
+                                memberId,
+                                null,
+                                Collections.emptyList()
+                        );
+
+                authentication.setDetails(
+                        new WebAuthenticationDetailsSource()
+                                .buildDetails(request)
+                );
+
+                SecurityContextHolder.getContext()
+                        .setAuthentication(authentication);
+            }
+        }
+
+        filterChain.doFilter(request, response);
+    }
+}
+
+
+========== C:\dev\doc_easy\backend\src\main\java\com\doceasy\backend\common\security\JwtProvider.java ==========
+
+package com.doceasy.backend.common.security;
+
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jwts;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+
+import javax.crypto.SecretKey;
+import java.time.Instant;
+import java.util.Date;
+import java.util.UUID;
+
+@Slf4j
+@Component
+@RequiredArgsConstructor
+public class JwtProvider {
+
+    private final SecretKey jwtSecretKey;
+
+    @Value("${jwt.access-token-expiration}")
+    private long accessTokenExpiration;
+
+    @Value("${jwt.refresh-token-expiration}")
+    private long refreshTokenExpiration;
+
+    private static final String ACCESS = "ACCESS";
+    private static final String REFRESH = "REFRESH";
+
+    // Access Token 諛쒓툒
+    public String generateAccessToken(Long memberId, String email) {
+
+        Instant now = Instant.now();
+
+        return Jwts.builder()
+                .subject(memberId.toString())
+                .claim("email", email)
+                .claim("type", ACCESS)
+                .issuedAt(Date.from(now))
+                .expiration(Date.from(
+                        now.plusMillis(accessTokenExpiration)
+                ))
+                .signWith(jwtSecretKey)
+                .compact();
+    }
+
+    // Refresh Token 諛쒓툒
+    // Refresh Token 諛쒓툒
+    public String generateRefreshToken(Long memberId) {
+
+        Instant now = Instant.now();
+
+        return Jwts.builder()
+                .id(UUID.randomUUID().toString())
+                .subject(memberId.toString())
+                .claim("type", REFRESH)
+                .issuedAt(Date.from(now))
+                .expiration(Date.from(
+                        now.plusMillis(refreshTokenExpiration)
+                ))
+                .signWith(jwtSecretKey)
+                .compact();
+    }
+
+    // JWT ?뺣낫 異붿텧 諛??쒕챸, 留뚮즺 ?쒓컙 寃利?
+    private Claims parseClaims(String token) {
+
+        return Jwts.parser()
+                .verifyWith(jwtSecretKey)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
+    }
+
+    // JWT 湲곕낯 ?좏슚??寃利?
+    public boolean validateToken(String token) {
+
+        try {
+            parseClaims(token);
+            return true;
+
+        } catch (Exception e) {
+            log.debug("JWT 寃利??ㅽ뙣: {}",
+                    e.getClass().getSimpleName());
+            return false;
+        }
+    }
+
+    // Access Token 寃利?
+    public boolean validateAccessToken(String token) {
+
+        return validateTokenType(token, ACCESS);
+    }
+
+    // Refresh Token 寃利?
+    public boolean validateRefreshToken(String token) {
+
+        return validateTokenType(token, REFRESH);
+    }
+
+    // ?좏겙 醫낅쪟 寃利?
+    private boolean validateTokenType(
+            String token, String expectedType) {
+
+        try {
+            Claims claims = parseClaims(token);
+
+            return expectedType.equals(
+                    claims.get("type", String.class)
+            );
+
+        } catch (Exception e) {
+            log.debug("JWT 寃利??ㅽ뙣: {}",
+                    e.getClass().getSimpleName());
+            return false;
+        }
+    }
+
+    // JWT?먯꽌 ?뚯썝踰덊샇 異붿텧
+    public Long getMemberId(String token) {
+
+        return Long.valueOf(
+                parseClaims(token).getSubject()
+        );
+    }
+
+    // JWT 留뚮즺 ?쒓컙 議고쉶
+    public Instant getExpiration(String token) {
+
+        return parseClaims(token)
+                .getExpiration()
+                .toInstant();
+    }
+}
+
+
+========== C:\dev\doc_easy\backend\src\main\java\com\doceasy\backend\common\security\RefreshTokenCookieProvider.java ==========
+package com.doceasy.backend.common.security;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.ResponseCookie;
+import org.springframework.stereotype.Component;
+
+import java.time.Duration;
+
+@Component
+public class RefreshTokenCookieProvider {
+
+    public static final String COOKIE_NAME = "refreshToken";
+
+    private static final String COOKIE_PATH = "/api/members";
+
+    @Value("${jwt.refresh-token-expiration}")
+    private long refreshTokenExpiration;
+
+    @Value("${jwt.cookie-secure:true}")
+    private boolean secure;
+
+    // Refresh Token 荑좏궎 ?앹꽦
+    public ResponseCookie createCookie(String refreshToken) {
+
+        return ResponseCookie
+                .from(COOKIE_NAME, refreshToken)
+                .httpOnly(true)
+                .secure(secure)
+                .sameSite("Strict")
+                .path(COOKIE_PATH)
+                .maxAge(Duration.ofMillis(refreshTokenExpiration))
+                .build();
+    }
+
+    // Refresh Token 荑좏궎 ??젣
+    public ResponseCookie deleteCookie() {
+
+        return ResponseCookie
+                .from(COOKIE_NAME, "")
+                .httpOnly(true)
+                .secure(secure)
+                .sameSite("Strict")
+                .path(COOKIE_PATH)
+                .maxAge(Duration.ZERO)
+                .build();
+    }
+}
+
+
+========== C:\dev\doc_easy\backend\src\main\java\com\doceasy\backend\member\controller\MemberController.java ==========
+
+package com.doceasy.backend.member.controller;
+
+import com.doceasy.backend.common.security.RefreshTokenCookieProvider;
+import com.doceasy.backend.member.dto.*;
+import com.doceasy.backend.member.service.MemberService;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseCookie;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.security.web.csrf.CsrfToken;
+
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/members")
+@RequiredArgsConstructor
+public class MemberController {
+
+    private final MemberService memberService;
+
+    private final RefreshTokenCookieProvider cookieProvider;
+
+    // ?뚯썝媛??
+    @PostMapping("/signup")
+    @ResponseStatus(HttpStatus.CREATED)
+    public MemberSignupResponse signup(
+            @Valid @RequestBody MemberSignupRequest request) {
+
+        return memberService.signup(request);
+    }
+
+    // 濡쒓렇??
+    @PostMapping("/login")
+    public ResponseEntity<MemberLoginResponse> login(
+            @Valid @RequestBody MemberLoginRequest request) {
+
+        MemberLoginResponse response =
+                memberService.login(request);
+
+        ResponseCookie refreshCookie =
+                cookieProvider.createCookie(
+                        response.getRefreshToken()
+                );
+
+        return ResponseEntity.ok()
+                .header(
+                        HttpHeaders.SET_COOKIE,
+                        refreshCookie.toString()
+                )
+                .header(
+                        HttpHeaders.CACHE_CONTROL,
+                        "no-store"
+                )
+                .body(response);
+    }
+
+    // 濡쒓렇???ъ슜??議고쉶
+    @GetMapping("/me")
+    public Map<String, Object> me(
+            @AuthenticationPrincipal Long memberId) {
+
+        return Map.of("memberId", memberId);
+    }
+
+
+    // ?좏겙 ?щ컻湲?
+    @PostMapping("/refresh")
+    public ResponseEntity<TokenRefreshResponse> refresh(
+
+            @CookieValue(
+                    name = RefreshTokenCookieProvider.COOKIE_NAME,
+                    required = false
+            ) String refreshToken) {
+
+        MemberService.RefreshResult result =
+                memberService.refresh(refreshToken);
+
+        ResponseCookie cookie =
+                cookieProvider.createCookie(
+                        result.refreshToken()
+                );
+
+        return ResponseEntity.ok()
+                .header(
+                        HttpHeaders.SET_COOKIE,
+                        cookie.toString()
+                )
+                .header(
+                        HttpHeaders.CACHE_CONTROL,
+                        "no-store"
+                )
+                .body(
+                        new TokenRefreshResponse(
+                                "Bearer",
+                                result.accessToken()
+                        )
+                );
+    }
+
+    // 濡쒓렇?꾩썐
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(
+
+            @CookieValue(
+                    name = RefreshTokenCookieProvider.COOKIE_NAME,
+                    required = false
+            ) String refreshToken) {
+
+        memberService.logout(refreshToken);
+
+        ResponseCookie cookie =
+                cookieProvider.deleteCookie();
+
+        return ResponseEntity.noContent()
+                .header(
+                        HttpHeaders.SET_COOKIE,
+                        cookie.toString()
+                )
+                .header(
+                        HttpHeaders.CACHE_CONTROL,
+                        "no-store"
+                )
+                .build();
+    }
+
+    // CSRF ?좏겙 諛쒓툒
+    @GetMapping("/csrf")
+    public ResponseEntity<Map<String, String>> csrf(
+            CsrfToken csrfToken) {
+
+        return ResponseEntity.ok()
+                .header(
+                        HttpHeaders.CACHE_CONTROL,
+                        "no-store"
+                )
+                .body(
+                        Map.of(
+                                "headerName", csrfToken.getHeaderName(),
+                                "token", csrfToken.getToken()
+                        )
+                );
+    }
+
+}
+
+
+========== C:\dev\doc_easy\backend\src\main\java\com\doceasy\backend\member\domain\MemberRefreshToken.java ==========
+package com.doceasy.backend.member.domain;
+
+import lombok.Getter;
+import lombok.Setter;
+import lombok.NoArgsConstructor;
+
+import java.time.OffsetDateTime;
+
+@Getter
+@Setter
+@NoArgsConstructor
+public class MemberRefreshToken {
+
+    private Long refreshTokenId;
+
+    private Long memberId;
+
+    private String tokenHash;
+
+    private OffsetDateTime expiresAt;
+
+    private OffsetDateTime revokedAt;
+
+    private OffsetDateTime createdAt;
+}
+
+
+========== C:\dev\doc_easy\backend\src\main\java\com\doceasy\backend\member\dto\MemberLoginInfo.java ==========
+package com.doceasy.backend.member.dto;
+
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+public class MemberLoginInfo {
+
+    private Long memberId;
+    private String email;
+    private String memberName;
+    private String status;
+    private String passwordHash;
+}
+
+
+========== C:\dev\doc_easy\backend\src\main\java\com\doceasy\backend\member\dto\MemberLoginRequest.java ==========
+package com.doceasy.backend.member.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+public class MemberLoginRequest {
+
+    @NotBlank(message = "?대찓?쇱쓣 ?낅젰??二쇱꽭??")
+    @Email(message = "?щ컮瑜??대찓???뺤떇???꾨떃?덈떎.")
+    private String email;
+
+    @NotBlank(message = "鍮꾨?踰덊샇瑜??낅젰??二쇱꽭??")
+    private String password;
+}
+
+
+========== C:\dev\doc_easy\backend\src\main\java\com\doceasy\backend\member\dto\MemberLoginResponse.java ==========
+
+package com.doceasy.backend.member.dto;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@Getter
+@AllArgsConstructor
+public class MemberLoginResponse {
+
+    private Long memberId;
+
+    private String email;
+
+    private String memberName;
+
+    private String tokenType;
+
+    private String accessToken;
+
+    @JsonIgnore
+    private String refreshToken;
+}
+
+
+========== C:\dev\doc_easy\backend\src\main\java\com\doceasy\backend\member\dto\MemberSignupRequest.java ==========
+
+package com.doceasy.backend.member.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public class MemberSignupRequest {
+
+    @NotBlank(message = "?대찓?쇱쓣 ?낅젰??二쇱꽭??")
+    @Email(message = "?щ컮瑜??대찓???뺤떇???꾨떃?덈떎.")
+    @Size(max = 255)
+    private String email;
+
+    @NotBlank(message = "鍮꾨?踰덊샇瑜??낅젰??二쇱꽭??")
+    @Size(min = 8, max = 50, message = "鍮꾨?踰덊샇??8~50?먮줈 ?낅젰??二쇱꽭??")
+    private String password;
+
+    @NotBlank(message = "?대쫫???낅젰??二쇱꽭??")
+    @Size(max = 100)
+    private String memberName;
+
+    @Size(max = 30)
+    private String phone;
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public String getMemberName() {
+        return memberName;
+    }
+
+    public void setMemberName(String memberName) {
+        this.memberName = memberName;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+}
+
+
+========== C:\dev\doc_easy\backend\src\main\java\com\doceasy\backend\member\dto\MemberSignupResponse.java ==========
+package com.doceasy.backend.member.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@Getter
+@AllArgsConstructor
+public class MemberSignupResponse {
+
+    private Long memberId;
+    private String email;
+    private String memberName;
+    private String message;
+}
+
+
+========== C:\dev\doc_easy\backend\src\main\java\com\doceasy\backend\member\dto\TokenRefreshResponse.java ==========
+package com.doceasy.backend.member.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@Getter
+@AllArgsConstructor
+public class TokenRefreshResponse {
+
+    private String tokenType;
+
+    private String accessToken;
+}
+
+
+========== C:\dev\doc_easy\backend\src\main\java\com\doceasy\backend\member\mapper\MemberMapper.java ==========
+package com.doceasy.backend.member.mapper;
+
+import com.doceasy.backend.member.dto.MemberLoginInfo;
+import org.apache.ibatis.annotations.Insert;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
+
+public interface MemberMapper {
+
+    // ?대찓??以묐났 ?뺤씤
+    @Select("""
+        SELECT COUNT(*)
+        FROM member
+        WHERE email = #{email}
+        """)
+    int countByEmail(@Param("email") String email);
+
+    // ?뚯썝 湲곕낯 ?뺣낫 ?깅줉
+    @Select("""
+        INSERT INTO member (
+            email,
+            member_name,
+            phone
+        )
+        VALUES (
+            #{email},
+            #{memberName},
+            #{phone}
+        )
+        RETURNING member_id
+        """)
+    Long insertMember(
+            @Param("email") String email,
+            @Param("memberName") String memberName,
+            @Param("phone") String phone
+    );
+
+    // 濡쒓렇???몄쬆 ?뺣낫 ?깅줉
+    @Insert("""
+        INSERT INTO member_auth (
+            member_id,
+            provider,
+            provider_user_id,
+            password_hash
+        )
+        VALUES (
+            #{memberId},
+            'LOCAL',
+            #{email},
+            #{passwordHash}
+        )
+        """)
+    int insertMemberAuth(
+            @Param("memberId") Long memberId,
+            @Param("email") String email,
+            @Param("passwordHash") String passwordHash
+    );
+
+
+    @Select("""
+    SELECT
+        m.member_id,
+        m.email,
+        m.member_name,
+        m.status,
+        a.password_hash
+    FROM member m
+    JOIN member_auth a
+        ON m.member_id = a.member_id
+    WHERE m.email = #{email}
+      AND a.provider = 'LOCAL'
+    """)
+    @org.apache.ibatis.annotations.Results({
+            @org.apache.ibatis.annotations.Result(
+                    property = "memberId",
+                    column = "member_id"
+            ),
+            @org.apache.ibatis.annotations.Result(
+                    property = "email",
+                    column = "email"
+            ),
+            @org.apache.ibatis.annotations.Result(
+                    property = "memberName",
+                    column = "member_name"
+            ),
+            @org.apache.ibatis.annotations.Result(
+                    property = "status",
+                    column = "status"
+            ),
+            @org.apache.ibatis.annotations.Result(
+                    property = "passwordHash",
+                    column = "password_hash"
+            )
+    })
+    MemberLoginInfo findLoginInfoByEmail(
+            @org.apache.ibatis.annotations.Param("email") String email
+    );
+
+    // ?쒖꽦 ?뚯썝 ?대찓??議고쉶
+    @Select("""
+    SELECT email
+    FROM public.member
+    WHERE member_id = #{memberId}
+      AND status = 'ACTIVE'
+    """)
+    String findActiveEmailByMemberId(
+            @Param("memberId") Long memberId
+    );
+
+}
+
+
+========== C:\dev\doc_easy\backend\src\main\java\com\doceasy\backend\member\mapper\MemberRefreshTokenMapper.java ==========
+
+package com.doceasy.backend.member.mapper;
+
+import com.doceasy.backend.member.domain.MemberRefreshToken;
+import org.apache.ibatis.annotations.Insert;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Update;
+
+import java.time.OffsetDateTime;
+
+@Mapper
+public interface MemberRefreshTokenMapper {
+
+    // Refresh Token ???
+    @Insert("""
+        INSERT INTO member_refresh_token (
+            member_id,
+            token_hash,
+            expires_at
+        )
+        VALUES (
+            #{memberId},
+            #{tokenHash},
+            #{expiresAt}
+        )
+        """)
+    int insertRefreshToken(
+            @Param("memberId") Long memberId,
+            @Param("tokenHash") String tokenHash,
+            @Param("expiresAt") OffsetDateTime expiresAt
+    );
+
+    // ?좏슚??Refresh Token 議고쉶 諛????좉툑
+    @Select("""
+        SELECT
+            refresh_token_id AS "refreshTokenId",
+            member_id AS "memberId",
+            token_hash AS "tokenHash",
+            expires_at AS "expiresAt",
+            revoked_at AS "revokedAt",
+            created_at AS "createdAt"
+        FROM member_refresh_token
+        WHERE token_hash = #{tokenHash}
+          AND revoked_at IS NULL
+          AND expires_at > CURRENT_TIMESTAMP
+        FOR UPDATE
+        """)
+    MemberRefreshToken findActiveToken(
+            @Param("tokenHash") String tokenHash
+    );
+
+    // Refresh Token ?먭린
+    @Update("""
+        UPDATE member_refresh_token
+        SET revoked_at = CURRENT_TIMESTAMP
+        WHERE token_hash = #{tokenHash}
+          AND revoked_at IS NULL
+        """)
+    int revokeToken(
+            @Param("tokenHash") String tokenHash
+    );
+
+    // ?뚯썝???꾩껜 Refresh Token ?먭린
+    @Update("""
+        UPDATE member_refresh_token
+        SET revoked_at = CURRENT_TIMESTAMP
+        WHERE member_id = #{memberId}
+          AND revoked_at IS NULL
+        """)
+    int revokeAllByMemberId(
+            @Param("memberId") Long memberId
+    );
+}
+
+
+========== C:\dev\doc_easy\backend\src\main\java\com\doceasy\backend\member\service\MemberService.java ==========
+package com.doceasy.backend.member.service;
+
+import com.doceasy.backend.common.security.JwtProvider;
+import com.doceasy.backend.member.dto.*;
+import com.doceasy.backend.member.mapper.MemberMapper;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+@Service
+@RequiredArgsConstructor
+public class MemberService {
+
+    private final MemberMapper memberMapper;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtProvider jwtProvider;
+    private final RefreshTokenService refreshTokenService;
+
+    @Transactional
+    public MemberSignupResponse signup(MemberSignupRequest request) {
+
+        // ?대찓??以묐났 ?뺤씤
+        if (memberMapper.countByEmail(request.getEmail()) > 0) {
+            throw new IllegalArgumentException("?대? 媛?낅맂 ?대찓?쇱엯?덈떎.");
+        }
+
+        // 鍮꾨?踰덊샇 ?뷀샇??
+        String encodedPassword =
+                passwordEncoder.encode(request.getPassword());
+
+        // ?뚯썝 湲곕낯 ?뺣낫 ???
+        Long memberId = memberMapper.insertMember(
+                request.getEmail(),
+                request.getMemberName(),
+                request.getPhone()
+        );
+
+        // 濡쒓렇???몄쬆 ?뺣낫 ???
+        memberMapper.insertMemberAuth(
+                memberId,
+                request.getEmail(),
+                encodedPassword
+        );
+
+        return new MemberSignupResponse(
+                memberId,
+                request.getEmail(),
+                request.getMemberName(),
+                "?뚯썝媛?낆씠 ?꾨즺?섏뿀?듬땲??"
+        );
+    }
+
+
+
+    @Transactional
+    public MemberLoginResponse login(MemberLoginRequest request) {
+
+        // ?뚯썝 議고쉶
+        MemberLoginInfo member =
+                memberMapper.findLoginInfoByEmail(request.getEmail());
+
+        // ?대찓??諛?鍮꾨?踰덊샇 寃利?
+        if (member == null ||
+                !passwordEncoder.matches(
+                        request.getPassword(),
+                        member.getPasswordHash()
+                )) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "?대찓???먮뒗 鍮꾨?踰덊샇媛 ?щ컮瑜댁? ?딆뒿?덈떎."
+            );
+        }
+
+        // ?뚯썝 ?곹깭 寃利?
+        if (!"ACTIVE".equals(member.getStatus())) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "?댁슜?????녿뒗 怨꾩젙?낅땲??"
+            );
+        }
+
+        // Access Token 諛쒓툒
+        String accessToken = jwtProvider.generateAccessToken(
+                member.getMemberId(),
+                member.getEmail()
+        );
+
+        // Refresh Token 諛쒓툒 諛?DB ???
+        String refreshToken = refreshTokenService.issueToken(
+                member.getMemberId()
+        );
+
+        return new MemberLoginResponse(
+                member.getMemberId(),
+                member.getEmail(),
+                member.getMemberName(),
+                "Bearer",
+                accessToken,
+                refreshToken
+        );
+    }
+
+    // ?좏겙 ?щ컻湲?寃곌낵 (?쒕쾭 ?대??먯꽌留??ъ슜)
+    public record RefreshResult(
+            String accessToken,
+            String refreshToken
+    ) {
+    }
+
+    // ?좏겙 ?щ컻湲?
+    @Transactional
+    public RefreshResult refresh(String refreshToken) {
+
+        if (refreshToken == null ||
+                !jwtProvider.validateRefreshToken(refreshToken)) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "?좏슚?섏? ?딆? Refresh Token?낅땲??"
+            );
+        }
+
+        Long memberId =
+                jwtProvider.getMemberId(refreshToken);
+
+        String email =
+                memberMapper.findActiveEmailByMemberId(memberId);
+
+        if (email == null) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "?댁슜?????녿뒗 怨꾩젙?낅땲??"
+            );
+        }
+
+        String newRefreshToken =
+                refreshTokenService.rotateToken(refreshToken);
+
+        String newAccessToken =
+                jwtProvider.generateAccessToken(memberId, email);
+
+        return new RefreshResult(
+                newAccessToken,
+                newRefreshToken
+        );
+    }
+
+    // 濡쒓렇?꾩썐
+    @Transactional
+    public void logout(String refreshToken) {
+
+        refreshTokenService.revokeToken(refreshToken);
+    }
+
+}
+
+
+========== C:\dev\doc_easy\backend\src\main\java\com\doceasy\backend\member\service\RefreshTokenService.java ==========
+
+package com.doceasy.backend.member.service;
+
+import com.doceasy.backend.common.security.JwtProvider;
+import com.doceasy.backend.member.domain.MemberRefreshToken;
+import com.doceasy.backend.member.mapper.MemberRefreshTokenMapper;
+
+import lombok.RequiredArgsConstructor;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
+import java.util.HexFormat;
+
+@Service
+@RequiredArgsConstructor
+public class RefreshTokenService {
+
+    private final JwtProvider jwtProvider;
+
+    private final MemberRefreshTokenMapper refreshTokenMapper;
+
+    // Refresh Token 諛쒓툒 諛????
+    @Transactional
+    public String issueToken(Long memberId) {
+
+        String refreshToken =
+                jwtProvider.generateRefreshToken(memberId);
+
+        String tokenHash = hashToken(refreshToken);
+
+        OffsetDateTime expiresAt =
+                jwtProvider.getExpiration(refreshToken)
+                        .atOffset(ZoneOffset.UTC);
+
+        refreshTokenMapper.insertRefreshToken(
+                memberId,
+                tokenHash,
+                expiresAt
+        );
+
+        return refreshToken;
+    }
+
+    // 湲곗〈 Refresh Token 寃利?諛?援먯껜
+    @Transactional
+    public String rotateToken(String refreshToken) {
+
+        if (refreshToken == null ||
+                !jwtProvider.validateRefreshToken(refreshToken)) {
+
+            throw invalidToken();
+        }
+
+        String tokenHash = hashToken(refreshToken);
+
+        MemberRefreshToken savedToken =
+                refreshTokenMapper.findActiveToken(tokenHash);
+
+        if (savedToken == null) {
+            throw invalidToken();
+        }
+
+        Long memberId =
+                jwtProvider.getMemberId(refreshToken);
+
+        if (!memberId.equals(savedToken.getMemberId())) {
+            throw invalidToken();
+        }
+
+        int updated =
+                refreshTokenMapper.revokeToken(tokenHash);
+
+        if (updated != 1) {
+            throw invalidToken();
+        }
+
+        return issueToken(memberId);
+    }
+
+    // ?뱀젙 Refresh Token ?먭린
+    @Transactional
+    public void revokeToken(String refreshToken) {
+
+        if (refreshToken == null || refreshToken.isBlank()) {
+            return;
+        }
+
+        refreshTokenMapper.revokeToken(
+                hashToken(refreshToken)
+        );
+    }
+
+    // ?뚯썝??紐⑤뱺 Refresh Token ?먭린
+    @Transactional
+    public void revokeAllTokens(Long memberId) {
+
+        refreshTokenMapper.revokeAllByMemberId(memberId);
+    }
+
+    // SHA-256 ?댁떆 蹂??
+    private String hashToken(String token) {
+
+        try {
+
+            MessageDigest digest =
+                    MessageDigest.getInstance("SHA-256");
+
+            byte[] hash = digest.digest(
+                    token.getBytes(StandardCharsets.UTF_8)
+            );
+
+            return HexFormat.of().formatHex(hash);
+
+        } catch (NoSuchAlgorithmException e) {
+
+            throw new IllegalStateException(
+                    "?좏겙 ?댁떆 ?앹꽦???ㅽ뙣?덉뒿?덈떎.",
+                    e
+            );
+        }
+    }
+
+    private ResponseStatusException invalidToken() {
+
+        return new ResponseStatusException(
+                HttpStatus.UNAUTHORIZED,
+                "?좏슚?섏? ?딆? Refresh Token?낅땲??"
+        );
+    }
+}
+
+
+========== C:\dev\doc_easy\backend\src\main\resources\application.yml ==========
+spring:
+  application:
+    name: doc-easy
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/doc_easy
+    username: postgres
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+server:
+  port: 8080
+
+jwt:
+  cookie-secure: ${JWT_COOKIE_SECURE:true}
+  secret: ${JWT_SECRET}
+  access-token-expiration: 1800000
+  refresh-token-expiration: 1209600000
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    com.doceasy.backend.common.security: DEBUG

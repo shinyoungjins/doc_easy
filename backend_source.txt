@@ -1,0 +1,518 @@
+﻿
+========== src\main\java\com\doceasy\backend\common\security\JwtProvider.java ==========
+
+package com.doceasy.backend.common.security;
+
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jwts;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+
+import javax.crypto.SecretKey;
+import java.time.Instant;
+import java.util.Date;
+
+@Slf4j
+@Component
+@RequiredArgsConstructor
+public class JwtProvider {
+
+    private final SecretKey jwtSecretKey;
+
+    @Value("${jwt.access-token-expiration}")
+    private long accessTokenExpiration;
+
+    @Value("${jwt.refresh-token-expiration}")
+    private long refreshTokenExpiration;
+
+    private static final String ACCESS = "ACCESS";
+    private static final String REFRESH = "REFRESH";
+
+    // Access Token 발급
+    public String generateAccessToken(Long memberId, String email) {
+
+        Instant now = Instant.now();
+
+        return Jwts.builder()
+                .subject(memberId.toString())
+                .claim("email", email)
+                .claim("type", ACCESS)
+                .issuedAt(Date.from(now))
+                .expiration(Date.from(
+                        now.plusMillis(accessTokenExpiration)
+                ))
+                .signWith(jwtSecretKey)
+                .compact();
+    }
+
+    // Refresh Token 발급
+    public String generateRefreshToken(Long memberId) {
+
+        Instant now = Instant.now();
+
+        return Jwts.builder()
+                .subject(memberId.toString())
+                .claim("type", REFRESH)
+                .issuedAt(Date.from(now))
+                .expiration(Date.from(
+                        now.plusMillis(refreshTokenExpiration)
+                ))
+                .signWith(jwtSecretKey)
+                .compact();
+    }
+
+    // JWT 정보 추출 및 서명, 만료 시간 검증
+    private Claims parseClaims(String token) {
+
+        return Jwts.parser()
+                .verifyWith(jwtSecretKey)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
+    }
+
+    // JWT 기본 유효성 검증
+    public boolean validateToken(String token) {
+
+        try {
+            parseClaims(token);
+            return true;
+
+        } catch (Exception e) {
+            log.debug("JWT 검증 실패: {}",
+                    e.getClass().getSimpleName());
+            return false;
+        }
+    }
+
+    // Access Token 검증
+    public boolean validateAccessToken(String token) {
+
+        return validateTokenType(token, ACCESS);
+    }
+
+    // Refresh Token 검증
+    public boolean validateRefreshToken(String token) {
+
+        return validateTokenType(token, REFRESH);
+    }
+
+    // 토큰 종류 검증
+    private boolean validateTokenType(
+            String token, String expectedType) {
+
+        try {
+            Claims claims = parseClaims(token);
+
+            return expectedType.equals(
+                    claims.get("type", String.class)
+            );
+
+        } catch (Exception e) {
+            log.debug("JWT 검증 실패: {}",
+                    e.getClass().getSimpleName());
+            return false;
+        }
+    }
+
+    // JWT에서 회원번호 추출
+    public Long getMemberId(String token) {
+
+        return Long.valueOf(
+                parseClaims(token).getSubject()
+        );
+    }
+}
+
+========== src\main\java\com\doceasy\backend\common\config\JwtConfig.java ==========
+package com.doceasy.backend.common.config;
+
+import io.jsonwebtoken.security.Keys;
+import javax.crypto.SecretKey;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import java.util.Base64;
+
+@Configuration
+public class JwtConfig {
+
+    @Value("${jwt.secret}")
+    private String secret;
+
+    @Bean
+    public SecretKey jwtSecretKey() {
+        byte[] keyBytes = Base64.getDecoder().decode(secret);
+        return Keys.hmacShaKeyFor(keyBytes);
+    }
+}
+
+========== src\main\java\com\doceasy\backend\common\config\SecurityConfig.java ==========
+
+package com.doceasy.backend.common.config;
+
+import com.doceasy.backend.common.security.JwtAuthenticationFilter;
+import jakarta.servlet.DispatcherType;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+@Configuration
+@EnableWebSecurity
+@RequiredArgsConstructor
+public class SecurityConfig {
+
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http) throws Exception {
+
+        http
+                // CSRF 비활성화 (Bearer 토큰 인증 방식)
+                .csrf(AbstractHttpConfigurer::disable)
+
+                // 기본 로그인 방식 비활성화
+                .formLogin(AbstractHttpConfigurer::disable)
+                .httpBasic(AbstractHttpConfigurer::disable)
+
+                // 세션을 사용하지 않는 JWT 인증 방식
+                .sessionManagement(session ->
+                        session.sessionCreationPolicy(
+                                SessionCreationPolicy.STATELESS
+                        )
+                )
+
+                // API 접근 권한 설정
+                .authorizeHttpRequests(auth -> auth
+                        .dispatcherTypeMatchers(
+                                DispatcherType.ERROR
+                        ).permitAll()
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/members/signup",
+                                "/api/members/login"
+                        ).permitAll()
+                        .anyRequest().authenticated()
+                )
+
+                // 인증 실패 시 401 반환
+                .exceptionHandling(exception -> exception
+                        .authenticationEntryPoint(
+                                (request, response, authException) ->
+                                        response.setStatus(
+                                                HttpServletResponse.SC_UNAUTHORIZED
+                                        )
+                        )
+                )
+
+                // JWT 인증 필터 등록
+                .addFilterBefore(
+                        jwtAuthenticationFilter,
+                        UsernamePasswordAuthenticationFilter.class
+                );
+
+        return http.build();
+    }
+
+    // JWT 필터의 서블릿 중복 등록 방지
+    @Bean
+    public FilterRegistrationBean<JwtAuthenticationFilter>
+    jwtFilterRegistration() {
+
+        FilterRegistrationBean<JwtAuthenticationFilter> registration =
+                new FilterRegistrationBean<>(jwtAuthenticationFilter);
+
+        registration.setEnabled(false);
+
+        return registration;
+    }
+}
+
+========== src\main\java\com\doceasy\backend\member\service\MemberService.java ==========
+package com.doceasy.backend.member.service;
+
+import com.doceasy.backend.common.security.JwtProvider;
+import com.doceasy.backend.member.dto.*;
+import com.doceasy.backend.member.mapper.MemberMapper;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+@Service
+@RequiredArgsConstructor
+public class MemberService {
+
+    private final MemberMapper memberMapper;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtProvider jwtProvider;
+
+    @Transactional
+    public MemberSignupResponse signup(MemberSignupRequest request) {
+
+        // 이메일 중복 확인
+        if (memberMapper.countByEmail(request.getEmail()) > 0) {
+            throw new IllegalArgumentException("이미 가입된 이메일입니다.");
+        }
+
+        // 비밀번호 암호화
+        String encodedPassword =
+                passwordEncoder.encode(request.getPassword());
+
+        // 회원 기본 정보 저장
+        Long memberId = memberMapper.insertMember(
+                request.getEmail(),
+                request.getMemberName(),
+                request.getPhone()
+        );
+
+        // 로그인 인증 정보 저장
+        memberMapper.insertMemberAuth(
+                memberId,
+                request.getEmail(),
+                encodedPassword
+        );
+
+        return new MemberSignupResponse(
+                memberId,
+                request.getEmail(),
+                request.getMemberName(),
+                "회원가입이 완료되었습니다."
+        );
+    }
+
+
+    @Transactional(readOnly = true)
+    public MemberLoginResponse login(MemberLoginRequest request) {
+
+        // 회원 조회
+        MemberLoginInfo member =
+                memberMapper.findLoginInfoByEmail(request.getEmail());
+
+        // 회원 정보가 없거나 비밀번호가 틀린 경우
+        if (member == null ||
+                !passwordEncoder.matches(
+                        request.getPassword(),
+                        member.getPasswordHash()
+                )) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "이메일 또는 비밀번호가 올바르지 않습니다."
+            );
+        }
+
+        // 정지 또는 비활성 회원 확인
+        if (!"ACTIVE".equals(member.getStatus())) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "이용할 수 없는 계정입니다."
+            );
+        }
+
+        // JWT 발급
+        String accessToken = jwtProvider.generateAccessToken(
+                member.getMemberId(),
+                member.getEmail()
+        );
+
+        String refreshToken = jwtProvider.generateRefreshToken(
+                member.getMemberId()
+        );
+
+        return new MemberLoginResponse(
+                member.getMemberId(),
+                member.getEmail(),
+                member.getMemberName(),
+                "Bearer",
+                accessToken,
+                refreshToken
+        );
+    }
+
+}
+
+========== src\main\java\com\doceasy\backend\member\controller\MemberController.java ==========
+
+package com.doceasy.backend.member.controller;
+
+import com.doceasy.backend.member.dto.MemberLoginRequest;
+import com.doceasy.backend.member.dto.MemberLoginResponse;
+import com.doceasy.backend.member.dto.MemberSignupRequest;
+import com.doceasy.backend.member.dto.MemberSignupResponse;
+import com.doceasy.backend.member.service.MemberService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/members")
+@RequiredArgsConstructor
+public class MemberController {
+
+    private final MemberService memberService;
+
+    @PostMapping("/signup")
+    @ResponseStatus(HttpStatus.CREATED)
+    public MemberSignupResponse signup(
+            @Valid @RequestBody MemberSignupRequest request) {
+
+        return memberService.signup(request);
+    }
+
+
+    @PostMapping("/login")
+    public MemberLoginResponse login(
+            @Valid @RequestBody MemberLoginRequest request) {
+
+        return memberService.login(request);
+    }
+
+    @GetMapping("/me")
+    public Map<String, Object> me(
+            @AuthenticationPrincipal Long memberId) {
+
+        return Map.of("memberId", memberId);
+    }
+}
+
+========== src\main\java\com\doceasy\backend\member\mapper\MemberMapper.java ==========
+package com.doceasy.backend.member.mapper;
+
+import com.doceasy.backend.member.dto.MemberLoginInfo;
+import org.apache.ibatis.annotations.Insert;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
+
+public interface MemberMapper {
+
+    // 이메일 중복 확인
+    @Select("""
+        SELECT COUNT(*)
+        FROM member
+        WHERE email = #{email}
+        """)
+    int countByEmail(@Param("email") String email);
+
+    // 회원 기본 정보 등록
+    @Select("""
+        INSERT INTO member (
+            email,
+            member_name,
+            phone
+        )
+        VALUES (
+            #{email},
+            #{memberName},
+            #{phone}
+        )
+        RETURNING member_id
+        """)
+    Long insertMember(
+            @Param("email") String email,
+            @Param("memberName") String memberName,
+            @Param("phone") String phone
+    );
+
+    // 로그인 인증 정보 등록
+    @Insert("""
+        INSERT INTO member_auth (
+            member_id,
+            provider,
+            provider_user_id,
+            password_hash
+        )
+        VALUES (
+            #{memberId},
+            'LOCAL',
+            #{email},
+            #{passwordHash}
+        )
+        """)
+    int insertMemberAuth(
+            @Param("memberId") Long memberId,
+            @Param("email") String email,
+            @Param("passwordHash") String passwordHash
+    );
+
+
+    @Select("""
+    SELECT
+        m.member_id,
+        m.email,
+        m.member_name,
+        m.status,
+        a.password_hash
+    FROM member m
+    JOIN member_auth a
+        ON m.member_id = a.member_id
+    WHERE m.email = #{email}
+      AND a.provider = 'LOCAL'
+    """)
+    @org.apache.ibatis.annotations.Results({
+            @org.apache.ibatis.annotations.Result(
+                    property = "memberId",
+                    column = "member_id"
+            ),
+            @org.apache.ibatis.annotations.Result(
+                    property = "email",
+                    column = "email"
+            ),
+            @org.apache.ibatis.annotations.Result(
+                    property = "memberName",
+                    column = "member_name"
+            ),
+            @org.apache.ibatis.annotations.Result(
+                    property = "status",
+                    column = "status"
+            ),
+            @org.apache.ibatis.annotations.Result(
+                    property = "passwordHash",
+                    column = "password_hash"
+            )
+    })
+    MemberLoginInfo findLoginInfoByEmail(
+            @org.apache.ibatis.annotations.Param("email") String email
+    );
+
+}
+
+========== src\main\java\com\doceasy\backend\member\dto\MemberLoginResponse.java ==========
+package com.doceasy.backend.member.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@Getter
+@AllArgsConstructor
+public class MemberLoginResponse {
+
+    private Long memberId;
+    private String email;
+    private String memberName;
+    private String tokenType;
+    private String accessToken;
+    private String refreshToken;
+}
+
+========== XML FILE LIST ==========

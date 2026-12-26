@@ -12,6 +12,16 @@ export interface LoginResponse {
     accessToken: string
 }
 
+export interface RefreshResponse {
+    tokenType: string
+    accessToken: string
+}
+
 export interface MemberResponse {
     memberId: number
+}
+
+export interface CsrfResponse {
+    headerName: string
+    token: string
 }

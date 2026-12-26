@@ -7,7 +7,7 @@ import { useAuth } from '../../contexts/AuthContext'
 import { useAuthModal } from '../../contexts/AuthModalContext'
 
 export default function Header() {
-    const { member, isAuthenticated, logout } = useAuth()
+    const { member, isAuthenticated, isLoading, logout } = useAuth()
     const { openLogin } = useAuthModal()
 
     return (
@@ -39,11 +39,12 @@ export default function Header() {
                 </nav>
 
                 {/* 인증 영역 */}
-                {isAuthenticated ? (
+                {isLoading ? (
+                    <div className="h-10 w-24" />
+                ) : isAuthenticated ? (
                     <div className="flex items-center gap-4">
 
                         <div className="flex items-center gap-2">
-
                             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-blue-600">
                                 <UserRound size={19} />
                             </div>
@@ -51,12 +52,15 @@ export default function Header() {
                             <span className="hidden text-sm font-semibold text-slate-700 sm:block">
                                 회원 {member?.memberId}
                             </span>
-
                         </div>
 
                         <button
                             type="button"
-                            onClick={logout}
+                            onClick={() => {
+                                logout().catch((error) => {
+                                    console.error('로그아웃 실패:', error)
+                                })
+                            }}
                             className="flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 transition duration-150 hover:bg-slate-100"
                         >
                             <LogOut size={16} />

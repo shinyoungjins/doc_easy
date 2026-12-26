@@ -1,0 +1,1815 @@
+﻿========== PACKAGE.JSON ==========
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "axios": "^1.23.0",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.98.0",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5"
+  }
+}
+
+========== vite.config.ts ==========
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss(),
+  ],
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8080',
+        changeOrigin: true,
+      },
+    },
+  },
+})
+
+========== tsconfig.json ==========
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}
+
+========== tsconfig.app.json ==========
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "esnext",
+    "types": ["vite/client"],
+    "allowArbitraryExtensions": true,
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src"]
+}
+
+========== index.html ==========
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+
+  <link rel="icon" type="image/svg+xml" href="/doco.svg" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="description" content="AI 臾몄꽌 ?묒꽦 ?뚮옯?? />
+
+  <title>doco - 臾몄꽌 ?묒꽦???덈줈???쒖옉</title>
+</head>
+
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
+
+
+========== C:\dev\doc_easy\frontend\src\App.css ==========
+.counter {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+
+  &:hover {
+    border-color: var(--accent-border);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.hero {
+  position: relative;
+
+  .base,
+  .framework,
+  .vite {
+    inset-inline: 0;
+    margin: 0 auto;
+  }
+
+  .base {
+    width: 170px;
+    position: relative;
+    z-index: 0;
+  }
+
+  .framework,
+  .vite {
+    position: absolute;
+  }
+
+  .framework {
+    z-index: 1;
+    top: 34px;
+    height: 28px;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
+      scale(1.4);
+  }
+
+  .vite {
+    z-index: 0;
+    top: 107px;
+    height: 26px;
+    width: auto;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
+      scale(0.8);
+  }
+}
+
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+
+  @media (max-width: 1024px) {
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+}
+
+#next-steps {
+  display: flex;
+  border-top: 1px solid var(--border);
+  text-align: left;
+
+  & > div {
+    flex: 1 1 0;
+    padding: 32px;
+    @media (max-width: 1024px) {
+      padding: 24px 20px;
+    }
+  }
+
+  .icon {
+    margin-bottom: 16px;
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+#docs {
+  border-right: 1px solid var(--border);
+
+  @media (max-width: 1024px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 0;
+
+  .logo {
+    height: 18px;
+  }
+
+  a {
+    color: var(--text-h);
+    font-size: 16px;
+    border-radius: 6px;
+    background: var(--social-bg);
+    display: flex;
+    padding: 6px 12px;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: box-shadow 0.3s;
+
+    &:hover {
+      box-shadow: var(--shadow);
+    }
+    .button-icon {
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    li {
+      flex: 1 1 calc(50% - 8px);
+    }
+
+    a {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+#spacer {
+  height: 88px;
+  border-top: 1px solid var(--border);
+  @media (max-width: 1024px) {
+    height: 48px;
+  }
+}
+
+.ticks {
+  position: relative;
+  width: 100%;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -4.5px;
+    border: 5px solid transparent;
+  }
+
+  &::before {
+    left: 0;
+    border-left-color: var(--border);
+  }
+  &::after {
+    right: 0;
+    border-right-color: var(--border);
+  }
+}
+
+
+========== C:\dev\doc_easy\frontend\src\App.tsx ==========
+
+import AppRouter from './routes/AppRouter'
+
+import AuthProvider from './contexts/AuthProvider'
+import AuthModalProvider from './contexts/AuthModalProvider'
+
+import AuthModal from './pages/auth/AuthModal'
+
+export default function App() {
+    return (
+        <AuthProvider>
+            <AuthModalProvider>
+
+                <AppRouter />
+
+                <AuthModal />
+
+            </AuthModalProvider>
+        </AuthProvider>
+    )
+}
+
+
+========== C:\dev\doc_easy\frontend\src\index.css ==========
+
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css");
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard", sans-serif;
+}
+
+:root {
+  font-family: "Pretendard", sans-serif;
+  color: #1e293b;
+  background-color: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.025em;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button {
+  cursor: pointer;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+
+========== C:\dev\doc_easy\frontend\src\main.tsx ==========
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.tsx'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+
+
+========== C:\dev\doc_easy\frontend\src\api\authApi.ts ==========
+
+import api, { ensureCsrfToken } from './axios'
+
+import type {
+    LoginRequest,
+    LoginResponse,
+    RefreshResponse,
+    MemberResponse,
+} from '../types/auth'
+
+// 以묐났 ?щ컻湲?諛⑹?
+let refreshPromise: Promise<RefreshResponse> | null = null
+
+export const authApi = {
+
+    // CSRF ?좏겙 諛쒓툒
+    async getCsrf(): Promise<void> {
+        await ensureCsrfToken()
+    },
+
+    // 濡쒓렇??
+    async login(
+        request: LoginRequest,
+    ): Promise<LoginResponse> {
+
+        await ensureCsrfToken()
+
+        const response = await api.post<LoginResponse>(
+            '/members/login',
+            request,
+        )
+
+        return response.data
+    },
+
+    // Access Token ?щ컻湲?
+    async refresh(): Promise<RefreshResponse> {
+
+        if (!refreshPromise) {
+
+            refreshPromise = (async () => {
+
+                await ensureCsrfToken()
+
+                const response = await api.post<RefreshResponse>(
+                    '/members/refresh',
+                )
+
+                return response.data
+
+            })().finally(() => {
+                refreshPromise = null
+            })
+        }
+
+        return refreshPromise
+    },
+
+    // ?ъ슜???뺣낫 議고쉶
+    async getMe(): Promise<MemberResponse> {
+
+        const response = await api.get<MemberResponse>(
+            '/members/me',
+        )
+
+        return response.data
+    },
+
+    // 濡쒓렇?꾩썐
+    async logout(): Promise<void> {
+
+        await ensureCsrfToken()
+
+        await api.post('/members/logout')
+    },
+}
+
+
+========== C:\dev\doc_easy\frontend\src\api\axios.ts ==========
+
+import axios from 'axios'
+import type { InternalAxiosRequestConfig } from 'axios'
+
+import { token } from '../utils/token'
+import type { RefreshResponse, CsrfResponse } from '../types/auth'
+
+const api = axios.create({
+    baseURL: '/api',
+    timeout: 10000,
+    withCredentials: true,
+
+    // CSRF 荑좏궎 諛??ㅻ뜑 ?ㅼ젙
+    xsrfCookieName: 'XSRF-TOKEN',
+    xsrfHeaderName: 'X-XSRF-TOKEN',
+    withXSRFToken: true,
+
+    headers: {
+        'Content-Type': 'application/json',
+    },
+})
+
+type RetryConfig = InternalAxiosRequestConfig & {
+    _retry?: boolean
+}
+
+let refreshPromise: Promise<string> | null = null
+
+let csrfPromise: Promise<void> | null = null
+
+// ?붿껌 ?명꽣?됲꽣
+api.interceptors.request.use(
+    (config) => {
+        const accessToken = token.getAccessToken()
+
+        if (accessToken) {
+            config.headers.Authorization =
+                `Bearer ${accessToken}`
+        }
+
+        return config
+    },
+    (error) => Promise.reject(error),
+)
+
+// CSRF ?좏겙 ?뺣낫
+
+async function ensureCsrfToken(): Promise<void> {
+
+    if (token.getCsrfToken()) {
+        return
+    }
+
+    // ?숈떆???щ윭 CSRF ?붿껌??諛쒖깮?섏? ?딅룄濡?泥섎━
+    if (!csrfPromise) {
+
+        csrfPromise = (async () => {
+
+            const response = await api.get<CsrfResponse>(
+                '/members/csrf',
+            )
+
+            token.setCsrfToken(response.data.token)
+
+        })().finally(() => {
+            csrfPromise = null
+        })
+    }
+
+    return csrfPromise
+}
+
+
+// Access Token ?щ컻湲?
+async function refreshAccessToken(): Promise<string> {
+    await ensureCsrfToken()
+
+    const response = await api.post<RefreshResponse>(
+        '/members/refresh',
+    )
+
+    const newAccessToken = response.data.accessToken
+
+    if (!newAccessToken) {
+        throw new Error('Access Token ?щ컻湲됱뿉 ?ㅽ뙣?덉뒿?덈떎.')
+    }
+
+    token.setAccessToken(newAccessToken)
+
+    return newAccessToken
+}
+
+// ?묐떟 ?명꽣?됲꽣
+api.interceptors.response.use(
+    (response) => response,
+
+    async (error) => {
+        const originalRequest =
+            error.config as RetryConfig | undefined
+
+        if (!originalRequest || error.response?.status !== 401) {
+            return Promise.reject(error)
+        }
+
+        const url = originalRequest.url ?? ''
+
+        // ?몄쬆 愿??API???먮룞 ?щ컻湲???곸뿉???쒖쇅
+        const excludedUrls = [
+            '/members/login',
+            '/members/refresh',
+            '/members/logout',
+            '/members/csrf',
+        ]
+
+        if (
+            excludedUrls.some((path) => url.includes(path)) ||
+            originalRequest._retry
+        ) {
+            return Promise.reject(error)
+        }
+
+        originalRequest._retry = true
+
+        try {
+            // ?щ윭 ?붿껌???щ컻湲??붿껌???섎굹濡??듯빀
+            if (!refreshPromise) {
+                refreshPromise = refreshAccessToken()
+            }
+
+            const newAccessToken = await refreshPromise
+
+            originalRequest.headers.Authorization =
+                `Bearer ${newAccessToken}`
+
+            return api(originalRequest)
+
+        } catch (refreshError) {
+
+            token.clearAll()
+
+            return Promise.reject(refreshError)
+
+        } finally {
+
+            refreshPromise = null
+
+        }
+    },
+)
+
+export { ensureCsrfToken }
+
+export default api
+
+
+========== C:\dev\doc_easy\frontend\src\components\common\Footer.tsx ==========
+
+import { Link } from 'react-router-dom'
+import Logo from './Logo'
+
+export default function Footer() {
+    return (
+        <footer className="border-t border-slate-200 bg-slate-50">
+            <div className="mx-auto max-w-7xl px-6 py-10">
+
+                <Link to="/">
+                    <Logo size={32} />
+                </Link>
+
+                <p className="mt-4 text-sm text-slate-500">
+                    ?꾧뎄???쎄퀬 媛꾪렪?섍쾶 ?댁슜?섎뒗 AI 臾몄꽌 ?묒꽦 ?뚮옯??
+                </p>
+
+                <div className="mt-8 border-t border-slate-200 pt-6 text-sm text-slate-400">
+                    짤 {new Date().getFullYear()} doco. All rights reserved.
+                </div>
+
+            </div>
+        </footer>
+    )
+}
+
+
+========== C:\dev\doc_easy\frontend\src\components\common\Header.tsx ==========
+
+import { Link } from 'react-router-dom'
+import { UserRound, LogOut } from 'lucide-react'
+
+import Logo from './Logo'
+import { useAuth } from '../../contexts/AuthContext'
+import { useAuthModal } from '../../contexts/AuthModalContext'
+
+export default function Header() {
+    const { member, isAuthenticated, isLoading, logout } = useAuth()
+    const { openLogin } = useAuthModal()
+
+    return (
+        <header className="sticky top-0 z-50 border-b border-slate-200 bg-white">
+            <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-6">
+
+                {/* 釉뚮옖??濡쒓퀬 */}
+                <Link to="/">
+                    <Logo size={40} />
+                </Link>
+
+                {/* 硫붾돱 */}
+                <nav className="hidden items-center gap-10 text-sm font-medium text-slate-600 md:flex">
+
+                    <a
+                        href="/#features"
+                        className="transition hover:text-blue-600"
+                    >
+                        ?쒕퉬???뚭컻
+                    </a>
+
+                    <a
+                        href="/#templates"
+                        className="transition hover:text-blue-600"
+                    >
+                        臾몄꽌 ?묒떇
+                    </a>
+
+                </nav>
+
+                {/* ?몄쬆 ?곸뿭 */}
+                {isLoading ? (
+                    <div className="h-10 w-24" />
+                ) : isAuthenticated ? (
+                    <div className="flex items-center gap-4">
+
+                        <div className="flex items-center gap-2">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-blue-600">
+                                <UserRound size={19} />
+                            </div>
+
+                            <span className="hidden text-sm font-semibold text-slate-700 sm:block">
+                                ?뚯썝 {member?.memberId}
+                            </span>
+                        </div>
+
+                        <button
+                            type="button"
+                            onClick={() => {
+                                logout().catch((error) => {
+                                    console.error('濡쒓렇?꾩썐 ?ㅽ뙣:', error)
+                                })
+                            }}
+                            className="flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 transition duration-150 hover:bg-slate-100"
+                        >
+                            <LogOut size={16} />
+                            濡쒓렇?꾩썐
+                        </button>
+
+                    </div>
+                ) : (
+                    <button
+                        type="button"
+                        onClick={openLogin}
+                        className="rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white transition duration-150 hover:bg-blue-700 active:scale-[0.98]"
+                    >
+                        濡쒓렇??
+                    </button>
+                )}
+
+            </div>
+        </header>
+    )
+}
+
+
+========== C:\dev\doc_easy\frontend\src\components\common\Logo.tsx ==========
+
+interface LogoProps {
+    size?: number
+    showText?: boolean
+    variant?: 'light' | 'dark'
+    className?: string
+}
+
+export default function Logo({
+                                 size = 40,
+                                 showText = true,
+                                 variant = 'light',
+                                 className = '',
+                             }: LogoProps) {
+    const isDark = variant === 'dark'
+
+    return (
+        <span
+            className={`inline-flex shrink-0 items-center gap-2.5 ${className}`}
+            aria-label="doco"
+        >
+      <svg
+          width={size}
+          height={size}
+          viewBox="0 0 48 48"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+      >
+        <rect
+            x="2"
+            y="2"
+            width="44"
+            height="44"
+            rx="12"
+            fill={isDark ? '#FFFFFF' : '#0F172A'}
+        />
+
+        <path
+            d="M14 13H22A11 11 0 0 1 22 35H14Z"
+            stroke={isDark ? '#0F172A' : '#FFFFFF'}
+            strokeWidth="4"
+            strokeLinejoin="round"
+        />
+
+        <path
+            d="M28 24H39"
+            stroke={isDark ? '#2563EB' : '#60A5FA'}
+            strokeWidth="4"
+            strokeLinecap="round"
+        />
+      </svg>
+
+            {showText && (
+                <span
+                    style={{
+                        fontSize: size * 0.8,
+                        fontWeight: 800,
+                        letterSpacing: '-0.055em',
+                        lineHeight: 1,
+                        color: isDark ? '#FFFFFF' : '#0F172A',
+                    }}
+                >
+          doco
+        </span>
+            )}
+    </span>
+    )
+}
+
+
+========== C:\dev\doc_easy\frontend\src\components\common\Modal.tsx ==========
+
+import { useEffect, useId } from 'react'
+import type { ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { X } from 'lucide-react'
+
+interface ModalProps {
+    isOpen: boolean
+    onClose: () => void
+    children: ReactNode
+    title?: string
+    maxWidth?: string
+}
+
+export default function Modal({
+                                  isOpen,
+                                  onClose,
+                                  children,
+                                  title,
+                                  maxWidth = 'max-w-md',
+                              }: ModalProps) {
+    const titleId = useId()
+    const reduceMotion = useReducedMotion()
+
+    useEffect(() => {
+        if (!isOpen) return
+
+        const previousOverflow = document.body.style.overflow
+        const previousFocus = document.activeElement as HTMLElement | null
+
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                onClose()
+            }
+        }
+
+        document.body.style.overflow = 'hidden'
+        document.addEventListener('keydown', handleKeyDown)
+
+        return () => {
+            document.body.style.overflow = previousOverflow
+            document.removeEventListener('keydown', handleKeyDown)
+            previousFocus?.focus()
+        }
+    }, [isOpen, onClose])
+
+    return createPortal(
+        <AnimatePresence>
+            {isOpen && (
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: reduceMotion ? 0 : 0.12 }}
+                    className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-[2px]"
+                    onClick={onClose}
+                >
+                    <motion.div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby={title ? titleId : undefined}
+                        aria-label={title ? undefined : '????곸옄'}
+                        initial={{
+                            opacity: 0,
+                            scale: reduceMotion ? 1 : 0.98,
+                        }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{
+                            opacity: 0,
+                            scale: reduceMotion ? 1 : 0.98,
+                        }}
+                        transition={{
+                            duration: reduceMotion ? 0 : 0.15,
+                            ease: 'easeOut',
+                        }}
+                        onClick={(event) => event.stopPropagation()}
+                        className={`relative w-full ${maxWidth} max-h-[90dvh] overflow-y-auto rounded-2xl bg-white p-8 shadow-2xl`}
+                    >
+                        <button
+                            type="button"
+                            onClick={onClose}
+                            aria-label="紐⑤떖 ?リ린"
+                            autoFocus
+                            className="absolute right-4 top-4 rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+                        >
+                            <X size={20} />
+                        </button>
+
+                        {title && (
+                            <h2
+                                id={titleId}
+                                className="mb-6 pr-8 text-xl font-bold text-slate-900"
+                            >
+                                {title}
+                            </h2>
+                        )}
+
+                        {children}
+                    </motion.div>
+                </motion.div>
+            )}
+        </AnimatePresence>,
+        document.body,
+    )
+}
+
+
+========== C:\dev\doc_easy\frontend\src\contexts\AuthContext.ts ==========
+
+import { createContext, useContext } from 'react'
+
+import type {
+    LoginRequest,
+    MemberResponse,
+} from '../types/auth'
+
+interface AuthContextType {
+    member: MemberResponse | null
+    isAuthenticated: boolean
+    isLoading: boolean
+    login: (request: LoginRequest) => Promise<void>
+    logout: () => Promise<void>
+}
+
+export const AuthContext =
+    createContext<AuthContextType | null>(null)
+
+export function useAuth() {
+    const context = useContext(AuthContext)
+
+    if (!context) {
+        throw new Error(
+            'AuthProvider ?대??먯꽌 ?ъ슜?댁빞 ?⑸땲??',
+        )
+    }
+
+    return context
+}
+
+
+========== C:\dev\doc_easy\frontend\src\contexts\AuthModalContext.ts ==========
+
+import { createContext, useContext } from 'react'
+
+export type AuthModalType =
+    | 'login'
+    | 'signup'
+    | 'forgotPassword'
+    | null
+
+interface AuthModalContextType {
+    modalType: AuthModalType
+    openLogin: () => void
+    openSignup: () => void
+    openForgotPassword: () => void
+    closeModal: () => void
+}
+
+export const AuthModalContext =
+    createContext<AuthModalContextType | null>(null)
+
+export function useAuthModal() {
+    const context = useContext(AuthModalContext)
+
+    if (!context) {
+        throw new Error(
+            'AuthModalProvider ?대??먯꽌 ?ъ슜?댁빞 ?⑸땲??',
+        )
+    }
+
+    return context
+}
+
+
+========== C:\dev\doc_easy\frontend\src\contexts\AuthModalProvider.tsx ==========
+
+import { useState, useCallback } from 'react'
+import type { ReactNode } from 'react'
+import { AuthModalContext } from './AuthModalContext'
+import type { AuthModalType } from './AuthModalContext'
+
+interface AuthModalProviderProps {
+    children: ReactNode
+}
+
+export default function AuthModalProvider({
+                                              children,
+                                          }: AuthModalProviderProps) {
+    const [modalType, setModalType] =
+        useState<AuthModalType>(null)
+
+    const openLogin = useCallback(() => {
+        setModalType('login')
+    }, [])
+
+    const openSignup = useCallback(() => {
+        setModalType('signup')
+    }, [])
+
+    const openForgotPassword = useCallback(() => {
+        setModalType('forgotPassword')
+    }, [])
+
+    const closeModal = useCallback(() => {
+        setModalType(null)
+    }, [])
+
+    return (
+        <AuthModalContext.Provider
+            value={{
+                modalType,
+                openLogin,
+                openSignup,
+                openForgotPassword,
+                closeModal,
+            }}
+        >
+            {children}
+        </AuthModalContext.Provider>
+    )
+}
+
+
+========== C:\dev\doc_easy\frontend\src\contexts\AuthProvider.tsx ==========
+
+import {
+    useState,
+    useCallback,
+    useEffect,
+} from 'react'
+
+import type { ReactNode } from 'react'
+
+import { AuthContext } from './AuthContext'
+import { authApi } from '../api/authApi'
+import { token } from '../utils/token'
+
+import type {
+    LoginRequest,
+    MemberResponse,
+} from '../types/auth'
+
+interface AuthProviderProps {
+    children: ReactNode
+}
+
+export default function AuthProvider({
+                                         children,
+                                     }: AuthProviderProps) {
+
+    const [member, setMember] =
+        useState<MemberResponse | null>(null)
+
+    const [isLoading, setIsLoading] =
+        useState(true)
+
+    const isAuthenticated = member !== null
+
+    // ?덈줈怨좎묠 ??濡쒓렇???곹깭 蹂듭썝
+    useEffect(() => {
+
+        let mounted = true
+
+        const initializeAuth = async () => {
+
+            try {
+
+                // CSRF ?뺣낫 諛?Refresh Token ?щ컻湲?
+                const response = await authApi.refresh()
+
+                token.setAccessToken(response.accessToken)
+
+                // ?ъ슜???뺣낫 議고쉶
+                const memberInfo = await authApi.getMe()
+
+                if (mounted) {
+                    setMember(memberInfo)
+                }
+
+            } catch {
+
+                token.clearAll()
+
+                if (mounted) {
+                    setMember(null)
+                }
+
+            } finally {
+
+                if (mounted) {
+                    setIsLoading(false)
+                }
+            }
+        }
+
+        initializeAuth()
+
+        return () => {
+            mounted = false
+        }
+
+    }, [])
+
+    // 濡쒓렇??
+    const login = useCallback(
+        async (request: LoginRequest) => {
+
+            setIsLoading(true)
+
+            try {
+
+                const response = await authApi.login(request)
+
+                token.setAccessToken(response.accessToken)
+
+                const memberInfo = await authApi.getMe()
+
+                setMember(memberInfo)
+
+            } catch (error) {
+
+                token.clear()
+                setMember(null)
+
+                throw error
+
+            } finally {
+
+                setIsLoading(false)
+
+            }
+        },
+        [],
+    )
+
+    // ?쒕쾭 濡쒓렇?꾩썐
+    const logout = useCallback(
+        async () => {
+
+            setIsLoading(true)
+
+            try {
+
+                await authApi.logout()
+
+                token.clear()
+                setMember(null)
+
+            } finally {
+
+                setIsLoading(false)
+
+            }
+        },
+        [],
+    )
+
+    return (
+        <AuthContext.Provider
+            value={{
+                member,
+                isAuthenticated,
+                isLoading,
+                login,
+                logout,
+            }}
+        >
+            {children}
+        </AuthContext.Provider>
+    )
+}
+
+
+========== C:\dev\doc_easy\frontend\src\layouts\MainLayout.tsx ==========
+
+import { Outlet } from 'react-router-dom'
+import Header from '../components/common/Header'
+import Footer from '../components/common/Footer'
+
+export default function MainLayout() {
+    return (
+        <div className="flex min-h-screen flex-col">
+            <Header />
+
+            <main className="flex-1">
+                <Outlet />
+            </main>
+
+            <Footer />
+        </div>
+    )
+}
+
+
+========== C:\dev\doc_easy\frontend\src\pages\auth\AuthModal.tsx ==========
+
+import Modal from '../../components/common/Modal'
+import { useAuthModal } from '../../contexts/AuthModalContext'
+import LoginPage from './LoginPage'
+
+export default function AuthModal() {
+    const { modalType, closeModal, openLogin } = useAuthModal()
+
+    return (
+        <Modal
+            isOpen={modalType !== null}
+            onClose={closeModal}
+            maxWidth="max-w-md"
+        >
+            {modalType === 'login' && <LoginPage />}
+
+            {modalType === 'signup' && (
+                <div className="py-8 text-center">
+                    <h2 className="text-2xl font-bold">?뚯썝媛??/h2>
+                    <p className="mt-3 text-slate-500">
+                        ?뚯썝媛???붾㈃ 以鍮?以묒엯?덈떎.
+                    </p>
+                    <button
+                        onClick={openLogin}
+                        className="mt-6 text-sm font-semibold text-blue-600"
+                    >
+                        濡쒓렇?몄쑝濡??뚯븘媛湲?
+                    </button>
+                </div>
+            )}
+
+            {modalType === 'forgotPassword' && (
+                <div className="py-8 text-center">
+                    <h2 className="text-2xl font-bold">鍮꾨?踰덊샇 李얘린</h2>
+                    <p className="mt-3 text-slate-500">
+                        鍮꾨?踰덊샇 李얘린 ?붾㈃ 以鍮?以묒엯?덈떎.
+                    </p>
+                    <button
+                        onClick={openLogin}
+                        className="mt-6 text-sm font-semibold text-blue-600"
+                    >
+                        濡쒓렇?몄쑝濡??뚯븘媛湲?
+                    </button>
+                </div>
+            )}
+        </Modal>
+    )
+}
+
+
+========== C:\dev\doc_easy\frontend\src\pages\auth\LoginPage.tsx ==========
+
+import { useState } from 'react'
+import type { FormEvent } from 'react'
+import axios from 'axios'
+import {
+    Eye,
+    EyeOff,
+    Mail,
+    Lock,
+    LoaderCircle,
+} from 'lucide-react'
+
+import Logo from '../../components/common/Logo'
+import { useAuth } from '../../contexts/AuthContext'
+import { useAuthModal } from '../../contexts/AuthModalContext'
+
+export default function LoginPage() {
+    const { login, isLoading } = useAuth()
+
+    const {
+        closeModal,
+        openSignup,
+        openForgotPassword,
+    } = useAuthModal()
+
+    const [email, setEmail] = useState('')
+    const [password, setPassword] = useState('')
+    const [showPassword, setShowPassword] = useState(false)
+    const [message, setMessage] = useState('')
+    const [error, setError] = useState('')
+
+    // 濡쒓렇??泥섎━
+    const handleLogin = async (
+        event: FormEvent<HTMLFormElement>,
+    ) => {
+        event.preventDefault()
+
+        if (isLoading) return
+
+        setError('')
+        setMessage('')
+
+        try {
+            await login({
+                email: email.trim(),
+                password,
+            })
+
+            closeModal()
+
+        } catch (err) {
+
+            if (axios.isAxiosError(err)) {
+                const status = err.response?.status
+
+                if (status === 401 || status === 403) {
+                    setError(
+                        '?대찓???먮뒗 鍮꾨?踰덊샇瑜??뺤씤??二쇱꽭??',
+                    )
+                } else if (status === 400) {
+                    setError(
+                        '濡쒓렇???뺣낫瑜??ㅼ떆 ?뺤씤??二쇱꽭??',
+                    )
+                } else if (status === 429) {
+                    setError(
+                        '?좎떆 ???ㅼ떆 ?쒕룄??二쇱꽭??',
+                    )
+                } else if (!err.response) {
+                    setError(
+                        '?쒕쾭???곌껐?????놁뒿?덈떎.',
+                    )
+                } else {
+                    setError(
+                        '濡쒓렇??泥섎━ 以??ㅻ쪟媛 諛쒖깮?덉뒿?덈떎.',
+                    )
+                }
+            } else {
+                setError(
+                    '濡쒓렇???뺣낫瑜?泥섎━?섏? 紐삵뻽?듬땲??',
+                )
+            }
+        }
+    }
+
+    const handleSocialLogin = (provider: string) => {
+        setError('')
+        setMessage(`${provider} 濡쒓렇??以鍮?以묒엯?덈떎.`)
+    }
+
+    return (
+        <div className="w-full">
+
+            {/* 濡쒓퀬 諛??쒕ぉ */}
+            <div className="mb-8 text-center">
+                <div className="mb-5 flex justify-center">
+                    <Logo size={44} />
+                </div>
+
+                <h1 className="text-2xl font-bold text-slate-900">
+                    ?ㅼ떆 留뚮굹??諛섍컩?듬땲??
+                </h1>
+
+                <p className="mt-2 text-sm text-slate-500">
+                    doco? ?④퍡 臾몄꽌 ?묒꽦???쒖옉?섏꽭??
+                </p>
+            </div>
+
+            {/* 濡쒓렇????*/}
+            <form
+                onSubmit={handleLogin}
+                className="space-y-4"
+                aria-busy={isLoading}
+            >
+                {/* ?대찓??*/}
+                <div>
+                    <label
+                        htmlFor="login-email"
+                        className="mb-2 block text-sm font-medium text-slate-700"
+                    >
+                        ?대찓??
+                    </label>
+
+                    <div className="relative">
+                        <Mail
+                            size={18}
+                            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+                        />
+
+                        <input
+                            id="login-email"
+                            type="email"
+                            autoComplete="email"
+                            value={email}
+                            onChange={(event) => {
+                                setEmail(event.target.value)
+                                setError('')
+                            }}
+                            placeholder="?대찓?쇱쓣 ?낅젰?섏꽭??
+                            disabled={isLoading}
+                            required
+                            className="h-12 w-full rounded-xl border border-slate-200 pl-11 pr-4 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-50"
+                        />
+                    </div>
+                </div>
+
+                {/* 鍮꾨?踰덊샇 */}
+                <div>
+                    <label
+                        htmlFor="login-password"
+                        className="mb-2 block text-sm font-medium text-slate-700"
+                    >
+                        鍮꾨?踰덊샇
+                    </label>
+
+                    <div className="relative">
+                        <Lock
+                            size={18}
+                            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+                        />
+
+                        <input
+                            id="login-password"
+                            type={showPassword ? 'text' : 'password'}
+                            autoComplete="current-password"
+                            value={password}
+                            onChange={(event) => {
+                                setPassword(event.target.value)
+                                setError('')
+                            }}
+                            placeholder="鍮꾨?踰덊샇瑜??낅젰?섏꽭??
+                            disabled={isLoading}
+                            required
+                            className="h-12 w-full rounded-xl border border-slate-200 pl-11 pr-11 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-50"
+                        />
+
+                        <button
+                            type="button"
+                            aria-label={
+                                showPassword
+                                    ? '鍮꾨?踰덊샇 ?④린湲?
+                                    : '鍮꾨?踰덊샇 ?쒖떆'
+                            }
+                            onClick={() =>
+                                setShowPassword(!showPassword)
+                            }
+                            className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                        >
+                            {showPassword
+                                ? <EyeOff size={18} />
+                                : <Eye size={18} />
+                            }
+                        </button>
+                    </div>
+                </div>
+
+                {/* 鍮꾨?踰덊샇 李얘린 */}
+                <div className="flex justify-end text-sm">
+                    <button
+                        type="button"
+                        onClick={openForgotPassword}
+                        disabled={isLoading}
+                        className="text-slate-500 hover:text-blue-600"
+                    >
+                        鍮꾨?踰덊샇 李얘린
+                    </button>
+                </div>
+
+                {/* ?ㅻ쪟 硫붿떆吏 */}
+                {error && (
+                    <div
+                        role="alert"
+                        className="rounded-lg border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-600"
+                    >
+                        {error}
+                    </div>
+                )}
+
+                {/* 濡쒓렇??踰꾪듉 */}
+                <button
+                    type="submit"
+                    disabled={isLoading}
+                    className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 font-semibold text-white transition duration-150 hover:bg-blue-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                    {isLoading ? (
+                        <>
+                            <LoaderCircle
+                                size={18}
+                                className="animate-spin"
+                            />
+                            濡쒓렇??以?..
+                        </>
+                    ) : (
+                        '濡쒓렇??
+                    )}
+                </button>
+            </form>
+
+            {/* 媛꾪렪 濡쒓렇??援щ텇??*/}
+            <div className="my-6 flex items-center gap-4">
+                <div className="h-px flex-1 bg-slate-200" />
+
+                <span className="text-xs text-slate-400">
+                    媛꾪렪 濡쒓렇??
+                </span>
+
+                <div className="h-px flex-1 bg-slate-200" />
+            </div>
+
+            {/* ?뚯뀥 濡쒓렇??*/}
+            <div className="space-y-2.5">
+
+                <button
+                    type="button"
+                    disabled={isLoading}
+                    onClick={() => handleSocialLogin('移댁뭅??)}
+                    className="h-11 w-full rounded-xl bg-[#FEE500] text-sm font-semibold text-[#191919] transition hover:brightness-95"
+                >
+                    移댁뭅?ㅻ줈 ?쒖옉?섍린
+                </button>
+
+                <button
+                    type="button"
+                    disabled={isLoading}
+                    onClick={() => handleSocialLogin('?ㅼ씠踰?)}
+                    className="h-11 w-full rounded-xl bg-[#03C75A] text-sm font-semibold text-white transition hover:brightness-95"
+                >
+                    ?ㅼ씠踰꾨줈 ?쒖옉?섍린
+                </button>
+
+                <button
+                    type="button"
+                    disabled={isLoading}
+                    onClick={() => handleSocialLogin('援ш?')}
+                    className="h-11 w-full rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                >
+                    Google濡??쒖옉?섍린
+                </button>
+
+            </div>
+
+            {message && (
+                <p
+                    role="status"
+                    className="mt-4 text-center text-sm text-slate-500"
+                >
+                    {message}
+                </p>
+            )}
+
+            {/* ?뚯썝媛??*/}
+            <div className="mt-7 text-center text-sm text-slate-500">
+                ?꾩쭅 ?뚯썝???꾨땲?좉???
+
+                <button
+                    type="button"
+                    disabled={isLoading}
+                    onClick={openSignup}
+                    className="ml-2 font-semibold text-blue-600 hover:underline"
+                >
+                    ?뚯썝媛??
+                </button>
+            </div>
+
+        </div>
+    )
+}
+
+
+========== C:\dev\doc_easy\frontend\src\pages\home\HomePage.tsx ==========
+
+import { useAuthModal } from '../../contexts/AuthModalContext'
+import {
+    ArrowRight,
+    BriefcaseBusiness,
+    FileSignature,
+    House,
+    GraduationCap,
+    Building2,
+    Sparkles,
+} from 'lucide-react'
+
+const categories = [
+    {
+        title: '?낅Т 臾몄꽌',
+        description: '蹂닿퀬?? 湲곗븞?? ?뚯쓽濡????낅Т???꾩슂??臾몄꽌',
+        icon: BriefcaseBusiness,
+    },
+    {
+        title: '怨꾩빟 臾몄꽌',
+        description: '怨꾩빟?? ?⑹쓽?????ㅼ뼇??怨꾩빟 愿??臾몄꽌',
+        icon: FileSignature,
+    },
+    {
+        title: '?앺솢 臾몄꽌',
+        description: '?좎껌?? ?뺤씤?????쇱긽?앺솢???꾩슂??臾몄꽌',
+        icon: House,
+    },
+    {
+        title: '援먯쑁 臾몄꽌',
+        description: '?숈뒿 諛?援먯쑁???꾩슂???ㅼ뼇???묒떇',
+        icon: GraduationCap,
+    },
+    {
+        title: '議곗쭅 臾몄꽌',
+        description: '?뚯궗 諛?議곗쭅?먯꽌 ?ъ슜?섎뒗 ?꾩슜 ?묒떇',
+        icon: Building2,
+    },
+    {
+        title: 'AI 臾몄꽌 ?묒꽦',
+        description: 'AI? ??뷀븯硫?留뚮뱶??留욎땄??臾몄꽌',
+        icon: Sparkles,
+    },
+]
+
+export default function HomePage() {
+    const { openLogin } = useAuthModal()
+
+    return (
+        <>
+            {/* 硫붿씤 ?뚭컻 ?곸뿭 */}
+            <section
+                id="features"
+                className="scroll-mt-24 bg-gradient-to-b from-blue-50 to-white px-6 py-24 text-center md:py-32"
+            >
+                <div className="mx-auto max-w-5xl">
+
+                    <span className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-700">
+                        <Sparkles size={16} />
+                        AI 湲곕컲 ?ㅻ쭏??臾몄꽌 ?묒꽦 ?뚮옯??
+                    </span>
+
+                    <h1 className="mt-8 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 md:text-6xl">
+                        ?대젮??臾몄꽌 ?묒꽦,
+                        <br />
+                        <span className="text-blue-600">
+                            ?댁젣 ?쎄퀬 媛꾪렪?섍쾶.
+                        </span>
+                    </h1>
+
+                    <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-500 md:text-lg">
+                        蹂듭옟??臾몄꽌 ?묒꽦遺???쇱긽?앺솢???꾩슂???묒떇源뚯?.
+                        <br />
+                        doco? ?④퍡 ?쒖옉?섏꽭??
+                    </p>
+
+                    <div className="mt-10 flex flex-wrap justify-center gap-4">
+
+                        <button
+                            type="button"
+                            onClick={openLogin}
+                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-8 py-4 font-semibold text-white transition duration-150 hover:bg-blue-700 active:scale-[0.98]"
+                        >
+                            臾대즺濡??쒖옉?섍린
+                            <ArrowRight size={18} />
+                        </button>
+
+                        <a
+                            href="#templates"
+                            className="rounded-xl border border-slate-300 bg-white px-8 py-4 font-semibold text-slate-700 transition duration-150 hover:bg-slate-50"
+                        >
+                            臾몄꽌 ?묒떇 ?섎윭蹂닿린
+                        </a>
+
+                    </div>
+                </div>
+            </section>
+
+            {/* 臾몄꽌 移댄뀒怨좊━ ?곸뿭 */}
+            <section
+                id="templates"
+                className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20"
+            >
+                <div className="mb-12 text-center">
+
+                    <h2 className="text-3xl font-bold text-slate-900">
+                        ?대뼡 臾몄꽌媛 ?꾩슂?섏떊媛??
+                    </h2>
+
+                    <p className="mt-4 text-slate-500">
+                        ?곹솴??留욌뒗 臾몄꽌 ?묒떇???좏깮??蹂댁꽭??
+                    </p>
+
+                </div>
+
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+                    {categories.map((category) => {
+                        const Icon = category.icon
+
+                        return (
+                            <button
+                                key={category.title}
+                                type="button"
+                                onClick={openLogin}
+                                className="group w-full rounded-2xl border border-slate-200 bg-white p-8 text-left transition duration-150 hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg active:scale-[0.99]"
+                            >
+                                <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                                    <Icon size={28} />
+                                </div>
+
+                                <h3 className="mt-6 text-xl font-bold text-slate-900">
+                                    {category.title}
+                                </h3>
+
+                                <p className="mt-3 text-sm leading-6 text-slate-500">
+                                    {category.description}
+                                </p>
+
+                                <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-blue-600">
+                                    ?쒖옉?섍린
+
+                                    <ArrowRight
+                                        size={16}
+                                        className="transition-transform duration-150 group-hover:translate-x-1"
+                                    />
+                                </div>
+                            </button>
+                        )
+                    })}
+
+                </div>
+            </section>
+        </>
+    )
+}
+
+
+========== C:\dev\doc_easy\frontend\src\routes\AppRouter.tsx ==========
+
+import {
+    BrowserRouter,
+    Routes,
+    Route,
+    Navigate,
+} from 'react-router-dom'
+
+import MainLayout from '../layouts/MainLayout'
+import HomePage from '../pages/home/HomePage'
+
+export default function AppRouter() {
+    return (
+        <BrowserRouter>
+            <Routes>
+
+                <Route element={<MainLayout />}>
+                    <Route path="/" element={<HomePage />} />
+                </Route>
+
+                <Route
+                    path="/login"
+                    element={<Navigate to="/" replace />}
+                />
+
+                <Route
+                    path="*"
+                    element={<Navigate to="/" replace />}
+                />
+
+            </Routes>
+        </BrowserRouter>
+    )
+}
+
+
+========== C:\dev\doc_easy\frontend\src\types\auth.ts ==========
+
+export interface LoginRequest {
+    email: string
+    password: string
+}
+
+export interface LoginResponse {
+    memberId: number
+    email: string
+    memberName: string | null
+    tokenType: string
+    accessToken: string
+}
+
+export interface RefreshResponse {
+    tokenType: string
+    accessToken: string
+}
+
+export interface MemberResponse {
+    memberId: number
+}
+
+export interface CsrfResponse {
+    headerName: string
+    token: string
+}
+
+
+========== C:\dev\doc_easy\frontend\src\utils\token.ts ==========
+
+let accessToken: string | null = null
+let csrfToken: string | null = null
+
+export const token = {
+    getAccessToken(): string | null {
+        return accessToken
+    },
+
+    setAccessToken(value: string): void {
+        accessToken = value
+    },
+
+    getCsrfToken(): string | null {
+        return csrfToken
+    },
+
+    setCsrfToken(value: string): void {
+        csrfToken = value
+    },
+
+    clear(): void {
+        accessToken = null
+    },
+
+    clearAll(): void {
+        accessToken = null
+        csrfToken = null
+    },
+
+    hasToken(): boolean {
+        return Boolean(accessToken)
+    },
+}

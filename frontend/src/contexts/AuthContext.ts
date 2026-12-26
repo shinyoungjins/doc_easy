@@ -1,5 +1,6 @@
 
 import { createContext, useContext } from 'react'
+
 import type {
     LoginRequest,
     MemberResponse,
@@ -10,7 +11,7 @@ interface AuthContextType {
     isAuthenticated: boolean
     isLoading: boolean
     login: (request: LoginRequest) => Promise<void>
-    logout: () => void
+    logout: () => Promise<void>
 }
 
 export const AuthContext =

@@ -13,8 +13,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.*;
 import org.springframework.security.web.csrf.CsrfToken;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
@@ -31,7 +31,8 @@ public class MemberController {
     @PostMapping("/signup")
     @ResponseStatus(HttpStatus.CREATED)
     public MemberSignupResponse signup(
-            @Valid @RequestBody MemberSignupRequest request) {
+            @Valid @RequestBody MemberSignupRequest request
+    ) {
 
         return memberService.signup(request);
     }
@@ -39,7 +40,8 @@ public class MemberController {
     // 로그인
     @PostMapping("/login")
     public ResponseEntity<MemberLoginResponse> login(
-            @Valid @RequestBody MemberLoginRequest request) {
+            @Valid @RequestBody MemberLoginRequest request
+    ) {
 
         MemberLoginResponse response =
                 memberService.login(request);
@@ -61,23 +63,35 @@ public class MemberController {
                 .body(response);
     }
 
-    // 로그인 사용자 조회
+    // 로그인 사용자 정보 조회
     @GetMapping("/me")
     public Map<String, Object> me(
-            @AuthenticationPrincipal Long memberId) {
+            @AuthenticationPrincipal Long memberId
+    ) {
 
         return Map.of("memberId", memberId);
     }
 
-
-    // 토큰 재발급
+    // Access Token 재발급
     @PostMapping("/refresh")
     public ResponseEntity<TokenRefreshResponse> refresh(
 
             @CookieValue(
                     name = RefreshTokenCookieProvider.COOKIE_NAME,
                     required = false
-            ) String refreshToken) {
+            ) String refreshToken
+    ) {
+
+        // 비로그인 사용자는 정상적인 비로그인 응답
+        if (refreshToken == null || refreshToken.isBlank()) {
+
+            return ResponseEntity.noContent()
+                    .header(
+                            HttpHeaders.CACHE_CONTROL,
+                            "no-store"
+                    )
+                    .build();
+        }
 
         MemberService.RefreshResult result =
                 memberService.refresh(refreshToken);
@@ -111,10 +125,13 @@ public class MemberController {
             @CookieValue(
                     name = RefreshTokenCookieProvider.COOKIE_NAME,
                     required = false
-            ) String refreshToken) {
+            ) String refreshToken
+    ) {
 
+        // 쿠키가 존재하면 DB 토큰 폐기
         memberService.logout(refreshToken);
 
+        // Refresh Token 쿠키 삭제
         ResponseCookie cookie =
                 cookieProvider.deleteCookie();
 
@@ -130,10 +147,11 @@ public class MemberController {
                 .build();
     }
 
-    // CSRF 토큰 발급
+    // CSRF 토큰 발급 및 조회
     @GetMapping("/csrf")
     public ResponseEntity<Map<String, String>> csrf(
-            CsrfToken csrfToken) {
+            CsrfToken csrfToken
+    ) {
 
         return ResponseEntity.ok()
                 .header(
@@ -142,10 +160,12 @@ public class MemberController {
                 )
                 .body(
                         Map.of(
-                                "headerName", csrfToken.getHeaderName(),
-                                "token", csrfToken.getToken()
+                                "headerName",
+                                csrfToken.getHeaderName(),
+
+                                "token",
+                                csrfToken.getToken()
                         )
                 );
     }
-
 }
