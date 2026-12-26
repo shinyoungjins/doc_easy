@@ -35,7 +35,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
             String token = authorization.substring(7);
 
-            if (jwtProvider.validateToken(token)) {
+            if (jwtProvider.validateAccessToken(token)) {
 
                 Long memberId = jwtProvider.getMemberId(token);
 
