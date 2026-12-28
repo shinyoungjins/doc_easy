@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+
 @Service
 @RequiredArgsConstructor
 public class MemberService {
@@ -24,36 +25,54 @@ public class MemberService {
     private final JwtProvider jwtProvider;
 
     private final RefreshTokenService refreshTokenService;
+    private final EmailVerificationService emailVerificationService;
 
     // 회원가입
     @Transactional
     public MemberSignupResponse signup(MemberSignupRequest request) {
 
-        if (memberMapper.countByEmail(request.getEmail()) > 0) {
+        String email = request.getEmail().trim();
+
+        // 이메일 중복 확인
+        if (memberMapper.countByEmail(email) > 0) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "이미 가입된 이메일입니다."
             );
         }
 
+        // 이메일 인증 완료 여부 확인
+        if (!emailVerificationService.isVerified(email)) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "이메일 인증을 먼저 완료해 주세요."
+            );
+        }
+
+        // 비밀번호 암호화
         String encodedPassword =
                 passwordEncoder.encode(request.getPassword());
 
+        // 회원 기본 정보 등록
         Long memberId = memberMapper.insertMember(
-                request.getEmail(),
+                email,
                 request.getMemberName(),
                 request.getPhone()
         );
 
+        // 로그인 인증 정보 등록
         memberMapper.insertMemberAuth(
                 memberId,
-                request.getEmail(),
+                email,
                 encodedPassword
         );
 
+        // 회원가입 완료 후 인증 정보 삭제
+        emailVerificationService.deleteVerification(email);
+
         return new MemberSignupResponse(
                 memberId,
-                request.getEmail(),
+                email,
                 request.getMemberName(),
                 "회원가입이 완료되었습니다."
         );

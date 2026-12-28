@@ -68,7 +68,9 @@ public class SecurityConfig {
                                 "/api/members/signup",
                                 "/api/members/login",
                                 "/api/members/refresh",
-                                "/api/members/logout"
+                                "/api/members/logout",
+                                "/api/members/email/send",
+                                "/api/members/email/verify"
                         ).permitAll()
 
                         .requestMatchers(
@@ -122,7 +124,9 @@ public class SecurityConfig {
 
             return "/api/members/login".equals(path)
                     || "/api/members/refresh".equals(path)
-                    || "/api/members/logout".equals(path);
+                    || "/api/members/logout".equals(path)
+                    || "/api/members/email/send".equals(path)
+                    || "/api/members/email/verify".equals(path);
         };
     }
 }
