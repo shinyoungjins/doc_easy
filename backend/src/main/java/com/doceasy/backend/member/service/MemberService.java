@@ -187,4 +187,69 @@ public class MemberService {
 
         refreshTokenService.revokeToken(refreshToken);
     }
+
+    // 회원정보 수정
+    @Transactional
+    public MemberProfileResponse updateMemberProfile(
+            Long memberId,
+            MemberProfileUpdateRequest request
+    ) {
+
+        int updatedCount = memberMapper.updateMemberProfile(
+                memberId,
+                request.getMemberName().trim(),
+                request.getPhone()
+        );
+
+        if (updatedCount != 1) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "회원정보를 찾을 수 없습니다."
+            );
+        }
+
+        return memberMapper.findMemberProfileByMemberId(memberId);
+    }
+
+
+    /**
+     * 회원 탈퇴
+     */
+    @Transactional
+    public void withdrawMember(
+            Long memberId,
+            MemberWithdrawRequest request
+    ) {
+
+        // 현재 비밀번호 조회
+        String passwordHash =
+                memberMapper.findPasswordHashByMemberId(memberId);
+
+        if (passwordHash == null ||
+                !passwordEncoder.matches(
+                        request.getPassword(),
+                        passwordHash
+                )) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "비밀번호가 일치하지 않습니다."
+            );
+        }
+
+        // 회원 탈퇴 상태 변경
+        int updatedCount =
+                memberMapper.withdrawMember(memberId);
+
+        if (updatedCount != 1) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "탈퇴할 회원을 찾을 수 없습니다."
+            );
+        }
+
+        // 모든 Refresh Token 폐기
+        refreshTokenService.revokeAllTokens(memberId);
+    }
+
 }

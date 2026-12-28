@@ -40,7 +40,6 @@ export default function AuthProvider({
             try {
                 const response = await authApi.refresh()
 
-                // Refresh Token이 없는 비로그인 상태
                 if (!response) {
                     token.clearAll()
 
@@ -133,6 +132,24 @@ export default function AuthProvider({
         [],
     )
 
+    // 회원 탈퇴
+    const withdraw = useCallback(
+        async (password: string) => {
+            try {
+                await authApi.withdraw(password)
+
+                // 탈퇴 성공 시 인증 정보 초기화
+                token.clearAll()
+                setMember(null)
+
+            } catch (error) {
+                throw error
+            }
+        },
+        [],
+    )
+
+    // Context 전달
     return (
         <AuthContext.Provider
             value={{
@@ -141,6 +158,7 @@ export default function AuthProvider({
                 isLoading,
                 login,
                 logout,
+                withdraw,
             }}
         >
             {children}

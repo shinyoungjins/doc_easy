@@ -67,19 +67,36 @@ public class MemberController {
     }
 
     // 로그인 사용자 정보 조회
+
     @GetMapping("/me")
-    public Map<String, Object> me(
+    public ResponseEntity<MemberProfileResponse> me(
             @AuthenticationPrincipal Long memberId
     ) {
 
-        String memberName =
-                memberMapper.findActiveMemberNameByMemberId(memberId);
+        MemberProfileResponse profile =
+                memberMapper.findMemberProfileByMemberId(memberId);
 
-        return Map.of(
-                "memberId", memberId,
-                "memberName", memberName
-        );
+        if (profile == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(profile);
     }
+
+
+    // 회원정보 수정
+    @PutMapping("/me")
+    public ResponseEntity<MemberProfileResponse> updateMe(
+            @AuthenticationPrincipal Long memberId,
+            @Valid @RequestBody MemberProfileUpdateRequest request
+    ) {
+
+        MemberProfileResponse response =
+                memberService.updateMemberProfile(memberId, request);
+
+        return ResponseEntity.ok(response);
+    }
+
 
     // Access Token 재발급
     @PostMapping("/refresh")
@@ -173,4 +190,22 @@ public class MemberController {
                         )
                 );
     }
+
+    // 회원 탈퇴
+    @PostMapping("/withdraw")
+    public ResponseEntity<Void> withdraw(
+            @AuthenticationPrincipal Long memberId,
+            @Valid @RequestBody MemberWithdrawRequest request
+    ) {
+
+        memberService.withdrawMember(memberId, request);
+
+        ResponseCookie cookie = cookieProvider.deleteCookie();
+
+        return ResponseEntity.noContent()
+                .header(HttpHeaders.SET_COOKIE, cookie.toString())
+                .header(HttpHeaders.CACHE_CONTROL, "no-store")
+                .build();
+    }
+
 }

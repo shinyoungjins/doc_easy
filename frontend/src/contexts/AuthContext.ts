@@ -12,6 +12,7 @@ interface AuthContextType {
     isLoading: boolean
     login: (request: LoginRequest) => Promise<void>
     logout: () => Promise<void>
+    withdraw: (password: string) => Promise<void>
 }
 
 export const AuthContext =

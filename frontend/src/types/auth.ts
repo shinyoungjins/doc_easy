@@ -19,8 +19,10 @@ export interface RefreshResponse {
 
 export interface MemberResponse {
     memberId: number
+    email: string
     memberName: string
-    email?: string
+    phone: string | null
+    status: string
 }
 
 export interface CsrfResponse {

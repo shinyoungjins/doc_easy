@@ -96,11 +96,35 @@ export const authApi = {
         return response.data
     },
 
+    // 회원정보 수정
+    async updateMe(request: {
+        memberName: string
+        phone: string
+    }): Promise<MemberResponse> {
+
+        const response = await api.put<MemberResponse>(
+            '/members/me',
+            request,
+        )
+
+        return response.data
+    },
+
     // 로그아웃
     async logout(): Promise<void> {
 
         await ensureCsrfToken()
 
         await api.post('/members/logout')
+    },
+
+    // 회원 탈퇴
+    async withdraw(password: string): Promise<void> {
+
+        await ensureCsrfToken()
+
+        await api.post('/members/withdraw', {
+            password,
+        })
     },
 }

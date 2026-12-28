@@ -125,6 +125,7 @@ public class SecurityConfig {
             return "/api/members/login".equals(path)
                     || "/api/members/refresh".equals(path)
                     || "/api/members/logout".equals(path)
+                    || "/api/members/withdraw".equals(path)
                     || "/api/members/email/send".equals(path)
                     || "/api/members/email/verify".equals(path);
         };

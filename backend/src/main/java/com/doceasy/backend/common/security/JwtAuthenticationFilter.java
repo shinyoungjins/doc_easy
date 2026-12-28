@@ -1,4 +1,7 @@
+
 package com.doceasy.backend.common.security;
+
+import com.doceasy.backend.member.mapper.MemberMapper;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -22,6 +25,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtProvider jwtProvider;
 
+    private final MemberMapper memberMapper;
+
     @Override
     protected void doFilterInternal(
             HttpServletRequest request,
@@ -31,28 +36,37 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         String authorization = request.getHeader("Authorization");
 
-        if (authorization != null && authorization.startsWith("Bearer ")) {
+        if (authorization != null &&
+                authorization.startsWith("Bearer ")) {
 
-            String token = authorization.substring(7);
+            String accessToken = authorization.substring(7);
 
-            if (jwtProvider.validateAccessToken(token)) {
+            if (jwtProvider.validateAccessToken(accessToken)) {
 
-                Long memberId = jwtProvider.getMemberId(token);
+                Long memberId =
+                        jwtProvider.getMemberId(accessToken);
 
-                UsernamePasswordAuthenticationToken authentication =
-                        new UsernamePasswordAuthenticationToken(
-                                memberId,
-                                null,
-                                Collections.emptyList()
-                        );
+                // DB에서 현재 활성 회원인지 확인
+                String email =
+                        memberMapper.findActiveEmailByMemberId(memberId);
 
-                authentication.setDetails(
-                        new WebAuthenticationDetailsSource()
-                                .buildDetails(request)
-                );
+                if (email != null) {
 
-                SecurityContextHolder.getContext()
-                        .setAuthentication(authentication);
+                    UsernamePasswordAuthenticationToken authentication =
+                            new UsernamePasswordAuthenticationToken(
+                                    memberId,
+                                    null,
+                                    Collections.emptyList()
+                            );
+
+                    authentication.setDetails(
+                            new WebAuthenticationDetailsSource()
+                                    .buildDetails(request)
+                    );
+
+                    SecurityContextHolder.getContext()
+                            .setAuthentication(authentication);
+                }
             }
         }
 
