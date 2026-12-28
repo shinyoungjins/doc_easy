@@ -13,6 +13,9 @@ import type {
     SignupResponse,
 } from '../types/auth'
 
+// Refresh Token 중복 요청 방지
+let authRefreshPromise: Promise<RefreshResponse | null> | null = null
+
 export const authApi = {
 
     // CSRF 토큰 확인
@@ -53,17 +56,34 @@ export const authApi = {
     // Access Token 재발급
     async refresh(): Promise<RefreshResponse | null> {
 
-        await ensureCsrfToken()
+        if (!authRefreshPromise) {
+            const currentPromise = (async () => {
 
-        const response = await api.post<RefreshResponse>(
-            '/members/refresh',
-        )
+                await ensureCsrfToken()
 
-        if (response.status === 204) {
-            return null
+                const response = await api.post<RefreshResponse>(
+                    '/members/refresh',
+                )
+
+                if (response.status === 204) {
+                    return null
+                }
+
+                return response.data
+            })()
+
+            authRefreshPromise = currentPromise
         }
 
-        return response.data
+        const currentPromise = authRefreshPromise
+
+        try {
+            return await currentPromise
+        } finally {
+            if (authRefreshPromise === currentPromise) {
+                authRefreshPromise = null
+            }
+        }
     },
 
     // 로그인 사용자 정보 조회

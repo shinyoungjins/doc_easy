@@ -30,7 +30,8 @@ public class MemberService {
     public MemberSignupResponse signup(MemberSignupRequest request) {
 
         if (memberMapper.countByEmail(request.getEmail()) > 0) {
-            throw new IllegalArgumentException(
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
                     "이미 가입된 이메일입니다."
             );
         }

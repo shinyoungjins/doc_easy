@@ -3,6 +3,7 @@ package com.doceasy.backend.member.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public class MemberSignupRequest {
@@ -21,6 +22,10 @@ public class MemberSignupRequest {
     private String memberName;
 
     @Size(max = 30)
+    @Pattern(
+            regexp = "^$|^01[016789]-\\d{3,4}-\\d{4}$",
+            message = "올바른 휴대폰 번호를 입력해 주세요."
+    )
     private String phone;
 
     public String getEmail() {

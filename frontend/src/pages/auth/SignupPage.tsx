@@ -43,7 +43,7 @@ export default function SignupPage() {
         /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) &&
         email.trim().length <= 255
 
-    // 비밀번호 검사
+    // 비밀번호 검사: 기본형 8~50자
     const passwordValid =
         password.length >= 8 &&
         password.length <= 50
@@ -93,9 +93,14 @@ export default function SignupPage() {
     const handleEmailChange = (value: string) => {
 
         setEmail(value)
-
-        // 이메일이 변경되면 기존 중복 오류 초기화
         setEmailDuplicateError('')
+        setError('')
+    }
+
+    // 이름 변경
+    const handleNameChange = (value: string) => {
+
+        setMemberName(value)
         setError('')
     }
 
@@ -137,33 +142,44 @@ export default function SignupPage() {
                 if (status === 409) {
 
                     setEmailDuplicateError(
-                        '이미 가입된 이메일입니다.'
+                        '이미 가입된 이메일입니다.',
                     )
 
                 } else if (status === 400) {
 
-                    setError('입력한 정보를 다시 확인해 주세요.')
+                    setError(
+                        '입력한 정보를 다시 확인해 주세요.',
+                    )
+
+                } else if (status === 500) {
+
+                    setError(
+                        '서버 내부 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.',
+                    )
 
                 } else if (!err.response) {
 
-                    setError('서버에 연결할 수 없습니다.')
+                    setError(
+                        '서버에 연결할 수 없습니다. 네트워크를 확인해 주세요.',
+                    )
 
                 } else {
 
-                    setError('회원가입 처리 중 오류가 발생했습니다.')
-
+                    setError(
+                        '회원가입 처리 중 오류가 발생했습니다.',
+                    )
                 }
 
             } else {
 
-                setError('회원가입 처리 중 오류가 발생했습니다.')
-
+                setError(
+                    '회원가입 처리 중 오류가 발생했습니다.',
+                )
             }
 
         } finally {
 
             setIsLoading(false)
-
         }
     }
 
@@ -256,7 +272,6 @@ export default function SignupPage() {
                         />
                     </div>
 
-                    {/* 이메일 형식 및 중복 검증 */}
                     {emailDuplicateError ? (
 
                         <p className="mt-1.5 text-xs font-medium text-red-500">
@@ -396,18 +411,25 @@ export default function SignupPage() {
                         <input
                             type="text"
                             value={memberName}
-                            onChange={(e) => setMemberName(e.target.value)}
+                            onChange={(e) => handleNameChange(e.target.value)}
                             placeholder="이름을 입력해 주세요."
                             maxLength={100}
                             autoComplete="name"
                             required
-                            className="w-full rounded-xl border
-                            border-slate-200 py-3 pl-10 pr-4
-                            outline-none transition
-                            focus:border-blue-500
-                            focus:ring-2 focus:ring-blue-100"
+                            className={`w-full rounded-xl border py-3 pl-10 pr-4
+                            outline-none transition focus:ring-2
+                            ${memberName.length > 0 && !nameValid
+                                ? 'border-red-400 focus:ring-red-100'
+                                : 'border-slate-200 focus:border-blue-500 focus:ring-blue-100'
+                            }`}
                         />
                     </div>
+
+                    {memberName.length > 0 && !nameValid && (
+                        <p className="mt-1.5 text-xs font-medium text-red-500">
+                            이름은 공백만 입력할 수 없으며 100자 이하여야 합니다.
+                        </p>
+                    )}
                 </div>
 
                 {/* 휴대폰 번호 */}
