@@ -2,8 +2,10 @@
 package com.doceasy.backend.common.config;
 
 import com.doceasy.backend.common.security.JwtAuthenticationFilter;
+
 import jakarta.servlet.DispatcherType;
 import jakarta.servlet.http.HttpServletResponse;
+
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
@@ -63,6 +65,7 @@ public class SecurityConfig {
                                 DispatcherType.ERROR
                         ).permitAll()
 
+                        // 회원가입 및 로그인 관련 API
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/members/signup",
@@ -73,19 +76,35 @@ public class SecurityConfig {
                                 "/api/members/email/verify"
                         ).permitAll()
 
+                        // CSRF 토큰 조회
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/members/csrf"
                         ).permitAll()
 
+                        // 관리자 전용 API
+                        .requestMatchers("/api/admin/**")
+                        .hasRole("ADMIN")
+
+                        // 나머지 API는 로그인 사용자만 접근
                         .anyRequest().authenticated()
                 )
 
                 .exceptionHandling(exception -> exception
+
+                        // 로그인하지 않은 사용자
                         .authenticationEntryPoint(
                                 (request, response, authException) ->
                                         response.setStatus(
                                                 HttpServletResponse.SC_UNAUTHORIZED
+                                        )
+                        )
+
+                        // 로그인했지만 관리자 권한이 없는 사용자
+                        .accessDeniedHandler(
+                                (request, response, accessDeniedException) ->
+                                        response.setStatus(
+                                                HttpServletResponse.SC_FORBIDDEN
                                         )
                         )
                 )

@@ -10,7 +10,7 @@ interface AuthContextType {
     member: MemberResponse | null
     isAuthenticated: boolean
     isLoading: boolean
-    login: (request: LoginRequest) => Promise<void>
+    login: (request: LoginRequest) => Promise<MemberResponse>
     logout: () => Promise<void>
     withdraw: (password: string) => Promise<void>
 }

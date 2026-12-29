@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import axios from 'axios'
+
 import {
     Eye,
     EyeOff,
@@ -15,6 +16,7 @@ import { useAuth } from '../../contexts/AuthContext'
 import { useAuthModal } from '../../contexts/AuthModalContext'
 
 export default function LoginPage() {
+
     const { login, isLoading } = useAuth()
 
     const {
@@ -33,6 +35,7 @@ export default function LoginPage() {
     const handleLogin = async (
         event: FormEvent<HTMLFormElement>,
     ) => {
+
         event.preventDefault()
 
         if (isLoading) return
@@ -41,16 +44,25 @@ export default function LoginPage() {
         setMessage('')
 
         try {
-            await login({
+
+            const memberInfo = await login({
                 email: email.trim(),
                 password,
             })
 
+            // 관리자 로그인 시 관리자 페이지 이동
+            if (memberInfo.systemRole === 'ADMIN') {
+                window.location.assign('/admin')
+                return
+            }
+
+            // 일반 회원은 기존 화면 유지
             closeModal()
 
         } catch (err) {
 
             if (axios.isAxiosError(err)) {
+
                 const status = err.response?.status
 
                 if (status === 401 || status === 403) {
@@ -74,7 +86,9 @@ export default function LoginPage() {
                         '로그인 처리 중 오류가 발생했습니다.',
                     )
                 }
+
             } else {
+
                 setError(
                     '로그인 정보를 처리하지 못했습니다.',
                 )
@@ -82,9 +96,12 @@ export default function LoginPage() {
         }
     }
 
+    // 소셜 로그인
     const handleSocialLogin = (provider: string) => {
         setError('')
-        setMessage(`${provider} 로그인 준비 중입니다.`)
+        setMessage(
+            `${provider} 로그인은 준비 중입니다.`,
+        )
     }
 
     return (
@@ -92,6 +109,7 @@ export default function LoginPage() {
 
             {/* 로고 및 제목 */}
             <div className="mb-8 text-center">
+
                 <div className="mb-5 flex justify-center">
                     <Logo size={44} />
                 </div>
@@ -101,8 +119,9 @@ export default function LoginPage() {
                 </h1>
 
                 <p className="mt-2 text-sm text-slate-500">
-                    doco와 함께 문서 작성을 시작하세요.
+                    doc_easy와 함께 문서 작성을 시작하세요.
                 </p>
+
             </div>
 
             {/* 로그인 폼 */}
@@ -111,8 +130,10 @@ export default function LoginPage() {
                 className="space-y-4"
                 aria-busy={isLoading}
             >
+
                 {/* 이메일 */}
                 <div>
+
                     <label
                         htmlFor="login-email"
                         className="mb-2 block text-sm font-medium text-slate-700"
@@ -121,6 +142,7 @@ export default function LoginPage() {
                     </label>
 
                     <div className="relative">
+
                         <Mail
                             size={18}
                             className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
@@ -131,20 +153,23 @@ export default function LoginPage() {
                             type="email"
                             autoComplete="email"
                             value={email}
-                            onChange={(event) => {
+                            onChange={event => {
                                 setEmail(event.target.value)
                                 setError('')
                             }}
-                            placeholder="이메일을 입력하세요"
+                            placeholder="이메일을 입력하세요."
                             disabled={isLoading}
                             required
                             className="h-12 w-full rounded-xl border border-slate-200 pl-11 pr-4 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-50"
                         />
+
                     </div>
+
                 </div>
 
                 {/* 비밀번호 */}
                 <div>
+
                     <label
                         htmlFor="login-password"
                         className="mb-2 block text-sm font-medium text-slate-700"
@@ -153,6 +178,7 @@ export default function LoginPage() {
                     </label>
 
                     <div className="relative">
+
                         <Lock
                             size={18}
                             className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
@@ -163,11 +189,11 @@ export default function LoginPage() {
                             type={showPassword ? 'text' : 'password'}
                             autoComplete="current-password"
                             value={password}
-                            onChange={(event) => {
+                            onChange={event => {
                                 setPassword(event.target.value)
                                 setError('')
                             }}
-                            placeholder="비밀번호를 입력하세요"
+                            placeholder="비밀번호를 입력하세요."
                             disabled={isLoading}
                             required
                             className="h-12 w-full rounded-xl border border-slate-200 pl-11 pr-11 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-50"
@@ -190,11 +216,14 @@ export default function LoginPage() {
                                 : <Eye size={18} />
                             }
                         </button>
+
                     </div>
+
                 </div>
 
                 {/* 비밀번호 찾기 */}
                 <div className="flex justify-end text-sm">
+
                     <button
                         type="button"
                         onClick={openForgotPassword}
@@ -203,6 +232,7 @@ export default function LoginPage() {
                     >
                         비밀번호 찾기
                     </button>
+
                 </div>
 
                 {/* 오류 메시지 */}
@@ -221,6 +251,7 @@ export default function LoginPage() {
                     disabled={isLoading}
                     className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 font-semibold text-white transition duration-150 hover:bg-blue-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
                 >
+
                     {isLoading ? (
                         <>
                             <LoaderCircle
@@ -232,11 +263,14 @@ export default function LoginPage() {
                     ) : (
                         '로그인'
                     )}
+
                 </button>
+
             </form>
 
             {/* 간편 로그인 구분선 */}
             <div className="my-6 flex items-center gap-4">
+
                 <div className="h-px flex-1 bg-slate-200" />
 
                 <span className="text-xs text-slate-400">
@@ -244,6 +278,7 @@ export default function LoginPage() {
                 </span>
 
                 <div className="h-px flex-1 bg-slate-200" />
+
             </div>
 
             {/* 소셜 로그인 */}
@@ -270,7 +305,7 @@ export default function LoginPage() {
                 <button
                     type="button"
                     disabled={isLoading}
-                    onClick={() => handleSocialLogin('구글')}
+                    onClick={() => handleSocialLogin('Google')}
                     className="h-11 w-full rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                 >
                     Google로 시작하기
@@ -289,6 +324,7 @@ export default function LoginPage() {
 
             {/* 회원가입 */}
             <div className="mt-7 text-center text-sm text-slate-500">
+
                 아직 회원이 아니신가요?
 
                 <button
@@ -299,6 +335,7 @@ export default function LoginPage() {
                 >
                     회원가입
                 </button>
+
             </div>
 
         </div>

@@ -32,12 +32,15 @@ export default function AuthProvider({
 
     const isAuthenticated = member !== null
 
-    // 새로고침 시 로그인 상태 복원
+    // 새로고침 후 로그인 상태 복원
     useEffect(() => {
+
         let mounted = true
 
         const initializeAuth = async () => {
+
             try {
+
                 const response = await authApi.refresh()
 
                 if (!response) {
@@ -59,6 +62,7 @@ export default function AuthProvider({
                 setMember(memberInfo)
 
             } catch (error) {
+
                 token.clearAll()
 
                 if (mounted) {
@@ -71,6 +75,7 @@ export default function AuthProvider({
                 )
 
             } finally {
+
                 if (mounted) {
                     setIsLoading(false)
                 }
@@ -82,14 +87,19 @@ export default function AuthProvider({
         return () => {
             mounted = false
         }
+
     }, [])
 
     // 로그인
     const login = useCallback(
-        async (request: LoginRequest) => {
+        async (
+            request: LoginRequest,
+        ): Promise<MemberResponse> => {
+
             setIsLoading(true)
 
             try {
+
                 const response = await authApi.login(request)
 
                 token.setAccessToken(response.accessToken)
@@ -98,14 +108,20 @@ export default function AuthProvider({
 
                 setMember(memberInfo)
 
+                // 로그인한 회원 정보 반환
+                return memberInfo
+
             } catch (error) {
+
                 token.clearAll()
                 setMember(null)
 
                 throw error
 
             } finally {
+
                 setIsLoading(false)
+
             }
         },
         [],
@@ -114,19 +130,24 @@ export default function AuthProvider({
     // 로그아웃
     const logout = useCallback(
         async () => {
+
             setIsLoading(true)
 
             try {
+
                 await authApi.logout()
 
                 token.clearAll()
                 setMember(null)
 
             } catch (error) {
+
                 throw error
 
             } finally {
+
                 setIsLoading(false)
+
             }
         },
         [],
@@ -135,14 +156,17 @@ export default function AuthProvider({
     // 회원 탈퇴
     const withdraw = useCallback(
         async (password: string) => {
+
             try {
+
                 await authApi.withdraw(password)
 
-                // 탈퇴 성공 시 인증 정보 초기화
+                // 탈퇴 성공 후 인증 정보 초기화
                 token.clearAll()
                 setMember(null)
 
             } catch (error) {
+
                 throw error
             }
         },

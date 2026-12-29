@@ -1,3 +1,4 @@
+
 package com.doceasy.backend.member.dto;
 
 import lombok.Getter;
@@ -12,4 +13,5 @@ public class MemberLoginInfo {
     private String memberName;
     private String status;
     private String passwordHash;
+    private String systemRole;
 }

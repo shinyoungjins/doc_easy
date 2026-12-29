@@ -13,7 +13,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-
 @Service
 @RequiredArgsConstructor
 public class MemberService {
@@ -33,7 +32,6 @@ public class MemberService {
 
         String email = request.getEmail().trim();
 
-        // 이메일 중복 확인
         if (memberMapper.countByEmail(email) > 0) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
@@ -41,7 +39,6 @@ public class MemberService {
             );
         }
 
-        // 이메일 인증 완료 여부 확인
         if (!emailVerificationService.isVerified(email)) {
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
@@ -49,25 +46,21 @@ public class MemberService {
             );
         }
 
-        // 비밀번호 암호화
         String encodedPassword =
                 passwordEncoder.encode(request.getPassword());
 
-        // 회원 기본 정보 등록
         Long memberId = memberMapper.insertMember(
                 email,
                 request.getMemberName(),
                 request.getPhone()
         );
 
-        // 로그인 인증 정보 등록
         memberMapper.insertMemberAuth(
                 memberId,
                 email,
                 encodedPassword
         );
 
-        // 회원가입 완료 후 인증 정보 삭제
         emailVerificationService.deleteVerification(email);
 
         return new MemberSignupResponse(
@@ -107,10 +100,22 @@ public class MemberService {
             );
         }
 
+        String systemRole = member.getSystemRole();
+
+        if (!"USER".equals(systemRole)
+                && !"ADMIN".equals(systemRole)) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "유효하지 않은 회원 권한입니다."
+            );
+        }
+
         String accessToken =
                 jwtProvider.generateAccessToken(
                         member.getMemberId(),
-                        member.getEmail()
+                        member.getEmail(),
+                        systemRole
                 );
 
         String refreshToken =
@@ -162,13 +167,26 @@ public class MemberService {
             );
         }
 
+        String systemRole =
+                memberMapper.findActiveSystemRoleByMemberId(memberId);
+
+        if (!"USER".equals(systemRole)
+                && !"ADMIN".equals(systemRole)) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "유효하지 않은 회원 권한입니다."
+            );
+        }
+
         String newRefreshToken =
                 refreshTokenService.rotateToken(refreshToken);
 
         String newAccessToken =
                 jwtProvider.generateAccessToken(
                         memberId,
-                        email
+                        email,
+                        systemRole
                 );
 
         return new RefreshResult(
@@ -211,17 +229,13 @@ public class MemberService {
         return memberMapper.findMemberProfileByMemberId(memberId);
     }
 
-
-    /**
-     * 회원 탈퇴
-     */
+    // 회원 탈퇴
     @Transactional
     public void withdrawMember(
             Long memberId,
             MemberWithdrawRequest request
     ) {
 
-        // 현재 비밀번호 조회
         String passwordHash =
                 memberMapper.findPasswordHashByMemberId(memberId);
 
@@ -237,7 +251,6 @@ public class MemberService {
             );
         }
 
-        // 회원 탈퇴 상태 변경
         int updatedCount =
                 memberMapper.withdrawMember(memberId);
 
@@ -248,8 +261,6 @@ public class MemberService {
             );
         }
 
-        // 모든 Refresh Token 폐기
         refreshTokenService.revokeAllTokens(memberId);
     }
-
 }

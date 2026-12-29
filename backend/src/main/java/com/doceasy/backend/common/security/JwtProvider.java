@@ -30,13 +30,18 @@ public class JwtProvider {
     private static final String REFRESH = "REFRESH";
 
     // Access Token 발급
-    public String generateAccessToken(Long memberId, String email) {
+    public String generateAccessToken(
+            Long memberId,
+            String email,
+            String systemRole
+    ) {
 
         Instant now = Instant.now();
 
         return Jwts.builder()
                 .subject(memberId.toString())
                 .claim("email", email)
+                .claim("systemRole", systemRole)
                 .claim("type", ACCESS)
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(
@@ -46,7 +51,6 @@ public class JwtProvider {
                 .compact();
     }
 
-    // Refresh Token 발급
     // Refresh Token 발급
     public String generateRefreshToken(Long memberId) {
 
@@ -124,6 +128,13 @@ public class JwtProvider {
         return Long.valueOf(
                 parseClaims(token).getSubject()
         );
+    }
+
+    // JWT에서 시스템 권한 추출
+    public String getSystemRole(String token) {
+
+        return parseClaims(token)
+                .get("systemRole", String.class);
     }
 
     // JWT 만료 시간 조회

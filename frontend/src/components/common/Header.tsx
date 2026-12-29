@@ -1,6 +1,6 @@
 
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {
     UserRound,
     LogOut,
@@ -14,7 +14,7 @@ import { useAuth } from '../../contexts/AuthContext'
 import { useAuthModal } from '../../contexts/AuthModalContext'
 
 export default function Header() {
-
+    const navigate = useNavigate()
     const { member, isAuthenticated, isLoading, logout } = useAuth()
     const { openLogin } = useAuthModal()
 
@@ -54,6 +54,8 @@ export default function Header() {
             await logout()
         } catch (error) {
             console.error('로그아웃 실패:', error)
+        } finally {
+            navigate('/', { replace: true })
         }
     }
 

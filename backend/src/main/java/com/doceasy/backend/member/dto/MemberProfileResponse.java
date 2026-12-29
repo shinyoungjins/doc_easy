@@ -21,4 +21,6 @@ public class MemberProfileResponse {
     private String phone;
 
     private String status;
+
+    private String systemRole;
 }

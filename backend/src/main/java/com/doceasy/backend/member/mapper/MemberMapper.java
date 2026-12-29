@@ -66,6 +66,7 @@ public interface MemberMapper {
             m.email,
             m.member_name,
             m.status,
+            m.system_role,
             a.password_hash
         FROM member m
         JOIN member_auth a
@@ -78,6 +79,7 @@ public interface MemberMapper {
             @Result(property = "email", column = "email"),
             @Result(property = "memberName", column = "member_name"),
             @Result(property = "status", column = "status"),
+            @Result(property = "systemRole", column = "system_role"),
             @Result(property = "passwordHash", column = "password_hash")
     })
     MemberLoginInfo findLoginInfoByEmail(
@@ -93,6 +95,18 @@ public interface MemberMapper {
           AND status = 'ACTIVE'
         """)
     String findActiveEmailByMemberId(
+            @Param("memberId") Long memberId
+    );
+
+
+    // 활성 회원 시스템 권한 조회
+    @Select("""
+    SELECT system_role
+    FROM public.member
+    WHERE member_id = #{memberId}
+      AND status = 'ACTIVE'
+    """)
+    String findActiveSystemRoleByMemberId(
             @Param("memberId") Long memberId
     );
 
@@ -116,7 +130,8 @@ public interface MemberMapper {
             email,
             member_name,
             phone,
-            status
+            status,
+            system_role
         FROM public.member
         WHERE member_id = #{memberId}
           AND status = 'ACTIVE'
@@ -126,7 +141,8 @@ public interface MemberMapper {
             @Result(property = "email", column = "email"),
             @Result(property = "memberName", column = "member_name"),
             @Result(property = "phone", column = "phone"),
-            @Result(property = "status", column = "status")
+            @Result(property = "status", column = "status"),
+            @Result(property = "systemRole", column = "system_role")
     })
     MemberProfileResponse findMemberProfileByMemberId(
             @Param("memberId") Long memberId
@@ -159,6 +175,7 @@ public interface MemberMapper {
     String findPasswordHashByMemberId(
             @Param("memberId") Long memberId
     );
+
 
     // 회원 탈퇴 처리
     @Update("""

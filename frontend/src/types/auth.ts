@@ -23,6 +23,7 @@ export interface MemberResponse {
     memberName: string
     phone: string | null
     status: string
+    systemRole: 'USER' | 'ADMIN'
 }
 
 export interface CsrfResponse {
@@ -30,7 +31,6 @@ export interface CsrfResponse {
     token: string
 }
 
-// 회원가입 요청
 export interface SignupRequest {
     email: string
     password: string
@@ -38,7 +38,6 @@ export interface SignupRequest {
     phone: string
 }
 
-// 회원가입 응답
 export interface SignupResponse {
     memberId: number
     email: string
