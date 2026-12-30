@@ -31,9 +31,11 @@ const CSRF_COOKIE_NAME = 'XSRF-TOKEN'
 const CSRF_HEADER_NAME = 'X-XSRF-TOKEN'
 
 let csrfPromise: Promise<void> | null = null
-let refreshPromise: Promise<string> | null = null
 
-// 쿠키에서 CSRF 토큰 조회
+// 모든 Refresh 요청이 공유하는 단일 Promise
+let refreshPromise: Promise<RefreshResponse | null> | null = null
+
+// CSRF 쿠키 조회
 function getCsrfCookie(): string | null {
     if (typeof document === 'undefined') {
         return null
@@ -104,18 +106,25 @@ async function refreshCsrfToken(): Promise<void> {
     await requestCsrfToken()
 }
 
-// Access Token 재발급
-async function refreshAccessToken(): Promise<string> {
-    const currentPromise =
-        refreshPromise ??
-        (refreshPromise = (async () => {
+// Refresh Token 재발급 공통 처리
+async function refreshSession(): Promise<RefreshResponse | null> {
+
+    if (!refreshPromise) {
+
+        const currentPromise = (async () => {
+
             await ensureCsrfToken()
 
             const response = await api.post<RefreshResponse>(
                 '/members/refresh',
             )
 
-            const newAccessToken = response.data.accessToken
+            // 로그인 상태가 아닌 경우
+            if (response.status === 204) {
+                return null
+            }
+
+            const newAccessToken = response.data?.accessToken
 
             if (!newAccessToken) {
                 throw new Error(
@@ -123,23 +132,47 @@ async function refreshAccessToken(): Promise<string> {
                 )
             }
 
+            // 새 Access Token 저장
             token.setAccessToken(newAccessToken)
 
-            return newAccessToken
-        })())
+            return response.data
+
+        })()
+
+        refreshPromise = currentPromise
+    }
+
+    const currentPromise = refreshPromise
 
     try {
+
         return await currentPromise
+
     } finally {
+
         if (refreshPromise === currentPromise) {
             refreshPromise = null
         }
+
     }
+}
+
+// Access Token 재발급
+async function refreshAccessToken(): Promise<string> {
+
+    const response = await refreshSession()
+
+    if (!response) {
+        throw new Error('로그인이 필요합니다.')
+    }
+
+    return response.accessToken
 }
 
 // 요청 인터셉터
 api.interceptors.request.use(
     async (config) => {
+
         const accessToken = token.getAccessToken()
 
         if (accessToken) {
@@ -157,6 +190,7 @@ api.interceptors.request.use(
         ].includes(method ?? '')
 
         if (requiresCsrf) {
+
             await ensureCsrfToken()
 
             const csrfToken =
@@ -180,6 +214,7 @@ api.interceptors.response.use(
     (response) => response,
 
     async (error) => {
+
         const originalRequest =
             error.config as RetryConfig | undefined
 
@@ -212,6 +247,7 @@ api.interceptors.response.use(
         originalRequest._retry = true
 
         try {
+
             const newAccessToken =
                 await refreshAccessToken()
 
@@ -223,6 +259,7 @@ api.interceptors.response.use(
             return api(originalRequest)
 
         } catch (refreshError) {
+
             token.clearAll()
 
             return Promise.reject(refreshError)
@@ -234,6 +271,7 @@ export {
     ensureCsrfToken,
     refreshCsrfToken,
     refreshAccessToken,
+    refreshSession,
 }
 
 export default api

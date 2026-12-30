@@ -543,11 +543,17 @@ export default function MyPage() {
                                 <button
                                     key={organization.organizationId}
                                     type="button"
-                                    onClick={() =>
+                                    onClick={() => {
+                                        // 조직별 권한에 따라 전용 페이지로 이동
+                                        const path =
+                                            organization.role === 'OWNER'
+                                                ? '/owner'
+                                                : '/organization'
+
                                         navigate(
-                                            `/owner/${organization.organizationId}`
+                                            `${path}/${organization.organizationId}`
                                         )
-                                    }
+                                    }}
                                     className="group flex w-full items-center justify-between rounded-xl border border-slate-200 p-5 text-left transition hover:border-blue-300 hover:bg-blue-50/30"
                                 >
                                     <div className="flex items-center gap-4">
@@ -566,7 +572,7 @@ export default function MyPage() {
                                                     ? '기업'
                                                     : '개인 조직'}
                                                 {' · '}
-                                                OWNER
+                                                {organization.role}
                                                 {' · '}
                                                 회원 {organization.memberCount}명
                                             </p>
