@@ -6,6 +6,7 @@ import com.doceasy.backend.organization.dto.OrganizationDetailResponse;
 import com.doceasy.backend.organization.dto.OrganizationUpdateRequest;
 import com.doceasy.backend.organization.dto.OrganizationMemberResponse;
 import com.doceasy.backend.organization.dto.OrganizationMemberHistoryResponse;
+import com.doceasy.backend.organization.dto.OrganizationCreateRequest;
 import com.doceasy.backend.organization.mapper.OrganizationMapper;
 
 import lombok.RequiredArgsConstructor;
@@ -18,10 +19,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 /**
- * 조직 관련 비즈니스 로직
- *
- * 조직 OWNER 권한 검증과 조직 회원 관리,
- * 회원 소속 해제 및 이력 관리를 담당한다.
+ * 조직 및 워크스페이스 관련 비즈니스 로직
  */
 @Service
 @RequiredArgsConstructor
@@ -30,7 +28,69 @@ public class OrganizationService {
     private final OrganizationMapper organizationMapper;
 
     // =====================================================
-    // 1. 내 조직 목록 조회
+    // 1. 워크스페이스 생성
+    // =====================================================
+
+    @Transactional
+    public Long createWorkspace(
+            Long memberId,
+            OrganizationCreateRequest request
+    ) {
+
+        if (memberId == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "로그인이 필요합니다."
+            );
+        }
+
+        String organizationName =
+                request.organizationName().trim();
+
+        String description =
+                request.description() == null
+                        ? null
+                        : request.description().trim();
+
+        if (organizationName.isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "워크스페이스 이름을 입력해 주세요."
+            );
+        }
+
+        Long organizationId =
+                organizationMapper.insertWorkspace(
+                        organizationName,
+                        description
+                );
+
+        if (organizationId == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "워크스페이스 생성에 실패했습니다."
+            );
+        }
+
+        int ownerCount =
+                organizationMapper.insertWorkspaceOwner(
+                        organizationId,
+                        memberId
+                );
+
+        if (ownerCount != 1) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "워크스페이스 OWNER 등록에 실패했습니다."
+            );
+        }
+
+        return organizationId;
+    }
+
+
+    // =====================================================
+    // 2. 내 조직 목록 조회
     // =====================================================
 
     @Transactional(readOnly = true)
@@ -42,7 +102,7 @@ public class OrganizationService {
 
 
     // =====================================================
-    // 2. 조직 상세 정보 조회
+    // 3. 조직 상세 정보 조회
     // =====================================================
 
     @Transactional(readOnly = true)
@@ -50,6 +110,7 @@ public class OrganizationService {
             Long organizationId,
             Long memberId
     ) {
+
         OrganizationDetailResponse organization =
                 organizationMapper.findMyOrganization(
                         organizationId,
@@ -68,7 +129,7 @@ public class OrganizationService {
 
 
     // =====================================================
-    // 3. 조직 정보 수정
+    // 4. 조직 정보 수정
     // =====================================================
 
     @Transactional
@@ -77,6 +138,7 @@ public class OrganizationService {
             Long memberId,
             OrganizationUpdateRequest request
     ) {
+
         int updatedCount =
                 organizationMapper.updateMyOrganization(
                         organizationId,
@@ -93,10 +155,8 @@ public class OrganizationService {
     }
 
 
-
     // =====================================================
-    // 4. 조직 회원 목록 조회
-    // OWNER와 USER 모두 조회 가능
+    // 5. 조직 회원 목록 조회
     // =====================================================
 
     @Transactional(readOnly = true)
@@ -119,9 +179,8 @@ public class OrganizationService {
     }
 
 
-
     // =====================================================
-    // 5. 조직 회원 소속 해제
+    // 6. 조직 회원 소속 해제
     // =====================================================
 
     @Transactional
@@ -130,16 +189,16 @@ public class OrganizationService {
             Long targetMemberId,
             Long actorMemberId
     ) {
-        // 자기 자신을 소속 해제하는 행위 방지
-        if (targetMemberId.equals(actorMemberId)) {
+
+        if (targetMemberId == null ||
+                targetMemberId.equals(actorMemberId)) {
+
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
                     "본인의 조직 소속은 이 기능으로 해제할 수 없습니다."
             );
         }
 
-        // DB에서 OWNER 권한과 대상 회원의 USER 권한,
-        // 현재 ACTIVE 상태를 함께 검증하고 상태를 변경한다.
         int updatedCount =
                 organizationMapper.withdrawOrganizationMember(
                         organizationId,
@@ -154,7 +213,6 @@ public class OrganizationService {
             );
         }
 
-        // 소속 해제 처리 이력을 저장한다.
         int historyCount =
                 organizationMapper.insertMemberRemovalHistory(
                         organizationId,
@@ -162,7 +220,6 @@ public class OrganizationService {
                         actorMemberId
                 );
 
-        // 이력 저장에 실패하면 전체 트랜잭션을 롤백한다.
         if (historyCount != 1) {
             throw new ResponseStatusException(
                     HttpStatus.INTERNAL_SERVER_ERROR,
@@ -173,7 +230,7 @@ public class OrganizationService {
 
 
     // =====================================================
-    // 6. 조직 회원 이력 조회
+    // 7. 조직 회원 이력 조회
     // =====================================================
 
     @Transactional(readOnly = true)
@@ -181,7 +238,7 @@ public class OrganizationService {
             Long organizationId,
             Long memberId
     ) {
-        // 이력 조회 전 OWNER 권한을 확인한다.
+
         validateOwner(organizationId, memberId);
 
         return organizationMapper.findOrganizationMemberHistory(
@@ -189,7 +246,6 @@ public class OrganizationService {
                 memberId
         );
     }
-
 
 
     // =====================================================

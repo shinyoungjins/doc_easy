@@ -16,26 +16,19 @@ import org.apache.ibatis.annotations.Insert;
 import java.util.List;
 
 /**
- * 조직 관련 DB Mapper
- *
- * 조직 정보 조회 및 수정,
- * 조직 회원 조회 및 소속 해제,
- * 회원 이력 저장 및 조회를 담당한다.
+ * 워크스페이스 및 회원 관리 Mapper
  */
 @Mapper
 public interface OrganizationMapper {
 
-
     // =====================================================
-    // 1. 내가 소속된 조직 목록 조회
-    // OWNER와 USER 모두 조회 가능
+    // 1. 내가 소속된 워크스페이스 목록 조회
     // =====================================================
 
     @Select("""
         SELECT
             o.organization_id AS "organizationId",
             o.organization_name AS "organizationName",
-            o.organization_type AS "organizationType",
             om.role AS "role",
             (
                 SELECT COUNT(*)
@@ -56,21 +49,15 @@ public interface OrganizationMapper {
     );
 
 
-
-
     // =====================================================
-    // 2. 조직 상세 정보 조회
-    // OWNER와 USER 모두 조회 가능
+    // 2. 워크스페이스 상세 정보 조회
     // =====================================================
 
     @Select("""
         SELECT
             o.organization_id AS "organizationId",
             o.organization_name AS "organizationName",
-            o.organization_type AS "organizationType",
-            o.business_number AS "businessNumber",
-            o.representative_name AS "representativeName",
-            o.contact_email AS "contactEmail",
+            o.description AS "description",
             o.status AS "status",
             (
                 SELECT COUNT(*)
@@ -92,18 +79,16 @@ public interface OrganizationMapper {
     );
 
 
-
     // =====================================================
-    // 3. 조직 정보 수정
+    // 3. 워크스페이스 정보 수정
+    // OWNER만 수정 가능
     // =====================================================
 
     @Update("""
         UPDATE organization o
         SET
             organization_name = TRIM(#{request.organizationName}),
-            business_number = NULLIF(TRIM(#{request.businessNumber}), ''),
-            representative_name = NULLIF(TRIM(#{request.representativeName}), ''),
-            contact_email = NULLIF(TRIM(#{request.contactEmail}), ''),
+            description = NULLIF(TRIM(#{request.description}), ''),
             updated_at = CURRENT_TIMESTAMP
         WHERE o.organization_id = #{organizationId}
           AND o.status = 'ACTIVE'
@@ -123,11 +108,8 @@ public interface OrganizationMapper {
     );
 
 
-
     // =====================================================
-    // 4. 조직 회원 목록 조회
-    // OWNER와 USER 모두 조회 가능
-    // 소속 해제 회원은 제외
+    // 4. 워크스페이스 회원 목록 조회
     // =====================================================
 
     @Select("""
@@ -167,11 +149,8 @@ public interface OrganizationMapper {
     );
 
 
-
     // =====================================================
     // 5. 회원 소속 해제
-    // 회원 계정은 유지하고 조직 소속 상태만 변경한다.
-    // OWNER 권한을 가진 회원은 해제할 수 없다.
     // =====================================================
 
     @Update("""
@@ -199,7 +178,6 @@ public interface OrganizationMapper {
 
     // =====================================================
     // 6. 회원 소속 해제 이력 저장
-    // 소속 해제된 회원의 정보와 처리자를 함께 기록한다.
     // =====================================================
 
     @Insert("""
@@ -243,8 +221,7 @@ public interface OrganizationMapper {
 
 
     // =====================================================
-    // 7. 조직 회원 이력 조회
-    // 현재 조직의 활성 OWNER만 조회할 수 있다.
+    // 7. 워크스페이스 회원 이력 조회
     // =====================================================
 
     @Select("""
@@ -285,7 +262,61 @@ public interface OrganizationMapper {
 
 
     // =====================================================
-    // OWNER 전용 권한 확인
+    // 8. 워크스페이스 생성
+    // =====================================================
+    @Select("""
+    INSERT INTO organization (
+        organization_name,
+        status,
+        description,
+        created_at,
+        updated_at
+    )
+    VALUES (
+        #{organizationName},
+        'ACTIVE',
+        #{description},
+        CURRENT_TIMESTAMP,
+        CURRENT_TIMESTAMP
+    )
+    RETURNING organization_id
+    """)
+    Long insertWorkspace(
+            @Param("organizationName") String organizationName,
+            @Param("description") String description
+    );
+
+
+    // =====================================================
+    // 9. 생성자 OWNER 등록
+    // =====================================================
+
+    @Insert("""
+        INSERT INTO organization_member (
+            organization_id,
+            member_id,
+            role,
+            status,
+            joined_at,
+            created_at
+        )
+        VALUES (
+            #{organizationId},
+            #{memberId},
+            'OWNER',
+            'ACTIVE',
+            CURRENT_TIMESTAMP,
+            CURRENT_TIMESTAMP
+        )
+        """)
+    int insertWorkspaceOwner(
+            @Param("organizationId") Long organizationId,
+            @Param("memberId") Long memberId
+    );
+
+
+    // =====================================================
+    // 10. OWNER 권한 확인
     // =====================================================
 
     @Select("""
