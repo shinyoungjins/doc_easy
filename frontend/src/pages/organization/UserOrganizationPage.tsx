@@ -319,9 +319,6 @@ export default function UserOrganizationPage() {
                     </div>
 
                     <p className="mt-4 text-lg font-bold text-slate-900">
-                        {organization.organizationType === 'COMPANY'
-                            ? '기업'
-                            : '개인'}
                     </p>
 
                 </div>

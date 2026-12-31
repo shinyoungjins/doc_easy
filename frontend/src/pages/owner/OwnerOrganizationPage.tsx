@@ -1,3 +1,4 @@
+
 import { useEffect, useMemo, useState } from 'react'
 import {
     useNavigate,
@@ -33,7 +34,6 @@ import type {
     OrganizationUpdateRequest,
 } from '../../api/organizationApi'
 
-// 조직 초대 관리 컴포넌트
 import OrganizationInvitationManagement
     from '../organization/OrganizationInvitationManagement'
 
@@ -57,12 +57,12 @@ type MemberTab = 'list' | 'history'
 const menus = [
     {
         key: 'dashboard' as MenuKey,
-        label: '조직 대시보드',
+        label: '워크스페이스 대시보드',
         icon: LayoutDashboard,
     },
     {
         key: 'info' as MenuKey,
-        label: '조직 정보',
+        label: '워크스페이스 설정',
         icon: Building2,
     },
     {
@@ -109,7 +109,7 @@ function formatDate(value: string | null) {
 function getHistoryLabel(eventType: string) {
     const labels: Record<string, string> = {
         INVITED: '회원 초대',
-        JOINED: '조직 가입',
+        JOINED: '워크스페이스 가입',
         INVITATION_CANCELLED: '초대 취소',
         INVITATION_REJECTED: '초대 거절',
         REMOVED: '소속 해제',
@@ -147,25 +147,34 @@ export default function OwnerOrganizationPage() {
 
     const [searchParams, setSearchParams] = useSearchParams()
 
-    // 조직 정보
+    // 워크스페이스 기본 정보
     const [organization, setOrganization] =
         useState<Organization | null>(null)
 
-    // 조직 상세 정보 및 수정 폼
+    // 워크스페이스 상세 정보
     const [organizationDetail, setOrganizationDetail] =
         useState<OrganizationDetail | null>(null)
-    const [organizationForm, setOrganizationForm] = useState<OrganizationUpdateRequest>({
-        organizationName: '',
-        businessNumber: '',
-        representativeName: '',
-        contactEmail: '',
-    })
-    const [isOrganizationLoading, setIsOrganizationLoading] = useState(false)
-    const [isOrganizationSaving, setIsOrganizationSaving] = useState(false)
-    const [organizationMessage, setOrganizationMessage] = useState('')
-    const [organizationError, setOrganizationError] = useState('')
 
-    // 현재 선택된 메뉴
+    // 워크스페이스 수정 폼
+    const [organizationForm, setOrganizationForm] =
+        useState<OrganizationUpdateRequest>({
+            organizationName: '',
+            description: '',
+        })
+
+    const [isOrganizationLoading, setIsOrganizationLoading] =
+        useState(false)
+
+    const [isOrganizationSaving, setIsOrganizationSaving] =
+        useState(false)
+
+    const [organizationMessage, setOrganizationMessage] =
+        useState('')
+
+    const [organizationError, setOrganizationError] =
+        useState('')
+
+    // 현재 메뉴
     const menuParam = searchParams.get('tab')
 
     const activeMenu: MenuKey =
@@ -195,11 +204,12 @@ export default function OwnerOrganizationPage() {
     // 검색어
     const [searchText, setSearchText] = useState('')
 
-    // 로딩 및 오류
+    // 로딩
     const [isLoading, setIsLoading] = useState(true)
     const [isMembersLoading, setIsMembersLoading] = useState(false)
     const [isHistoryLoading, setIsHistoryLoading] = useState(false)
 
+    // 오류
     const [error, setError] = useState('')
     const [actionError, setActionError] = useState('')
 
@@ -209,10 +219,9 @@ export default function OwnerOrganizationPage() {
 
     const [isRemoving, setIsRemoving] = useState(false)
 
-    // =================================================
+    // =====================================================
     // URL 메뉴 변경
-    // 새로고침 시에도 현재 메뉴와 하위 탭을 복원한다.
-    // =================================================
+    // =====================================================
 
     const changeMenu = (menu: MenuKey) => {
 
@@ -239,9 +248,9 @@ export default function OwnerOrganizationPage() {
         setSearchParams(nextParams)
     }
 
-    // =================================================
-    // 조직 정보 조회
-    // =================================================
+    // =====================================================
+    // 워크스페이스 목록 및 권한 확인
+    // =====================================================
 
     useEffect(() => {
 
@@ -250,7 +259,7 @@ export default function OwnerOrganizationPage() {
         const fetchOrganization = async () => {
 
             if (!organizationId || !/^\d+$/.test(organizationId)) {
-                setError('올바르지 않은 조직 주소입니다.')
+                setError('올바르지 않은 워크스페이스 주소입니다.')
                 setIsLoading(false)
                 return
             }
@@ -268,12 +277,11 @@ export default function OwnerOrganizationPage() {
                 )
 
                 if (!selectedOrganization) {
-                    setError('접근할 수 없는 조직입니다.')
+                    setError('접근할 수 없는 워크스페이스입니다.')
                     return
                 }
 
-                // USER는 OWNER 전용 페이지에 접근할 수 없다.
-                // 조직 권한을 확인한 뒤 USER 전용 페이지로 이동한다.
+                // OWNER가 아닌 경우 일반 회원 페이지로 이동
                 if (selectedOrganization.role !== 'OWNER') {
                     navigate(`/organization/${organizationId}`, {
                         replace: true,
@@ -282,15 +290,14 @@ export default function OwnerOrganizationPage() {
                 }
 
                 setOrganization(selectedOrganization)
-
                 setError('')
 
             } catch (error) {
 
-                console.error('조직 정보 조회 실패:', error)
+                console.error('워크스페이스 조회 실패:', error)
 
                 if (mounted) {
-                    setError('조직 정보를 불러오지 못했습니다.')
+                    setError('워크스페이스 정보를 불러오지 못했습니다.')
                 }
 
             } finally {
@@ -309,37 +316,59 @@ export default function OwnerOrganizationPage() {
 
     }, [organizationId, navigate])
 
-    // =================================================
-    // 조직 상세 정보 조회
-    // 조직 정보 메뉴에 진입할 때 서버의 최신 정보를 불러온다.
-    // =================================================
+    // =====================================================
+    // 워크스페이스 상세 정보 조회
+    // =====================================================
 
     useEffect(() => {
-        if (activeMenu !== 'info' || !organizationId || !organization) return
+
+        if (
+            activeMenu !== 'info' ||
+            !organizationId ||
+            !organization
+        ) {
+            return
+        }
 
         let mounted = true
 
         const fetchOrganizationDetail = async () => {
+
             setIsOrganizationLoading(true)
             setOrganizationError('')
             setOrganizationMessage('')
 
             try {
-                const detail = await organizationApi.getOrganization(Number(organizationId))
+
+                const detail =
+                    await organizationApi.getOrganization(
+                        Number(organizationId),
+                    )
+
                 if (!mounted) return
 
                 setOrganizationDetail(detail)
+
                 setOrganizationForm({
                     organizationName: detail.organizationName ?? '',
-                    businessNumber: detail.businessNumber ?? '',
-                    representativeName: detail.representativeName ?? '',
-                    contactEmail: detail.contactEmail ?? '',
+                    description: detail.description ?? '',
                 })
+
             } catch (error) {
-                console.error('조직 상세 정보 조회 실패:', error)
-                if (mounted) setOrganizationError('조직 정보를 불러오지 못했습니다.')
+
+                console.error('워크스페이스 상세 조회 실패:', error)
+
+                if (mounted) {
+                    setOrganizationError(
+                        '워크스페이스 정보를 불러오지 못했습니다.',
+                    )
+                }
+
             } finally {
-                if (mounted) setIsOrganizationLoading(false)
+
+                if (mounted) {
+                    setIsOrganizationLoading(false)
+                }
             }
         }
 
@@ -348,42 +377,44 @@ export default function OwnerOrganizationPage() {
         return () => {
             mounted = false
         }
+
     }, [activeMenu, organizationId, organization?.organizationId])
 
-    // =================================================
-    // 조직 정보 입력값 변경
-    // =================================================
+    // =====================================================
+    // 워크스페이스 입력값 변경
+    // =====================================================
 
     const handleOrganizationFormChange = (
         field: keyof OrganizationUpdateRequest,
         value: string,
     ) => {
-        setOrganizationForm(previous => ({ ...previous, [field]: value }))
+
+        setOrganizationForm(previous => ({
+            ...previous,
+            [field]: value,
+        }))
+
         setOrganizationMessage('')
         setOrganizationError('')
     }
 
-    // =================================================
-    // 조직 정보 저장
-    // =================================================
+    // =====================================================
+    // 워크스페이스 정보 저장
+    // =====================================================
 
     const handleOrganizationSave = async () => {
+
         if (!organizationId) return
 
         const request: OrganizationUpdateRequest = {
             organizationName: organizationForm.organizationName.trim(),
-            businessNumber: organizationForm.businessNumber.trim(),
-            representativeName: organizationForm.representativeName.trim(),
-            contactEmail: organizationForm.contactEmail.trim(),
+            description: organizationForm.description?.trim() ?? '',
         }
 
         if (!request.organizationName) {
-            setOrganizationError('조직명을 입력해 주세요.')
-            return
-        }
-
-        if (request.contactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(request.contactEmail)) {
-            setOrganizationError('올바른 연락처 이메일을 입력해 주세요.')
+            setOrganizationError(
+                '워크스페이스 이름을 입력해 주세요.',
+            )
             return
         }
 
@@ -392,32 +423,54 @@ export default function OwnerOrganizationPage() {
         setOrganizationMessage('')
 
         try {
-            await organizationApi.updateOrganization(Number(organizationId), request)
-            const updatedDetail = await organizationApi.getOrganization(Number(organizationId))
+
+            await organizationApi.updateOrganization(
+                Number(organizationId),
+                request,
+            )
+
+            const updatedDetail =
+                await organizationApi.getOrganization(
+                    Number(organizationId),
+                )
 
             setOrganizationDetail(updatedDetail)
+
             setOrganizationForm({
                 organizationName: updatedDetail.organizationName ?? '',
-                businessNumber: updatedDetail.businessNumber ?? '',
-                representativeName: updatedDetail.representativeName ?? '',
-                contactEmail: updatedDetail.contactEmail ?? '',
+                description: updatedDetail.description ?? '',
             })
-            setOrganization(previous => previous
-                ? { ...previous, organizationName: updatedDetail.organizationName }
-                : previous,
+
+            setOrganization(previous =>
+                previous
+                    ? {
+                        ...previous,
+                        organizationName: updatedDetail.organizationName,
+                    }
+                    : previous,
             )
-            setOrganizationMessage('조직 정보가 저장되었습니다.')
+
+            setOrganizationMessage(
+                '워크스페이스 정보가 저장되었습니다.',
+            )
+
         } catch (error) {
-            console.error('조직 정보 수정 실패:', error)
-            setOrganizationError('조직 정보 저장에 실패했습니다. 입력값과 수정 권한을 확인해 주세요.')
+
+            console.error('워크스페이스 수정 실패:', error)
+
+            setOrganizationError(
+                '워크스페이스 정보 저장에 실패했습니다.',
+            )
+
         } finally {
+
             setIsOrganizationSaving(false)
         }
     }
 
-    // =================================================
-    // 조직 회원 목록 조회
-    // =================================================
+    // =====================================================
+    // 회원 목록 조회
+    // =====================================================
 
     const fetchMembers = async () => {
 
@@ -446,9 +499,9 @@ export default function OwnerOrganizationPage() {
         }
     }
 
-    // =================================================
-    // 조직 회원 이력 조회
-    // =================================================
+    // =====================================================
+    // 회원 이력 조회
+    // =====================================================
 
     const fetchHistory = async () => {
 
@@ -459,9 +512,10 @@ export default function OwnerOrganizationPage() {
 
         try {
 
-            const response = await organizationApi.getMemberHistory(
-                Number(organizationId),
-            )
+            const response =
+                await organizationApi.getMemberHistory(
+                    Number(organizationId),
+                )
 
             setHistories(response)
 
@@ -477,7 +531,10 @@ export default function OwnerOrganizationPage() {
         }
     }
 
-    // 메뉴에 맞는 데이터 조회
+    // =====================================================
+    // 메뉴에 따른 데이터 조회
+    // =====================================================
+
     useEffect(() => {
 
         if (activeMenu !== 'members' || !organization) return
@@ -490,9 +547,9 @@ export default function OwnerOrganizationPage() {
 
     }, [activeMenu, activeMemberTab, organizationId, organization])
 
-    // =================================================
+    // =====================================================
     // 회원 검색
-    // =================================================
+    // =====================================================
 
     const filteredMembers = useMemo(() => {
 
@@ -507,9 +564,9 @@ export default function OwnerOrganizationPage() {
 
     }, [members, searchText])
 
-    // =================================================
+    // =====================================================
     // 회원 소속 해제
-    // =================================================
+    // =====================================================
 
     const handleRemoveMember = async () => {
 
@@ -527,7 +584,6 @@ export default function OwnerOrganizationPage() {
 
             setSelectedMember(null)
 
-            // 회원 목록과 조직 인원 수 갱신
             await fetchMembers()
 
             setOrganization(previous =>
@@ -541,9 +597,6 @@ export default function OwnerOrganizationPage() {
                     }
                     : previous,
             )
-
-            // 이력 탭에서도 최신 내역을 조회할 수 있도록
-            // 다음 탭 이동 시 서버에서 다시 불러온다.
 
         } catch (error) {
 
@@ -559,9 +612,9 @@ export default function OwnerOrganizationPage() {
         }
     }
 
-    // =================================================
+    // =====================================================
     // 로딩 화면
-    // =================================================
+    // =====================================================
 
     if (isLoading) {
         return (
@@ -574,9 +627,9 @@ export default function OwnerOrganizationPage() {
         )
     }
 
-    // =================================================
+    // =====================================================
     // 오류 화면
-    // =================================================
+    // =====================================================
 
     if (error || !organization) {
         return (
@@ -585,7 +638,7 @@ export default function OwnerOrganizationPage() {
                 <AlertCircle size={40} className="text-red-500" />
 
                 <p className="mt-4 text-slate-700">
-                    {error || '조직을 찾을 수 없습니다.'}
+                    {error || '워크스페이스를 찾을 수 없습니다.'}
                 </p>
 
                 <button
@@ -599,23 +652,22 @@ export default function OwnerOrganizationPage() {
         )
     }
 
-    // =================================================
+    // =====================================================
     // 회원 관리 화면
-    // =================================================
+    // =====================================================
 
     const renderMembers = () => {
 
         return (
             <div className="space-y-6">
 
-                {/* 회원 관리 제목 */}
                 <div>
                     <h2 className="text-xl font-bold text-slate-900">
                         회원 관리
                     </h2>
 
                     <p className="mt-2 text-sm text-slate-500">
-                        조직에 소속된 회원과 회원 활동 이력을 관리합니다.
+                        워크스페이스에 소속된 회원과 활동 이력을 관리합니다.
                     </p>
                 </div>
 
@@ -648,17 +700,13 @@ export default function OwnerOrganizationPage() {
 
                 </div>
 
-                {/* API 오류 */}
                 {actionError && (
                     <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-600">
                         {actionError}
                     </div>
                 )}
 
-                {/* =====================================
-                    회원 목록 탭
-                ===================================== */}
-
+                {/* 회원 목록 */}
                 {activeMemberTab === 'list' && (
 
                     <div className="space-y-5">
@@ -745,24 +793,12 @@ export default function OwnerOrganizationPage() {
 
                                         <thead className="bg-slate-50 text-slate-500">
                                         <tr>
-                                            <th className="px-5 py-4 font-medium">
-                                                회원
-                                            </th>
-                                            <th className="px-5 py-4 font-medium">
-                                                이메일
-                                            </th>
-                                            <th className="px-5 py-4 font-medium">
-                                                조직 권한
-                                            </th>
-                                            <th className="px-5 py-4 font-medium">
-                                                계정 상태
-                                            </th>
-                                            <th className="px-5 py-4 font-medium">
-                                                가입일
-                                            </th>
-                                            <th className="px-5 py-4 text-right font-medium">
-                                                관리
-                                            </th>
+                                            <th className="px-5 py-4 font-medium">회원</th>
+                                            <th className="px-5 py-4 font-medium">이메일</th>
+                                            <th className="px-5 py-4 font-medium">권한</th>
+                                            <th className="px-5 py-4 font-medium">계정 상태</th>
+                                            <th className="px-5 py-4 font-medium">가입일</th>
+                                            <th className="px-5 py-4 text-right font-medium">관리</th>
                                         </tr>
                                         </thead>
 
@@ -774,7 +810,6 @@ export default function OwnerOrganizationPage() {
 
                                                 <td className="px-5 py-4">
                                                     <div className="flex items-center gap-3">
-
                                                         <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-blue-600">
                                                             <Users size={17} />
                                                         </div>
@@ -782,7 +817,6 @@ export default function OwnerOrganizationPage() {
                                                         <span className="font-semibold text-slate-800">
                                                                 {member.memberName}
                                                             </span>
-
                                                     </div>
                                                 </td>
 
@@ -791,7 +825,6 @@ export default function OwnerOrganizationPage() {
                                                 </td>
 
                                                 <td className="px-5 py-4">
-
                                                         <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
                                                             member.role === 'OWNER'
                                                                 ? 'bg-blue-50 text-blue-700'
@@ -801,7 +834,6 @@ export default function OwnerOrganizationPage() {
                                                                 ? '소유자'
                                                                 : '일반 회원'}
                                                         </span>
-
                                                 </td>
 
                                                 <td className="px-5 py-4 text-slate-600">
@@ -815,7 +847,6 @@ export default function OwnerOrganizationPage() {
                                                 <td className="px-5 py-4 text-right">
 
                                                     {member.role === 'USER' && (
-
                                                         <button
                                                             onClick={() => setSelectedMember(member)}
                                                             className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50"
@@ -823,7 +854,6 @@ export default function OwnerOrganizationPage() {
                                                             <UserMinus size={15} />
                                                             소속 해제
                                                         </button>
-
                                                     )}
 
                                                     {member.role === 'OWNER' && (
@@ -849,17 +879,14 @@ export default function OwnerOrganizationPage() {
                         </div>
 
                         <p className="text-xs text-slate-400">
-                            소속 해제는 해당 조직에서만 적용되며 회원의 doc_easy 계정은 유지됩니다.
+                            소속 해제는 해당 워크스페이스에서만 적용되며 회원의 doco 계정은 유지됩니다.
                         </p>
 
                     </div>
 
                 )}
 
-                {/* =====================================
-                    회원 이력 탭
-                ===================================== */}
-
+                {/* 회원 이력 */}
                 {activeMemberTab === 'history' && (
 
                     <div className="space-y-5">
@@ -868,7 +895,7 @@ export default function OwnerOrganizationPage() {
 
                             <div>
                                 <p className="text-sm text-slate-500">
-                                    조직 회원 활동 기록
+                                    워크스페이스 회원 활동 기록
                                 </p>
 
                                 <p className="mt-1 text-2xl font-bold text-slate-900">
@@ -983,9 +1010,9 @@ export default function OwnerOrganizationPage() {
         )
     }
 
-    // =================================================
-    // 기존 메뉴 콘텐츠
-    // =================================================
+    // =====================================================
+    // 메뉴 콘텐츠
+    // =====================================================
 
     const renderContent = () => {
 
@@ -998,11 +1025,11 @@ export default function OwnerOrganizationPage() {
 
                         <div>
                             <h2 className="text-xl font-bold text-slate-900">
-                                조직 대시보드
+                                워크스페이스 대시보드
                             </h2>
 
                             <p className="mt-1 text-sm text-slate-500">
-                                조직의 주요 현황을 확인할 수 있습니다.
+                                워크스페이스의 주요 현황을 확인할 수 있습니다.
                             </p>
                         </div>
 
@@ -1010,12 +1037,8 @@ export default function OwnerOrganizationPage() {
 
                             <DashboardCard
                                 icon={<Building2 size={20} />}
-                                title="조직 유형"
-                                value={
-                                    organization.organizationType === 'COMPANY'
-                                        ? '기업'
-                                        : '개인 조직'
-                                }
+                                title="워크스페이스"
+                                value={organization.organizationName}
                             />
 
                             <DashboardCard
@@ -1035,16 +1058,24 @@ export default function OwnerOrganizationPage() {
                         <div className="rounded-xl border border-slate-200 bg-white p-6">
 
                             <h3 className="font-bold text-slate-900">
-                                조직 정보
+                                워크스페이스 정보
                             </h3>
 
                             <p className="mt-3 text-sm text-slate-500">
-                                조직명
+                                워크스페이스 이름
                             </p>
 
                             <p className="mt-1 font-semibold text-slate-900">
                                 {organization.organizationName}
                             </p>
+
+                            <button
+                                onClick={() => changeMenu('info')}
+                                className="mt-5 text-sm font-semibold text-blue-600 hover:text-blue-700"
+                            >
+                                워크스페이스 설정
+                                <span className="ml-1">→</span>
+                            </button>
 
                         </div>
 
@@ -1055,99 +1086,120 @@ export default function OwnerOrganizationPage() {
 
                 return (
                     <div className="space-y-6">
+
                         <div>
-                            <h2 className="text-xl font-bold text-slate-900">조직 정보</h2>
+                            <h2 className="text-xl font-bold text-slate-900">
+                                워크스페이스 설정
+                            </h2>
+
                             <p className="mt-2 text-sm text-slate-500">
-                                조직의 기본 정보와 연락처를 확인하고 수정할 수 있습니다.
+                                워크스페이스 이름과 설명을 관리합니다.
                             </p>
                         </div>
 
                         {isOrganizationLoading ? (
+
                             <div className="flex justify-center rounded-xl border border-slate-200 bg-white p-12">
-                                <LoaderCircle size={28} className="animate-spin text-blue-600" />
+                                <LoaderCircle
+                                    size={28}
+                                    className="animate-spin text-blue-600"
+                                />
                             </div>
+
                         ) : (
+
                             <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-6">
+
                                 {organizationError && (
                                     <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-600">
                                         {organizationError}
                                     </div>
                                 )}
+
                                 {organizationMessage && (
                                     <div className="rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-700">
                                         {organizationMessage}
                                     </div>
                                 )}
 
-                                <div className="grid gap-5 md:grid-cols-2">
-                                    <label className="block">
-                                        <span className="mb-2 block text-sm font-semibold text-slate-700">조직명 <span className="text-red-500">*</span></span>
-                                        <input
-                                            value={organizationForm.organizationName}
-                                            onChange={event => handleOrganizationFormChange('organizationName', event.target.value)}
-                                            maxLength={100}
-                                            className="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-blue-500"
-                                            placeholder="조직명을 입력해 주세요."
-                                        />
-                                    </label>
+                                <label className="block">
 
-                                    <label className="block">
-                                        <span className="mb-2 block text-sm font-semibold text-slate-700">조직 유형</span>
-                                        <input
-                                            value={organizationDetail?.organizationType === 'COMPANY' ? '기업' : '개인 조직'}
-                                            disabled
-                                            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-500"
-                                        />
-                                    </label>
+                                    <span className="mb-2 block text-sm font-semibold text-slate-700">
+                                        워크스페이스 이름
+                                        <span className="text-red-500"> *</span>
+                                    </span>
 
-                                    <label className="block">
-                                        <span className="mb-2 block text-sm font-semibold text-slate-700">사업자등록번호</span>
-                                        <input
-                                            value={organizationForm.businessNumber}
-                                            onChange={event => handleOrganizationFormChange('businessNumber', event.target.value)}
-                                            maxLength={20}
-                                            className="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-blue-500"
-                                            placeholder="사업자등록번호를 입력해 주세요."
-                                        />
-                                    </label>
+                                    <input
+                                        value={organizationForm.organizationName}
+                                        onChange={event =>
+                                            handleOrganizationFormChange(
+                                                'organizationName',
+                                                event.target.value,
+                                            )
+                                        }
+                                        maxLength={150}
+                                        className="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-blue-500"
+                                        placeholder="워크스페이스 이름을 입력해 주세요."
+                                    />
 
-                                    <label className="block">
-                                        <span className="mb-2 block text-sm font-semibold text-slate-700">대표자명</span>
-                                        <input
-                                            value={organizationForm.representativeName}
-                                            onChange={event => handleOrganizationFormChange('representativeName', event.target.value)}
-                                            maxLength={100}
-                                            className="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-blue-500"
-                                            placeholder="대표자명을 입력해 주세요."
-                                        />
-                                    </label>
+                                </label>
 
-                                    <label className="block md:col-span-2">
-                                        <span className="mb-2 block text-sm font-semibold text-slate-700">연락처 이메일</span>
-                                        <input
-                                            type="email"
-                                            value={organizationForm.contactEmail}
-                                            onChange={event => handleOrganizationFormChange('contactEmail', event.target.value)}
-                                            maxLength={255}
-                                            className="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-blue-500"
-                                            placeholder="contact@example.com"
-                                        />
-                                    </label>
-                                </div>
+                                <label className="block">
+
+                                    <span className="mb-2 block text-sm font-semibold text-slate-700">
+                                        워크스페이스 설명
+                                    </span>
+
+                                    <textarea
+                                        value={organizationForm.description ?? ''}
+                                        onChange={event =>
+                                            handleOrganizationFormChange(
+                                                'description',
+                                                event.target.value,
+                                            )
+                                        }
+                                        maxLength={500}
+                                        rows={5}
+                                        className="w-full resize-none rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-blue-500"
+                                        placeholder="워크스페이스에 대한 설명을 입력해 주세요."
+                                    />
+
+                                    <p className="mt-1 text-right text-xs text-slate-400">
+                                        {(organizationForm.description ?? '').length}/500
+                                    </p>
+
+                                </label>
 
                                 <div className="flex justify-end border-t border-slate-100 pt-5">
+
                                     <button
                                         type="button"
                                         onClick={handleOrganizationSave}
-                                        disabled={isOrganizationSaving || isOrganizationLoading || !organizationDetail}
+                                        disabled={
+                                            isOrganizationSaving ||
+                                            isOrganizationLoading ||
+                                            !organizationDetail
+                                        }
                                         className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
                                     >
-                                        {isOrganizationSaving && <LoaderCircle size={16} className="animate-spin" />}
-                                        {isOrganizationSaving ? '저장 중...' : '변경사항 저장'}
+                                        {isOrganizationSaving && (
+                                            <LoaderCircle
+                                                size={16}
+                                                className="animate-spin"
+                                            />
+                                        )}
+
+                                        {isOrganizationSaving
+                                            ? '저장 중...'
+                                            : '변경사항 저장'}
                                     </button>
+
                                 </div>
+
                             </div>
+
                         )}
+
                     </div>
                 )
 
@@ -1168,7 +1220,7 @@ export default function OwnerOrganizationPage() {
                 return (
                     <PagePlaceholder
                         title="양식 관리"
-                        description="조직에서 사용할 문서 양식을 관리하는 기능입니다."
+                        description="워크스페이스에서 사용할 문서 양식을 관리하는 기능입니다."
                     />
                 )
 
@@ -1177,16 +1229,16 @@ export default function OwnerOrganizationPage() {
         }
     }
 
-    // =================================================
+    // =====================================================
     // 메인 화면
-    // =================================================
+    // =====================================================
 
     return (
         <div className="min-h-[calc(100vh-80px)] bg-slate-100">
 
             <div className="flex min-h-[calc(100vh-80px)]">
 
-                {/* 좌측 조직 메뉴 */}
+                {/* 좌측 메뉴 */}
                 <aside className="w-64 shrink-0 border-r border-slate-200 bg-white">
 
                     <div className="border-b border-slate-200 p-6">
@@ -1212,7 +1264,7 @@ export default function OwnerOrganizationPage() {
                                 </p>
 
                                 <p className="mt-1 text-xs text-slate-500">
-                                    OWNER 관리
+                                    워크스페이스 관리
                                 </p>
 
                             </div>
@@ -1300,7 +1352,7 @@ export default function OwnerOrganizationPage() {
                         <div className="mb-8">
 
                             <p className="text-sm text-slate-500">
-                                조직 관리
+                                워크스페이스 관리
                             </p>
 
                             <h1 className="mt-2 text-2xl font-bold text-slate-900">
@@ -1317,10 +1369,7 @@ export default function OwnerOrganizationPage() {
 
             </div>
 
-            {/* =========================================
-                회원 소속 해제 확인 모달
-            ========================================= */}
-
+            {/* 회원 소속 해제 확인 모달 */}
             {selectedMember && (
 
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
@@ -1344,19 +1393,19 @@ export default function OwnerOrganizationPage() {
                         </div>
 
                         <h3 className="mt-5 text-lg font-bold text-slate-900">
-                            조직에서 회원을 내보내시겠습니까?
+                            워크스페이스에서 회원을 내보내시겠습니까?
                         </h3>
 
                         <p className="mt-3 text-sm leading-6 text-slate-500">
                             <span className="font-semibold text-slate-800">
                                 {selectedMember.memberName}
                             </span>
-                            님을 이 조직에서 소속 해제합니다.
+                            님을 이 워크스페이스에서 소속 해제합니다.
                         </p>
 
                         <div className="mt-4 rounded-lg bg-slate-50 p-4 text-sm leading-6 text-slate-600">
-                            <p>• 해당 조직의 접근 권한이 해제됩니다.</p>
-                            <p>• 회원의 doc_easy 계정은 유지됩니다.</p>
+                            <p>• 해당 워크스페이스의 접근 권한이 해제됩니다.</p>
+                            <p>• 회원의 doco 계정은 유지됩니다.</p>
                             <p>• 소속 해제 이력이 기록됩니다.</p>
                         </div>
 

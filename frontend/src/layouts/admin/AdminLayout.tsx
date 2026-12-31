@@ -3,7 +3,6 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
     LayoutDashboard,
     Users,
-    UserCheck,
     Building2,
     Files,
     Settings,
@@ -17,7 +16,6 @@ import { useAuth } from '../../contexts/AuthContext'
 const menus = [
     { label: '대시보드', path: '/admin', icon: LayoutDashboard, end: true },
     { label: '회원 관리', path: '/admin/members', icon: Users },
-    { label: 'OWNER 신청 관리', path: '/admin/owner-applications', icon: UserCheck },
     { label: '조직 관리', path: '/admin/organizations', icon: Building2 },
     { label: '양식 관리', path: '/admin/templates', icon: Files },
     { label: '시스템 설정', path: '/admin/settings', icon: Settings },

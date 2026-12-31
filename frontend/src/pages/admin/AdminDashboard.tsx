@@ -44,7 +44,7 @@ export default function AdminDashboard() {
                     관리자 대시보드
                 </h1>
                 <p className="mt-2 text-sm text-slate-500">
-                    doc_easy 서비스 운영 현황을 관리합니다.
+                    doco 서비스 운영 현황을 관리합니다.
                 </p>
             </div>
 

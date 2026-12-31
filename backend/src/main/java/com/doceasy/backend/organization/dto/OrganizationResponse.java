@@ -14,8 +14,6 @@ public class OrganizationResponse {
 
     private String organizationName;
 
-    private String organizationType;
-
     private String role;
 
     private Long memberCount;

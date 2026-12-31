@@ -2,44 +2,54 @@
 import api from './axios'
 
 // =====================================================
-// 조직 기본 정보
+// 워크스페이스 기본 정보
 // =====================================================
 
 export interface Organization {
     organizationId: number
     organizationName: string
-    organizationType: 'COMPANY' | 'PERSONAL'
     role: 'OWNER' | 'USER'
     memberCount: number
 }
 
 // =====================================================
-// 조직 상세 정보
+// 워크스페이스 상세 정보
 // =====================================================
 
 export interface OrganizationDetail {
     organizationId: number
     organizationName: string
-    organizationType: 'COMPANY' | 'PERSONAL'
-    businessNumber: string | null
-    representativeName: string | null
-    contactEmail: string | null
+    description: string | null
     status: string
+    memberCount: number
 }
 
 // =====================================================
-// 조직 정보 수정 요청
+// 워크스페이스 생성 요청 및 응답
+// =====================================================
+
+export interface OrganizationCreateRequest {
+    organizationName: string
+    description: string
+}
+
+export interface OrganizationCreateResponse {
+    organizationId: number
+    status: string
+    message: string
+}
+
+// =====================================================
+// 워크스페이스 정보 수정 요청
 // =====================================================
 
 export interface OrganizationUpdateRequest {
     organizationName: string
-    businessNumber: string
-    representativeName: string
-    contactEmail: string
+    description: string
 }
 
 // =====================================================
-// 조직 회원 정보
+// 워크스페이스 회원 정보
 // =====================================================
 
 export interface OrganizationMember {
@@ -53,7 +63,7 @@ export interface OrganizationMember {
 }
 
 // =====================================================
-// 조직 회원 이력 정보
+// 워크스페이스 회원 이력 정보
 // =====================================================
 
 export interface OrganizationMemberHistory {
@@ -79,7 +89,7 @@ export interface OrganizationMemberHistory {
 }
 
 // =====================================================
-// 조직 초대 정보
+// 워크스페이스 초대 정보
 // =====================================================
 
 export interface OrganizationInvitation {
@@ -91,7 +101,7 @@ export interface OrganizationInvitation {
 }
 
 // =====================================================
-// 조직 초대 수락 결과
+// 워크스페이스 초대 수락 결과
 // =====================================================
 
 export interface OrganizationInvitationAcceptance {
@@ -101,13 +111,28 @@ export interface OrganizationInvitationAcceptance {
 }
 
 // =====================================================
-// 조직 관련 API
+// 워크스페이스 관련 API
 // =====================================================
 
 export const organizationApi = {
 
     // -------------------------------------------------
-    // 내 조직 목록 조회
+    // 새 워크스페이스 생성
+    // -------------------------------------------------
+
+    async createWorkspace(
+        request: OrganizationCreateRequest,
+    ): Promise<OrganizationCreateResponse> {
+        const response = await api.post<OrganizationCreateResponse>(
+            '/organizations',
+            request,
+        )
+
+        return response.data
+    },
+
+    // -------------------------------------------------
+    // 내 워크스페이스 목록 조회
     // -------------------------------------------------
 
     async getMyOrganizations(): Promise<Organization[]> {
@@ -119,7 +144,7 @@ export const organizationApi = {
     },
 
     // -------------------------------------------------
-    // 조직 상세 정보 조회
+    // 워크스페이스 상세 정보 조회
     // -------------------------------------------------
 
     async getOrganization(
@@ -133,7 +158,7 @@ export const organizationApi = {
     },
 
     // -------------------------------------------------
-    // 조직 정보 수정
+    // 워크스페이스 정보 수정
     // OWNER만 수정 가능
     // -------------------------------------------------
 
@@ -148,7 +173,7 @@ export const organizationApi = {
     },
 
     // -------------------------------------------------
-    // 조직 회원 목록 조회
+    // 워크스페이스 회원 목록 조회
     // -------------------------------------------------
 
     async getMembers(
@@ -162,7 +187,7 @@ export const organizationApi = {
     },
 
     // -------------------------------------------------
-    // 조직 회원 소속 해제
+    // 워크스페이스 회원 소속 해제
     // -------------------------------------------------
 
     async removeMember(
@@ -175,7 +200,7 @@ export const organizationApi = {
     },
 
     // -------------------------------------------------
-    // 조직 회원 이력 조회
+    // 워크스페이스 회원 이력 조회
     // -------------------------------------------------
 
     async getMemberHistory(
@@ -189,11 +214,11 @@ export const organizationApi = {
     },
 
     // =================================================
-    // 조직 초대 API
+    // 워크스페이스 초대 API
     // =================================================
 
     // -------------------------------------------------
-    // 조직 회원 초대 발송
+    // 회원 초대 발송
     // -------------------------------------------------
 
     async sendInvitation(
@@ -207,7 +232,7 @@ export const organizationApi = {
     },
 
     // -------------------------------------------------
-    // 조직 초대 목록 조회
+    // 초대 목록 조회
     // -------------------------------------------------
 
     async getInvitations(
@@ -221,7 +246,7 @@ export const organizationApi = {
     },
 
     // -------------------------------------------------
-    // 조직 초대 취소
+    // 초대 취소
     // -------------------------------------------------
 
     async cancelInvitation(

@@ -19,14 +19,14 @@ import MyPage from '../pages/member/MyPage'
 
 // 관리자 페이지
 import AdminDashboard from '../pages/admin/AdminDashboard'
-import AdminOwnerApplicationPage from '../pages/admin/AdminOwnerApplicationPage'
 
 // 조직 페이지
 import OwnerOrganizationPage from '../pages/owner/OwnerOrganizationPage'
 import UserOrganizationPage from '../pages/organization/UserOrganizationPage'
 
 // 조직 초대 수락 페이지
-import OrganizationInvitationAcceptPage from '../pages/organization/OrganizationInvitationAcceptPage'
+import OrganizationInvitationAcceptPage
+    from '../pages/organization/OrganizationInvitationAcceptPage'
 
 
 // =====================================================
@@ -37,7 +37,6 @@ function AdminRoute() {
 
     const { member, isAuthenticated, isLoading } = useAuth()
 
-    // 로그인 상태 확인 중
     if (isLoading) {
         return (
             <div className="flex min-h-screen items-center justify-center">
@@ -46,12 +45,10 @@ function AdminRoute() {
         )
     }
 
-    // 비로그인 회원 접근 차단
     if (!isAuthenticated) {
         return <Navigate to="/" replace />
     }
 
-    // ADMIN 권한 확인
     if (member?.systemRole !== 'ADMIN') {
         return <Navigate to="/" replace />
     }
@@ -72,13 +69,11 @@ export default function AppRouter() {
 
             <Routes>
 
-                {/* =====================================
-                    일반 서비스
-                ===================================== */}
+                {/* 일반 서비스 */}
 
                 <Route element={<MainLayout />}>
 
-                    {/* 메인 페이지 */}
+                    {/* 메인 */}
                     <Route
                         path="/"
                         element={<HomePage />}
@@ -90,23 +85,19 @@ export default function AppRouter() {
                         element={<MyPage />}
                     />
 
-                    {/* OWNER 전용 조직 페이지 */}
+                    {/* OWNER 워크스페이스 */}
                     <Route
                         path="/owner/:organizationId"
                         element={<OwnerOrganizationPage />}
                     />
 
-                    {/* USER 전용 조직 페이지 */}
+                    {/* USER 워크스페이스 */}
                     <Route
                         path="/organization/:organizationId"
                         element={<UserOrganizationPage />}
                     />
 
-                    {/* =================================
-                        조직 초대 수락 페이지
-                        이메일 링크의 토큰을 전달받는다.
-                    ================================= */}
-
+                    {/* 조직 초대 수락 */}
                     <Route
                         path="/invitation/accept"
                         element={<OrganizationInvitationAcceptPage />}
@@ -115,9 +106,7 @@ export default function AppRouter() {
                 </Route>
 
 
-                {/* =====================================
-                    관리자 서비스
-                ===================================== */}
+                {/* 관리자 서비스 */}
 
                 <Route element={<AdminRoute />}>
 
@@ -129,31 +118,25 @@ export default function AppRouter() {
                             element={<AdminDashboard />}
                         />
 
-                        {/* OWNER 신청 관리 */}
-                        <Route
-                            path="/admin/owner-applications"
-                            element={<AdminOwnerApplicationPage />}
-                        />
-
-                        {/* 관리자 회원 관리 */}
+                        {/* 회원 관리 */}
                         <Route
                             path="/admin/members"
                             element={<AdminDashboard />}
                         />
 
-                        {/* 관리자 조직 관리 */}
+                        {/* 조직 관리 */}
                         <Route
                             path="/admin/organizations"
                             element={<AdminDashboard />}
                         />
 
-                        {/* 관리자 양식 관리 */}
+                        {/* 양식 관리 */}
                         <Route
                             path="/admin/templates"
                             element={<AdminDashboard />}
                         />
 
-                        {/* 관리자 설정 */}
+                        {/* 시스템 설정 */}
                         <Route
                             path="/admin/settings"
                             element={<AdminDashboard />}
@@ -164,9 +147,7 @@ export default function AppRouter() {
                 </Route>
 
 
-                {/* =====================================
-                    로그인 경로 처리
-                ===================================== */}
+                {/* 로그인 주소 처리 */}
 
                 <Route
                     path="/login"
@@ -174,9 +155,7 @@ export default function AppRouter() {
                 />
 
 
-                {/* =====================================
-                    존재하지 않는 주소
-                ===================================== */}
+                {/* 존재하지 않는 주소 */}
 
                 <Route
                     path="*"

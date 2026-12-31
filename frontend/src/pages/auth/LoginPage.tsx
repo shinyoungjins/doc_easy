@@ -119,7 +119,7 @@ export default function LoginPage() {
                 </h1>
 
                 <p className="mt-2 text-sm text-slate-500">
-                    doc_easy와 함께 문서 작성을 시작하세요.
+                    doco와 함께 문서 작성을 시작하세요.
                 </p>
 
             </div>

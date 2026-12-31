@@ -360,7 +360,7 @@ export default function SignupPage() {
                 </h2>
 
                 <p className="mt-2 text-sm text-slate-500">
-                    doc_easy와 함께 시작해 보세요.
+                    doco와 함께 시작해 보세요.
                 </p>
             </div>
 

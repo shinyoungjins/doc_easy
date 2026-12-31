@@ -19,17 +19,14 @@ import {
     Eye,
     EyeOff,
     AlertTriangle,
-    UserPlus,
     ChevronRight,
     Building2,
 } from 'lucide-react'
 
 import { useAuth } from '../../contexts/AuthContext'
 import { authApi } from '../../api/authApi'
-import { ownerApi } from '../../api/ownerApi'
 
 import type { MemberResponse } from '../../types/auth'
-import type { OwnerApplicationRequest } from '../../api/ownerApi'
 import { organizationApi } from '../../api/organizationApi'
 import type { Organization } from '../../api/organizationApi'
 export default function MyPage() {
@@ -80,26 +77,6 @@ export default function MyPage() {
     const [error, setError] = useState('')
     const [success, setSuccess] = useState('')
 
-    // OWNER 신청 모달
-    const [isOwnerModalOpen, setIsOwnerModalOpen] =
-        useState(false)
-
-    const [ownerForm, setOwnerForm] =
-        useState<OwnerApplicationRequest>({
-            organizationName: '',
-            organizationType: 'COMPANY',
-            businessNumber: '',
-            representativeName: '',
-            contactEmail: '',
-            applicationReason: '',
-        })
-
-    const [isOwnerApplying, setIsOwnerApplying] =
-        useState(false)
-
-    const [ownerError, setOwnerError] = useState('')
-    const [ownerSuccess, setOwnerSuccess] = useState('')
-
     // 회원 탈퇴
     const [isWithdrawModalOpen, setIsWithdrawModalOpen] =
         useState(false)
@@ -143,7 +120,7 @@ export default function MyPage() {
 
                 if (mounted) {
                     setOrganizationError(
-                        '소속 조직을 불러오지 못했습니다.'
+                        '워크스페이스를 불러오지 못했습니다.'
                     )
                 }
             } finally {
@@ -240,99 +217,6 @@ export default function MyPage() {
             setIsSaving(false)
         }
     }
-
-    // OWNER 신청 모달 열기
-    const openOwnerModal = () => {
-        setOwnerError('')
-        setOwnerSuccess('')
-        setIsOwnerModalOpen(true)
-    }
-
-    // OWNER 신청 모달 닫기
-    const closeOwnerModal = () => {
-        if (isOwnerApplying) return
-
-        setIsOwnerModalOpen(false)
-        setOwnerError('')
-    }
-
-    // OWNER 신청
-
-    const handleOwnerApply = async () => {
-
-        if (!ownerForm.organizationName.trim()) {
-            setOwnerError('조직명을 입력해 주세요.')
-            return
-        }
-
-        if (
-            ownerForm.organizationType === 'COMPANY' &&
-            !ownerForm.businessNumber.trim()
-        ) {
-            setOwnerError('사업자등록번호를 입력해 주세요.')
-            return
-        }
-
-        if (
-            ownerForm.organizationType === 'COMPANY' &&
-            !ownerForm.representativeName.trim()
-        ) {
-            setOwnerError('대표자명을 입력해 주세요.')
-            return
-        }
-
-        const contactEmail = ownerForm.contactEmail.trim()
-
-        if (!contactEmail) {
-            setOwnerError('연락 이메일을 입력해 주세요.')
-            return
-        }
-
-        // 이메일 형식 검사
-        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-        if (!emailPattern.test(contactEmail)) {
-            setOwnerError('정상적인 이메일이 아닙니다.')
-            return
-        }
-
-        if (contactEmail.length > 255) {
-            setOwnerError('이메일은 255자 이하로 입력해 주세요.')
-            return
-        }
-
-        setIsOwnerApplying(true)
-        setOwnerError('')
-        setOwnerSuccess('')
-
-        try {
-            const response = await ownerApi.apply({
-                ...ownerForm,
-                organizationName: ownerForm.organizationName.trim(),
-                businessNumber: ownerForm.businessNumber.trim(),
-                representativeName: ownerForm.representativeName.trim(),
-                contactEmail,
-                applicationReason: ownerForm.applicationReason.trim(),
-            })
-
-            setOwnerSuccess(
-                `${response.message} (신청번호: ${response.applicationId})`
-            )
-
-        } catch (err: unknown) {
-            console.error('OWNER 신청 실패:', err)
-
-            setOwnerError(
-                axios.isAxiosError(err)
-                    ? err.response?.data?.message ||
-                    'OWNER 신청에 실패했습니다.'
-                    : 'OWNER 신청에 실패했습니다.'
-            )
-        } finally {
-            setIsOwnerApplying(false)
-        }
-    }
-
 
     // 회원탈퇴 모달 열기
     const openWithdrawModal = () => {
@@ -462,53 +346,13 @@ export default function MyPage() {
                     </div>
                 </section>
 
-                {/* OWNER 서비스 메뉴 */}
-                <section className="mb-8">
-
-                    <button
-                        type="button"
-                        onClick={openOwnerModal}
-                        className="group flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-white p-7 text-left shadow-sm transition hover:border-blue-300 hover:shadow-md"
-                    >
-
-                        <div className="flex items-center gap-4">
-
-                            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                                <UserPlus size={23} />
-                            </div>
-
-                            <div>
-                                <h2 className="text-lg font-bold text-slate-900">
-                                    OWNER 서비스 신청
-                                </h2>
-
-                                <p className="mt-1 text-sm text-slate-500">
-                                    나만의 문서 양식을 등록하고 공유해 보세요.
-                                </p>
-                            </div>
-
-                        </div>
-
-                        <ChevronRight
-                            size={23}
-                            className="shrink-0 text-slate-400 transition group-hover:translate-x-1 group-hover:text-blue-600"
-                        />
-
-                    </button>
-
-                </section>
-
-                {/* 내 소속 조직 */}
+                {/* 워크스페이스 */}
                 <section className="mb-8 rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
 
                     <div className="mb-5">
                         <h2 className="text-lg font-bold text-slate-900">
-                            내 소속 조직
+                            워크스페이스
                         </h2>
-
-                        <p className="mt-1 text-sm text-slate-500">
-                            내가 관리하는 회사와 그룹을 확인할 수 있습니다.
-                        </p>
                     </div>
 
                     {isOrganizationLoading ? (
@@ -530,11 +374,11 @@ export default function MyPage() {
                             />
 
                             <p className="font-medium text-slate-700">
-                                소속된 조직이 없습니다.
+                                참여 중인 워크스페이스가 없습니다.
                             </p>
 
                             <p className="mt-1 text-sm text-slate-500">
-                                OWNER 승인이 완료되면 조직이 표시됩니다.
+                                워크스페이스를 생성하거나 초대받으면 여기에 표시됩니다.
                             </p>
                         </div>
                     ) : (
@@ -544,7 +388,7 @@ export default function MyPage() {
                                     key={organization.organizationId}
                                     type="button"
                                     onClick={() => {
-                                        // 조직별 권한에 따라 전용 페이지로 이동
+                                        // 워크스페이스별 권한에 따라 전용 페이지로 이동
                                         const path =
                                             organization.role === 'OWNER'
                                                 ? '/owner'
@@ -568,9 +412,6 @@ export default function MyPage() {
                                             </h3>
 
                                             <p className="mt-1 text-sm text-slate-500">
-                                                {organization.organizationType === 'COMPANY'
-                                                    ? '기업'
-                                                    : '개인 조직'}
                                                 {' · '}
                                                 {organization.role}
                                                 {' · '}
@@ -753,7 +594,7 @@ export default function MyPage() {
                             </h2>
 
                             <p className="mt-1 text-sm text-slate-500">
-                                doc_easy 계정 이용을 종료합니다.
+                                doco 계정 이용을 종료합니다.
                             </p>
                         </div>
 
@@ -771,265 +612,6 @@ export default function MyPage() {
                 </section>
 
             </div>
-
-            {/* OWNER 신청 모달 */}
-            {isOwnerModalOpen && (
-                <div
-                    className="fixed inset-0 z-[110] flex items-center justify-center overflow-y-auto bg-black/50 px-4 py-6"
-                    onMouseDown={e => {
-                        if (
-                            e.target === e.currentTarget &&
-                            !isOwnerApplying
-                        ) {
-                            closeOwnerModal()
-                        }
-                    }}
-                >
-
-                    <div
-                        role="dialog"
-                        aria-modal="true"
-                        aria-labelledby="owner-modal-title"
-                        className="my-auto w-full max-w-lg rounded-2xl bg-white p-7 shadow-2xl"
-                    >
-
-                        {/* 모달 제목 */}
-                        <div className="mb-6 flex items-start justify-between">
-
-                            <div>
-                                <h2
-                                    id="owner-modal-title"
-                                    className="text-2xl font-bold text-slate-900"
-                                >
-                                    OWNER 서비스 신청
-                                </h2>
-
-                                <p className="mt-2 text-sm text-slate-500">
-                                    운영 유형과 신청 정보를 입력해 주세요.
-                                </p>
-                            </div>
-
-                            <button
-                                type="button"
-                                onClick={closeOwnerModal}
-                                disabled={isOwnerApplying}
-                                className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100"
-                                aria-label="모달 닫기"
-                            >
-                                <X size={21} />
-                            </button>
-
-                        </div>
-
-                        {ownerSuccess && (
-                            <div className="mb-5 flex items-start gap-2 rounded-lg bg-green-50 p-4 text-sm text-green-700">
-                                <CheckCircle2 size={18} className="shrink-0" />
-                                {ownerSuccess}
-                            </div>
-                        )}
-
-                        {ownerError && (
-                            <div className="mb-5 flex items-start gap-2 rounded-lg bg-red-50 p-4 text-sm text-red-600">
-                                <AlertCircle size={18} className="shrink-0" />
-                                {ownerError}
-                            </div>
-                        )}
-
-                        <div className="space-y-4">
-
-                            {/* 운영 유형 */}
-                            <div>
-                                <label className="mb-2 block text-sm font-semibold text-slate-800">
-                                    운영 유형
-                                </label>
-
-                                <div className="grid grid-cols-2 gap-3">
-
-                                    <button
-                                        type="button"
-                                        disabled={isOwnerApplying || !!ownerSuccess}
-                                        onClick={() => setOwnerForm(prev => ({
-                                            ...prev,
-                                            organizationType: 'COMPANY',
-                                        }))}
-                                        className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold transition ${
-                                            ownerForm.organizationType === 'COMPANY'
-                                                ? 'border-blue-500 bg-blue-50 text-blue-700'
-                                                : 'border-slate-200 text-slate-600 hover:bg-slate-50'
-                                        }`}
-                                    >
-                                        <Building2 size={18} />
-                                        기업 OWNER
-                                    </button>
-
-                                    <button
-                                        type="button"
-                                        disabled={isOwnerApplying || !!ownerSuccess}
-                                        onClick={() => setOwnerForm(prev => ({
-                                            ...prev,
-                                            organizationType: 'PERSONAL',
-                                            businessNumber: '',
-                                            representativeName: '',
-                                        }))}
-                                        className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold transition ${
-                                            ownerForm.organizationType === 'PERSONAL'
-                                                ? 'border-blue-500 bg-blue-50 text-blue-700'
-                                                : 'border-slate-200 text-slate-600 hover:bg-slate-50'
-                                        }`}
-                                    >
-                                        <UserRound size={18} />
-                                        개인 OWNER
-                                    </button>
-
-                                </div>
-                            </div>
-
-                            {/* 조직명 */}
-                            <div>
-                                <label className="mb-2 block text-sm font-semibold text-slate-800">
-                                    회사명 또는 조직명
-                                </label>
-
-                                <input
-                                    type="text"
-                                    maxLength={150}
-                                    value={ownerForm.organizationName}
-                                    disabled={isOwnerApplying || !!ownerSuccess}
-                                    onChange={e => setOwnerForm(prev => ({
-                                        ...prev,
-                                        organizationName: e.target.value,
-                                    }))}
-                                    placeholder="조직명을 입력해 주세요."
-                                    className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                                />
-                            </div>
-
-                            {/* 기업 전용 정보 */}
-                            {ownerForm.organizationType === 'COMPANY' && (
-                                <>
-                                    <div>
-                                        <label className="mb-2 block text-sm font-semibold text-slate-800">
-                                            사업자등록번호
-                                        </label>
-
-                                        <input
-                                            type="text"
-                                            maxLength={20}
-                                            value={ownerForm.businessNumber}
-                                            disabled={isOwnerApplying || !!ownerSuccess}
-                                            onChange={e => setOwnerForm(prev => ({
-                                                ...prev,
-                                                businessNumber: e.target.value,
-                                            }))}
-                                            placeholder="사업자등록번호"
-                                            className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                                        />
-                                    </div>
-
-                                    <div>
-                                        <label className="mb-2 block text-sm font-semibold text-slate-800">
-                                            대표자명
-                                        </label>
-
-                                        <input
-                                            type="text"
-                                            maxLength={100}
-                                            value={ownerForm.representativeName}
-                                            disabled={isOwnerApplying || !!ownerSuccess}
-                                            onChange={e => setOwnerForm(prev => ({
-                                                ...prev,
-                                                representativeName: e.target.value,
-                                            }))}
-                                            placeholder="대표자명"
-                                            className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                                        />
-                                    </div>
-                                </>
-                            )}
-
-                            {/* 연락 이메일 */}
-                            <div>
-                                <label className="mb-2 block text-sm font-semibold text-slate-800">
-                                    연락 이메일
-                                </label>
-
-                                <input
-                                    type="email"
-                                    maxLength={255}
-                                    value={ownerForm.contactEmail}
-                                    disabled={isOwnerApplying || !!ownerSuccess}
-                                    onChange={e => setOwnerForm(prev => ({
-                                        ...prev,
-                                        contactEmail: e.target.value,
-                                    }))}
-                                    placeholder="연락받을 이메일"
-                                    className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                                />
-                            </div>
-
-                            {/* 신청 사유 */}
-                            <div>
-                                <label className="mb-2 block text-sm font-semibold text-slate-800">
-                                    신청 사유
-                                </label>
-
-                                <textarea
-                                    maxLength={2000}
-                                    rows={3}
-                                    value={ownerForm.applicationReason}
-                                    disabled={isOwnerApplying || !!ownerSuccess}
-                                    onChange={e => setOwnerForm(prev => ({
-                                        ...prev,
-                                        applicationReason: e.target.value,
-                                    }))}
-                                    placeholder="OWNER 서비스를 어떤 목적으로 사용하실 예정인가요?"
-                                    className="w-full resize-none rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                                />
-                            </div>
-
-                        </div>
-
-                        {/* 모달 버튼 */}
-                        <div className="mt-7 flex gap-3">
-
-                            <button
-                                type="button"
-                                onClick={closeOwnerModal}
-                                disabled={isOwnerApplying}
-                                className="flex-1 rounded-xl border border-slate-200 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
-                            >
-                                취소
-                            </button>
-
-                            {!ownerSuccess && (
-                                <button
-                                    type="button"
-                                    onClick={handleOwnerApply}
-                                    disabled={isOwnerApplying}
-                                    className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:bg-slate-300"
-                                >
-                                    {isOwnerApplying && (
-                                        <LoaderCircle
-                                            size={17}
-                                            className="animate-spin"
-                                        />
-                                    )}
-
-                                    {isOwnerApplying
-                                        ? '신청 중...'
-                                        : '신청하기'}
-                                </button>
-                            )}
-
-                        </div>
-
-                        <p className="mt-4 text-center text-xs text-slate-400">
-                            신청 후 관리자 승인 절차를 거쳐 OWNER 권한이 부여됩니다.
-                        </p>
-
-                    </div>
-                </div>
-            )}
 
             {/* 회원탈퇴 모달 */}
             {isWithdrawModalOpen && (
@@ -1063,7 +645,7 @@ export default function MyPage() {
                                 </h2>
 
                                 <p className="mt-2 text-sm text-slate-500">
-                                    doc_easy 서비스를 탈퇴하시겠습니까?
+                                    doco 서비스를 탈퇴하시겠습니까?
                                 </p>
                             </div>
 

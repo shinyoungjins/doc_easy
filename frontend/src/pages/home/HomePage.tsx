@@ -65,6 +65,13 @@ export default function HomePage() {
     const [organizationError, setOrganizationError] = useState('')
     const [isOrganizationModalOpen, setIsOrganizationModalOpen] = useState(false)
 
+    // 새 워크스페이스 생성 모달
+    const [isCreateModalOpen, setIsCreateModalOpen] = useState(false)
+    const [workspaceName, setWorkspaceName] = useState('')
+    const [workspaceDescription, setWorkspaceDescription] = useState('')
+    const [isCreating, setIsCreating] = useState(false)
+    const [createError, setCreateError] = useState('')
+
     // 내 워크스페이스 조회
     useEffect(() => {
         if (isLoading || !isAuthenticated) {
@@ -133,10 +140,84 @@ export default function HomePage() {
         setIsOrganizationModalOpen(true)
     }
 
-    // 새 워크스페이스 생성
+    // 새 워크스페이스 생성 모달 열기
     const handleCreateOwner = () => {
         setIsOrganizationModalOpen(false)
-        navigate('/mypage')
+        setWorkspaceName('')
+        setWorkspaceDescription('')
+        setCreateError('')
+        setIsCreateModalOpen(true)
+    }
+
+    // 새 워크스페이스 생성
+    const handleCreateWorkspace = async (
+        event: React.FormEvent<HTMLFormElement>,
+    ) => {
+        event.preventDefault()
+
+        const trimmedName = workspaceName.trim()
+        const trimmedDescription = workspaceDescription.trim()
+
+        if (!trimmedName) {
+            setCreateError('워크스페이스 이름을 입력해 주세요.')
+            return
+        }
+
+        if (trimmedName.length > 150) {
+            setCreateError('워크스페이스 이름은 150자 이하로 입력해 주세요.')
+            return
+        }
+
+        if (trimmedDescription.length > 500) {
+            setCreateError('설명은 500자 이하로 입력해 주세요.')
+            return
+        }
+
+        if (isCreating) return
+
+        setIsCreating(true)
+        setCreateError('')
+
+        try {
+            const response = await organizationApi.createWorkspace({
+                organizationName: trimmedName,
+                description: trimmedDescription,
+            })
+
+            if (!response.organizationId) {
+                throw new Error('생성된 워크스페이스 정보를 확인할 수 없습니다.')
+            }
+
+            setIsCreateModalOpen(false)
+
+            setWorkspaceName('')
+            setWorkspaceDescription('')
+
+            // 생성된 워크스페이스 OWNER 페이지로 이동
+            navigate(`/owner/${response.organizationId}`)
+
+        } catch (error) {
+            console.error('워크스페이스 생성 실패:', error)
+
+            setCreateError(
+                error instanceof Error &&
+                error.message !== 'Request failed with status code 500'
+                    ? error.message
+                    : '워크스페이스 생성에 실패했습니다. 다시 시도해 주세요.',
+            )
+        } finally {
+            setIsCreating(false)
+        }
+    }
+
+    // 생성 모달 닫기
+    const closeCreateModal = () => {
+        if (isCreating) return
+
+        setIsCreateModalOpen(false)
+        setWorkspaceName('')
+        setWorkspaceDescription('')
+        setCreateError('')
     }
 
     return (
@@ -347,9 +428,6 @@ export default function HomePage() {
                                                 </p>
 
                                                 <p className="mt-1 text-xs text-slate-500">
-                                                    {organization.organizationType === 'COMPANY'
-                                                        ? '기업 조직'
-                                                        : '개인 조직'}
                                                     {' · '}
                                                     {organization.role}
                                                     {' · '}
@@ -396,7 +474,7 @@ export default function HomePage() {
                                 </p>
 
                                 <p className="mt-2 text-sm text-slate-500">
-                                    OWNER 서비스를 신청하고 나만의 워크스페이스를 만들어 보세요.
+                                    새로운 워크스페이스를 만들어 보세요.
                                 </p>
 
                                 <button
@@ -404,7 +482,7 @@ export default function HomePage() {
                                     onClick={handleCreateOwner}
                                     className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
                                 >
-                                    OWNER 만들기
+                                    워크스페이스 만들기
                                     <ArrowRight size={17} />
                                 </button>
 
@@ -418,6 +496,171 @@ export default function HomePage() {
                         >
                             닫기
                         </button>
+
+                    </div>
+                </div>
+            )}
+
+            {/* 새 워크스페이스 생성 모달 */}
+            {isCreateModalOpen && (
+                <div
+                    className="fixed inset-0 z-[110] flex items-center justify-center bg-black/50 px-4 py-6"
+                    onMouseDown={(event) => {
+                        if (
+                            event.target === event.currentTarget &&
+                            !isCreating
+                        ) {
+                            closeCreateModal()
+                        }
+                    }}
+                >
+                    <div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="create-workspace-title"
+                        className="w-full max-w-lg rounded-2xl bg-white p-7 shadow-2xl"
+                    >
+                        <div className="mb-6 flex items-start justify-between">
+
+                            <div>
+                                <h2
+                                    id="create-workspace-title"
+                                    className="text-xl font-bold text-slate-900"
+                                >
+                                    새 워크스페이스 만들기
+                                </h2>
+
+                                <p className="mt-2 text-sm text-slate-500">
+                                    워크스페이스 기본 정보를 입력해 주세요.
+                                </p>
+                            </div>
+
+                            <button
+                                type="button"
+                                onClick={closeCreateModal}
+                                disabled={isCreating}
+                                className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 disabled:opacity-50"
+                                aria-label="모달 닫기"
+                            >
+                                <X size={21} />
+                            </button>
+
+                        </div>
+
+                        <form
+                            onSubmit={handleCreateWorkspace}
+                            className="space-y-5"
+                        >
+                            {/* 워크스페이스 이름 */}
+                            <div>
+                                <label
+                                    htmlFor="workspace-name"
+                                    className="mb-2 block text-sm font-semibold text-slate-800"
+                                >
+                                    워크스페이스 이름
+                                    <span className="ml-1 text-red-500">*</span>
+                                </label>
+
+                                <input
+                                    id="workspace-name"
+                                    type="text"
+                                    value={workspaceName}
+                                    onChange={(event) => {
+                                        setWorkspaceName(event.target.value)
+                                        setCreateError('')
+                                    }}
+                                    placeholder="워크스페이스 이름을 입력해 주세요."
+                                    maxLength={150}
+                                    required
+                                    autoFocus
+                                    disabled={isCreating}
+                                    className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-50"
+                                />
+
+                                <p className="mt-1.5 text-right text-xs text-slate-400">
+                                    {workspaceName.length}/150
+                                </p>
+                            </div>
+
+                            {/* 워크스페이스 설명 */}
+                            <div>
+                                <label
+                                    htmlFor="workspace-description"
+                                    className="mb-2 block text-sm font-semibold text-slate-800"
+                                >
+                                    워크스페이스 설명
+                                    <span className="ml-2 font-normal text-slate-400">
+                                        선택
+                                    </span>
+                                </label>
+
+                                <textarea
+                                    id="workspace-description"
+                                    value={workspaceDescription}
+                                    onChange={(event) => {
+                                        setWorkspaceDescription(event.target.value)
+                                        setCreateError('')
+                                    }}
+                                    placeholder="워크스페이스에 대한 간단한 설명을 입력해 주세요."
+                                    maxLength={500}
+                                    rows={4}
+                                    disabled={isCreating}
+                                    className="w-full resize-none rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-50"
+                                />
+
+                                <p className="mt-1.5 text-right text-xs text-slate-400">
+                                    {workspaceDescription.length}/500
+                                </p>
+                            </div>
+
+                            {/* 생성 오류 */}
+                            {createError && (
+                                <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">
+                                    {createError}
+                                </div>
+                            )}
+
+                            {/* 생성 및 취소 */}
+                            <div className="flex gap-3 pt-2">
+
+                                <button
+                                    type="button"
+                                    onClick={closeCreateModal}
+                                    disabled={isCreating}
+                                    className="flex-1 rounded-xl border border-slate-200 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-50"
+                                >
+                                    취소
+                                </button>
+
+                                <button
+                                    type="submit"
+                                    disabled={
+                                        isCreating ||
+                                        !workspaceName.trim() ||
+                                        workspaceName.trim().length > 150 ||
+                                        workspaceDescription.trim().length > 500
+                                    }
+                                    className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+                                >
+                                    {isCreating ? (
+                                        <>
+                                            <LoaderCircle
+                                                size={17}
+                                                className="animate-spin"
+                                            />
+                                            생성 중...
+                                        </>
+                                    ) : (
+                                        <>
+                                            워크스페이스 생성
+                                            <ArrowRight size={17} />
+                                        </>
+                                    )}
+                                </button>
+
+                            </div>
+
+                        </form>
 
                     </div>
                 </div>

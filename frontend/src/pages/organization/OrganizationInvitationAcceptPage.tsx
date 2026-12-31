@@ -149,7 +149,7 @@ export default function OrganizationInvitationAcceptPage() {
                     </h1>
 
                     <p className="mt-3 text-sm leading-6 text-slate-500">
-                        doc_easy 조직으로 초대되었습니다.
+                        doco 조직으로 초대되었습니다.
                         <br />
                         아래 버튼을 눌러 조직 가입을 진행해 주세요.
                     </p>
